@@ -1,0 +1,10 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+
+# Local secrets and personal configuration
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
