@@ -1,0 +1,50 @@
+# 카페 mooi 홈페이지 → GitHub Pages 배포
+# main 에 push 하거나 Actions 탭에서 수동 실행하면 정적 사이트(out/)를 빌드해 Pages 에 올린다.
+# 사이트 주소: https://daroo2314.github.io/cafe-mooi/  (next.config.ts 의 basePath "/cafe-mooi")
+#
+# 처음 한 번 필요한 설정(저장소 관리자):
+#   1) 저장소 Settings → Pages → Build and deployment → Source 를 "GitHub Actions" 로 선택
+#   2) GitHub Free 계정이면 저장소가 Public 이어야 Pages 를 쓸 수 있다
+# 이 설정 전에는 배포 단계가 실패한다(빌드 단계는 통과 여부 확인용으로 쓸 수 있음).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /cafe-mooi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
