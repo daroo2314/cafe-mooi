@@ -1,12 +1,12 @@
 /* ───────── 폰트 ─────────
    역할을 섞지 않는다.
-   · 상단 nav 메뉴: 마루 부리(MaruBuri, OFL)
-   · 섹션 제목·브랜드 포인트: 아리따 부리(원본 TTF 그대로, 변환·수정 없음)
+   · 상단 nav 메뉴: 마루 부리 Regular(MaruBuri, OFL)
+   · 섹션 제목·브랜드 포인트: 마루 부리 Light
    · 본문·메뉴명·가격·버튼: Pretendard (대체 Noto Sans KR) */
 @font-face {
-  font-family: "AritaBuri";
-  src: url("../public/fonts/AritaBuriKR-Medium.ttf") format("truetype");
-  font-weight: 500;
+  font-family: "MaruBuri";
+  src: url("../public/fonts/MaruBuri-Light.woff2") format("woff2");
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -83,8 +83,8 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, .brand-font {
-  font-family: "AritaBuri", "Noto Serif KR", "Nanum Myeongjo", serif;
-  font-weight: 500;
+  font-family: "MaruBuri", "Noto Serif KR", "Nanum Myeongjo", serif;
+  font-weight: 300;
   line-height: 1.35;
   letter-spacing: -0.01em;
   margin: 0;
@@ -186,7 +186,6 @@ img, svg { max-width: 100%; }
 .footer-info { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute-text); font-size: .875rem; }
 .footer-bottom p { margin: 0 0 4px; }
-.font-credit { font-size: .8125rem; }
 
 /* ───────── 히어로 ───────── */
 .hero { padding: clamp(56px, 9vw, 128px) 0 clamp(64px, 10vw, 144px); }
@@ -246,11 +245,12 @@ img, svg { max-width: 100%; }
 .photo { margin: 0; }
 .photo-frame { position: relative; overflow: hidden; background: var(--beige); }
 .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.f-blob .photo-frame { border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%; }
-.f-blob-alt .photo-frame { border-radius: 44% 56% 40% 60% / 58% 42% 58% 42%; }
-.f-circle .photo-frame { border-radius: 50%; }
-.f-arch .photo-frame { border-radius: 999px 999px 28px 28px; }
-.f-wide .photo-frame { border-radius: clamp(28px, 5vw, 64px); }
+/* 외곽은 components/PhotoShapes.tsx 의 SVG 형태로 자른다(사각형 없이 자연스러운 조약돌·쿠션). */
+.f-blob .photo-frame { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
+.f-blob-alt .photo-frame { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
+.f-circle .photo-frame { -webkit-clip-path: url(#shape-cushion-c); clip-path: url(#shape-cushion-c); }
+.f-arch .photo-frame { -webkit-clip-path: url(#shape-arch); clip-path: url(#shape-arch); }
+.f-wide .photo-frame { -webkit-clip-path: url(#shape-pebble); clip-path: url(#shape-pebble); }
 .photo.is-empty { display: grid; place-items: center; background: var(--beige); border: 1px dashed var(--mute-text); color: var(--mute-text); font-size: .9375rem; border-radius: 50%; }
 /* 무드/예상 이미지 안내: sample:true 사진에는 항상 함께 보인다 */
 .sample-note { margin: 14px auto 0; font-size: .8125rem; line-height: 1.6; color: var(--mute-text); text-align: center; letter-spacing: .01em; }
@@ -258,8 +258,8 @@ img, svg { max-width: 100%; }
 
 /* 와이드 감성 컷: 섹션과 섹션 사이 */
 .wide-cut { padding: clamp(48px, 8vw, 112px) 0; }
-.wide-cut .photo-frame { aspect-ratio: 21 / 9 !important; }
-@media (max-width: 640px) { .wide-cut .photo-frame { aspect-ratio: 4 / 3 !important; } }
+.wide-cut .photo-frame { aspect-ratio: 2 / 1 !important; }
+@media (max-width: 640px) { .wide-cut .photo-frame, .f-wide .photo-frame { aspect-ratio: 4 / 3 !important; } }
 
 /* 두 장 엇갈림 배치(카드 나열 대신) */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: start; max-width: 880px; margin: clamp(40px, 6vw, 72px) auto clamp(40px, 5vw, 64px); }
@@ -278,7 +278,7 @@ img, svg { max-width: 100%; }
 .visit-teaser { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 420px); justify-content: center; gap: clamp(32px, 7vw, 104px); align-items: center; margin-top: clamp(32px, 5vw, 56px); }
 .visit-copy { text-align: center; }
 .visit-copy .btn { margin-top: 12px; }
-.address { font-family: "AritaBuri", "Noto Serif KR", serif; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.6; margin-bottom: 8px; }
+.address { font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.6; margin-bottom: 8px; }
 @media (max-width: 760px) { .visit-teaser { grid-template-columns: minmax(0, 360px); } }
 
 /* 가운데 정렬 정보 목록(딱딱한 표 대신) */
@@ -454,7 +454,7 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .hero-sketch .k-fill, .hero-sketch .k-spot, .hero-sketch .k-light { opacity: 1 !important; } }
 /* 히어로 그림 아래 mooi 의 뜻: 펜화가 다 그려진 뒤 떠오른다 */
 .hero-meaning { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: clamp(10px, 2vw, 20px); text-align: center; }
-.hm-word { font-family: "AritaBuri", "Noto Serif KR", serif; font-size: clamp(1.05rem, 1.8vw, 1.3rem); letter-spacing: .14em; color: var(--ink); }
+.hm-word { font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(1.05rem, 1.8vw, 1.3rem); letter-spacing: .14em; color: var(--ink); }
 .hm-sep { color: var(--olive); margin: 0 .3em; }
 .hm-line { font-size: .9375rem; font-weight: 300; letter-spacing: .04em; color: var(--ink); }
 .hero-meaning::before { content: ""; width: 48px; height: 1px; background: var(--ink); opacity: .6; margin-bottom: 6px; }

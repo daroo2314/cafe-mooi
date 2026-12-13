@@ -22,7 +22,6 @@ export function Footer() {
         </ul>
         <div className="footer-bottom">
           <p>© {site.brand.nameKo.value}. 현재 개점 준비 중입니다.</p>
-          <p className="font-credit">이 제작물은 아모레퍼시픽의 아리따글꼴을 사용하여 디자인 되었습니다.</p>
         </div>
       </div>
     </footer>

@@ -4,6 +4,8 @@ export type Field<T = string> = {
   confirmed: boolean;
   /** 임시 값(예: 로컬 샘플용 이메일). 배포 전 교체 필요 */
   temporary?: boolean;
+  /** 날짜가 아직 확정이 아닌 예정 값. 화면에 "(예정)"이 붙는다 */
+  tentative?: boolean;
 };
 
 export type Site = {

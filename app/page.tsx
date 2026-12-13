@@ -10,6 +10,9 @@ import { getSite, getNotices } from "@/lib/content";
 
 export default function HomePage() {
   const site = getSite();
+  const od = site.status.openDate;
+  // 확정(또는 예정 표기 승인)된 경우에만 노출. 값이 없으면 아무것도 붙이지 않는다
+  const openDate = od.confirmed && od.value ? `${od.value}${od.tentative ? "(예정)" : ""}` : null;
   const notices = getNotices().items.filter((n) => n.published).sort((a, b) => Number(b.pinned) - Number(a.pinned));
   return (
     <>
@@ -17,7 +20,7 @@ export default function HomePage() {
       <section className="hero band-peach">
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <span className="status-chip">{site.status.banner.value}</span>
+            <span className="status-chip">{od.confirmed && od.value ? `${od.value} 오픈${od.tentative ? " 예정" : ""}` : site.status.banner.value}</span>
             <h1 className="hero-title">
               <span className="sr-only">{site.brand.nameKo.value}({site.brand.nameReading.value}) {site.brand.tagline.value}</span>
               <Wordmark />
@@ -113,7 +116,7 @@ export default function HomePage() {
             <div className="visit-copy">
               <p className="address">{site.location.address.value}</p>
               <p className="muted">{site.location.areaNote.value}</p>
-              <p className="muted">{site.status.state.value}입니다.</p>
+              <p className="muted">{site.status.state.value}입니다.{openDate && <> 오픈 {openDate}.</>}</p>
               <Link className="btn" href="/visit/">매장 안내 보기</Link>
             </div>
           </div>

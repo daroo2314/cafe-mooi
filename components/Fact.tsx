@@ -5,7 +5,8 @@ export function Fact({ field, children }: { field: Field | undefined; children?:
   if (!field || !field.confirmed || field.value === null) {
     return <span className="pending">확인 전</span>;
   }
-  return <>{children ? children(field.value) : field.value}</>;
+  const text = field.tentative ? `${field.value}(예정)` : field.value;
+  return <>{children ? children(text) : text}</>;
 }
 
 export function Pending({ text = "확인 전" }: { text?: string }) {

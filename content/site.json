@@ -8,7 +8,7 @@
   "status": {
     "state": { "value": "개점 준비 중(인테리어 공사 중)", "confirmed": true },
     "banner": { "value": "곧 오픈 예정", "confirmed": true },
-    "openDate": { "value": null, "confirmed": false }
+    "openDate": { "value": "12월 24일", "confirmed": true, "tentative": true }
   },
   "location": {
     "address": { "value": "경기도 평택시 함박산3길 14, 1층", "confirmed": true },

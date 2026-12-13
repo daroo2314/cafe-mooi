@@ -67,7 +67,7 @@ components/     헤더·푸터·히어로 모션·사진 자리 등
 components/brand/  공식 로고(자동 생성, 손으로 수정 금지)
 public/brand/hero/ 히어로 모션용 로고 레이어(원본 픽셀 그대로 분리) + 영문 워드마크(wordmark-en.png)
 public/images/sample/ 오픈 준비 중 무드/예상 이미지 6장
-public/fonts/   아리따 부리(원본 TTF), 마루 부리(woff2), Pretendard
+public/fonts/   마루 부리(Light·Regular woff2), Pretendard
 scripts/        check-content.mjs(빌드 전 검수), logo/(로고 추출·워드마크 잘라내기 도구, 일회성)
 ```
 
@@ -83,11 +83,9 @@ scripts/        check-content.mjs(빌드 전 검수), logo/(로고 추출·워�
 
 ## 글꼴 출처·라이선스
 
-- **마루 부리 (MaruBuri, Regular)** — 상단 nav 메뉴 전용. 네이버 배포, SIL Open Font License 1.1 (https://hangeul.naver.com/fonts/search?f=maru). 웹폰트 파일은 `@kfonts/maruburi`(OFL-1.1) 패키지의 `MaruBuri-Regular.woff2` 를 그대로 `public/fonts/` 에 두었습니다.
-- **아리따 부리 (AritaBuri, Medium)** — 섹션 제목·브랜드 포인트. 아모레퍼시픽 배포(공식: https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html). 공식 페이지는 "누구나 무료로 사용할 수 있도록 배포하는 나눔 글꼴"이라고 밝히고 있습니다. 글꼴 파일의 저작권 표기는 `Copyright (c) AmorePacific & AhnSangSoo-HanJaeJoon-RyuYangHee. All rights reserved.` 이며 "Arita"는 아모레퍼시픽의 상표입니다. **이용 약관 원문(수정·변환·재배포 조건)을 확인하지 못했으므로**, 변환·서브셋 없이 **원본 TTF 를 그대로** `public/fonts/` 에서 제공합니다. 파일이 커서(약 14MB) 배포 전 약관 확인 후 최적화 여부를 결정합니다.
+- **마루 부리 (MaruBuri, Light·Regular)** — Light: 섹션 제목·브랜드 포인트, Regular: 상단 nav 메뉴. 네이버 배포, SIL Open Font License 1.1 (https://hangeul.naver.com/fonts/search?f=maru). 웹폰트 파일은 `@kfonts/maruburi`(OFL-1.1) 패키지의 `MaruBuri-Light.woff2`, `MaruBuri-Regular.woff2` 를 그대로 `public/fonts/` 에 두었습니다.
 - **Pretendard** — 본문·안내·메뉴명·가격·버튼. SIL Open Font License 1.1, Copyright (c) Kil Hyung-jin (https://github.com/orioncactus/pretendard). 대체 글꼴: Noto Sans KR(사용자 PC 에 있을 때).
-- 사이트 푸터에 "이 제작물은 아모레퍼시픽의 아리따글꼴을 사용하여 디자인 되었습니다." 문구를 표기합니다.
-- 역할을 섞지 않습니다: 상단 nav = 마루 부리 / 섹션 제목·브랜드 포인트 = 아리따 부리 / 본문·메뉴명·가격·버튼 = Pretendard.
+- 역할을 섞지 않습니다: 상단 nav = 마루 부리 / 섹션 제목·브랜드 포인트 = 마루 부리 Light / 본문·메뉴명·가격·버튼 = Pretendard.
 
 ## 디자인 방향
 
