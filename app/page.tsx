@@ -1,0 +1,144 @@
+import Link from "next/link";
+import { HeroSketch } from "@/components/sketch/HeroSketch";
+import { Wordmark } from "@/components/Wordmark";
+import { Photo } from "@/components/Photo";
+import { IconStrip } from "@/components/sketch/IconStrip";
+import { GrinderSketch } from "@/components/sketch/GrinderSketch";
+import { SketchDivider } from "@/components/sketch/SketchDivider";
+import { TableSketch } from "@/components/sketch/TableSketch";
+import { getSite, getNotices } from "@/lib/content";
+
+export default function HomePage() {
+  const site = getSite();
+  const notices = getNotices().items.filter((n) => n.published).sort((a, b) => Number(b.pinned) - Number(a.pinned));
+  return (
+    <>
+      {/* 히어로: 왼쪽 공식 영문 워드마크 / 오른쪽 펜화 스토리(도도한 고양이) */}
+      <section className="hero band-peach">
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <span className="status-chip">{site.status.banner.value}</span>
+            <h1 className="hero-title">
+              <span className="sr-only">{site.brand.nameKo.value}({site.brand.nameReading.value}) {site.brand.tagline.value}</span>
+              <Wordmark />
+            </h1>
+            <p className="hero-lead">문을 열기 전, 하나밖에 없는 공간을<br className="br-wide" /> 천천히 준비하고 있습니다.</p>
+            <div className="btn-row">
+              <Link className="btn" href="/story/">브랜드 스토리</Link>
+              <Link className="btn btn-ghost" href="/visit/">매장 안내</Link>
+            </div>
+          </div>
+          <HeroSketch />
+        </div>
+      </section>
+
+      {/* 이름의 뜻 */}
+      <section className="section band-white">
+        <div className="wrap center narrow">
+          <p className="eyebrow">Meaning of mooi</p>
+          <h2 className="display">하나밖에 없는, 무이</h2>
+          <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>을 뜻합니다.<br className="br-wide" /> 한 잔을 내리는 시간도, 한 접시를 차리는 손길도 그 이름처럼 준비하고 있습니다.</p>
+          <Link className="text-link" href="/story/">브랜드 스토리 읽기</Link>
+          <IconStrip />
+        </div>
+      </section>
+
+      {/* 와이드 감성 컷 */}
+      <div className="wrap wide-cut">
+        <Photo id="brunch" frame="wide" />
+      </div>
+
+      {/* Drip Coffee & Brunch */}
+      <section className="section band-beige slant">
+        <div className="wrap center">
+          <p className="eyebrow">Drip Coffee &amp; Brunch</p>
+          <h2 className="display">천천히 내린 커피와<br /> 정성껏 차린 한 접시</h2>
+          <div className="duo">
+            <div className="duo-item">
+              <Photo id="drip" frame="blob" />
+              <h3>드립 커피</h3>
+              <p className="muted">한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
+            </div>
+            <div className="duo-item duo-offset">
+              <Photo id="lunchbox" frame="circle" />
+              <h3>브런치 · 도시락</h3>
+              <p className="muted">브런치와 도시락 메뉴를 준비하고 있습니다.</p>
+            </div>
+          </div>
+          <p className="muted">메뉴와 가격은 확정되는 대로 안내합니다.</p>
+          <Link className="btn btn-ghost" href="/menu/">메뉴 안내</Link>
+        </div>
+      </section>
+
+      {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
+      <section className="section band-white slant rev art-after">
+        <div className="wrap center">
+          <p className="eyebrow">Coffee Story</p>
+          <h2 className="display">커피 이야기</h2>
+          <div className="coffee-story">
+            <GrinderSketch />
+            <div className="coffee-copy">
+              <h3>한 잔을 위한 시간</h3>
+              <div className="rule" aria-hidden="true" />
+              <p className="lead">원두를 갈고, 물을 천천히 부어<br className="br-wide" /> 한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
+              <p className="muted">사용할 원두와 산지는 확정되는 대로 안내합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 사선 구분선: 주전자·원두 펜화가 두 섹션 경계에 걸친다 */}
+      <div className="bridge" aria-hidden="true"><SketchDivider /></div>
+
+      {/* 공간 */}
+      <section className="section band-peach slant art-before">
+        <div className="wrap center">
+          <p className="eyebrow">Space</p>
+          <h2 className="display">햇살이 머무는 자리</h2>
+          <p className="lead narrow">인테리어 공사가 한창입니다. 도면을 바탕으로 그려 본 모습처럼, 편히 머물 수 있는 공간을 만들고 있습니다.</p>
+          <div className="space-pair">
+            <Photo id="interior" frame="arch" />
+            <Photo id="interior-plan" frame="blob-alt" />
+          </div>
+        </div>
+      </section>
+
+      {/* 찾아오는 곳 */}
+      <section className="section band-white slant rev art-after">
+        <div className="wrap center">
+          <p className="eyebrow">Visit</p>
+          <h2 className="display">찾아오시는 곳</h2>
+          <div className="visit-teaser">
+            <Photo id="exterior" frame="arch" className="exterior" />
+            <div className="visit-copy">
+              <p className="address">{site.location.address.value}</p>
+              <p className="muted">{site.location.areaNote.value}</p>
+              <p className="muted">{site.status.state.value}입니다.</p>
+              <Link className="btn" href="/visit/">매장 안내 보기</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 테이블·의자 펜화: 섹션 경계에 걸침 */}
+      <div className="bridge" aria-hidden="true"><TableSketch /></div>
+
+      {/* 공지 */}
+      <section className="section band-beige slant art-before">
+        <div className="wrap center narrow">
+          <p className="eyebrow">Notice</p>
+          <h2 className="display">공지</h2>
+          <div className="notice-list">
+            {notices.map((n) => (
+              <article className="notice" key={n.id}>
+                {n.date && <time dateTime={n.date}>{n.date}</time>}
+                <h3>{n.title}</h3>
+                <p>{n.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
