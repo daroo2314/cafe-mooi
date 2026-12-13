@@ -1,0 +1,75 @@
+/** 값 하나의 확정 여부를 함께 들고 다니는 기본 단위. confirmed:false 이면 value 는 반드시 null. */
+export type Field<T = string> = {
+  value: T | null;
+  confirmed: boolean;
+  /** 임시 값(예: 로컬 샘플용 이메일). 배포 전 교체 필요 */
+  temporary?: boolean;
+};
+
+export type Site = {
+  brand: { nameKo: Field; nameReading: Field; tagline: Field; meaning: Field };
+  status: { state: Field; banner: Field; openDate: Field };
+  location: { address: Field; areaNote: Field };
+  contact: { email: Field; phone: Field };
+  social: { id: string; label: string; url: string | null; confirmed: boolean; note?: string }[];
+  inquiryPolicy: { id: string; label: string; value: string | null; confirmed: boolean }[];
+};
+
+export type HoursDay = {
+  id: string;
+  label: string;
+  open: string | null;
+  close: string | null;
+  closed: boolean | null;
+  confirmed: boolean;
+};
+export type Hours = {
+  weekly: HoursDay[];
+  facts: { id: string; label: string; value: string | null; confirmed: boolean }[];
+};
+
+export type MenuItem = {
+  id: string;
+  categoryId: string;
+  name: string | null;
+  description: string | null;
+  price: number | null;
+  imageId: string | null;
+  confirmed: boolean;
+};
+export type Menu = {
+  categories: { id: string; name: string; order: number }[];
+  items: MenuItem[];
+  notes: { id: string; text: string; confirmed: boolean }[];
+};
+
+export type Notice = {
+  id: string;
+  title: string;
+  body: string;
+  date: string | null;
+  pinned: boolean;
+  published: boolean;
+};
+export type Notices = { items: Notice[] };
+
+/** "가로:세로". 실제 촬영본도 이 규격(비율)으로 맞춰 같은 파일명으로 교체한다. 예: "1122:1402" */
+export type ImageRatio = `${number}:${number}`;
+export type ImageEntry = {
+  id: string;
+  section: string;
+  /** public/images/<section>/<file> 의 파일명. 사진이 없으면 null */
+  file: string | null;
+  alt: string;
+  ratio: ImageRatio;
+  /** 원본 픽셀 크기(레이아웃 흔들림 방지용). 사진이 없으면 생략 */
+  width?: number;
+  height?: number;
+  /** 사진이 아직 없어 빈 자리만 그릴 때 true */
+  placeholder: boolean;
+  /** 오픈 준비 중 무드/예상 이미지면 true → 화면에 sampleNotice 안내가 항상 함께 표시된다. 실제 촬영본으로 바꾸면 이 줄만 지운다 */
+  sample?: boolean;
+  /** 이미지 설명(관리용 메모, 화면에는 나오지 않음) */
+  note?: string;
+};
+export type Images = { sampleNotice: string; items: ImageEntry[] };

@@ -1,0 +1,17 @@
+{
+  "weekly": [
+    { "id": "mon", "label": "월요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "tue", "label": "화요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "wed", "label": "수요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "thu", "label": "목요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "fri", "label": "금요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "sat", "label": "토요일", "open": null, "close": null, "closed": null, "confirmed": false },
+    { "id": "sun", "label": "일요일", "open": null, "close": null, "closed": null, "confirmed": false }
+  ],
+  "facts": [
+    { "id": "holiday", "label": "휴무일", "value": null, "confirmed": false },
+    { "id": "parking", "label": "주차", "value": null, "confirmed": false },
+    { "id": "delivery", "label": "배달", "value": null, "confirmed": false },
+    { "id": "pickup", "label": "픽업", "value": null, "confirmed": false }
+  ]
+}

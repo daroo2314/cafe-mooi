@@ -1,0 +1,12 @@
+{
+  "sampleNotice": "현재 사진은 오픈 준비 중 무드/예상 이미지입니다",
+  "items": [
+    { "id": "drip", "section": "sample", "file": "drip.png", "alt": "유리 드리퍼에 뜨거운 물을 부어 커피를 내리는 모습", "ratio": "1122:1402", "width": 1122, "height": 1402, "placeholder": false, "sample": true, "note": "핸드드립 커피 무드" },
+    { "id": "brunch", "section": "sample", "file": "brunch.png", "alt": "나무 테이블 위 연어·달걀·아보카도 샌드위치와 커피 한 잔", "ratio": "1402:1122", "width": 1402, "height": 1122, "placeholder": false, "sample": true, "note": "브런치·샌드위치 무드" },
+    { "id": "interior", "section": "sample", "file": "interior.png", "alt": "햇살이 드는 따뜻한 베이지 톤의 카페 내부와 올리브 나무", "ratio": "1122:1402", "width": 1122, "height": 1402, "placeholder": false, "sample": true, "note": "매장 내부 눈높이 무드" },
+    { "id": "lunchbox", "section": "sample", "file": "lunchbox.png", "alt": "종이 상자에 담긴 샌드위치·샐러드 도시락과 드립백 커피", "ratio": "1402:1122", "width": 1402, "height": 1122, "placeholder": false, "sample": true, "note": "브런치·도시락 박스 무드" },
+    { "id": "exterior", "section": "sample", "file": "exterior.png", "alt": "붉은 벽돌 건물 1층, mooi 어닝이 달린 통유리 매장 외관", "ratio": "1083:1452", "width": 1083, "height": 1452, "placeholder": false, "sample": true, "note": "실제 건물 외관 정리본(빨간 차·콘 제거)" },
+    { "id": "interior-plan", "section": "sample", "file": "interior-plan.png", "alt": "원형 테이블과 반원형 바가 놓인 매장 내부를 위에서 본 조감도", "ratio": "1491:1055", "width": 1491, "height": 1055, "placeholder": false, "sample": true, "note": "Plan_A 도면 기반 인테리어 3D 조감도" },
+    { "id": "menu-placeholder", "section": "menu", "file": null, "alt": "메뉴 사진이 들어갈 자리", "ratio": "1:1", "placeholder": true }
+  ]
+}

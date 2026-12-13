@@ -1,0 +1,29 @@
+{
+  "brand": {
+    "nameKo": { "value": "카페 mooi", "confirmed": true },
+    "nameReading": { "value": "카페 무이", "confirmed": true },
+    "tagline": { "value": "Drip Coffee & Brunch", "confirmed": true },
+    "meaning": { "value": "유일무이(하나밖에 없는 특별함)", "confirmed": true }
+  },
+  "status": {
+    "state": { "value": "개점 준비 중(인테리어 공사 중)", "confirmed": true },
+    "banner": { "value": "곧 오픈 예정", "confirmed": true },
+    "openDate": { "value": null, "confirmed": false }
+  },
+  "location": {
+    "address": { "value": "경기도 평택시 함박산3길 14, 1층", "confirmed": true },
+    "areaNote": { "value": "고덕동, 빌딩 에이스그린텍", "confirmed": true }
+  },
+  "contact": {
+    "email": { "value": "dolswe01@gmail.com", "confirmed": true, "temporary": true },
+    "phone": { "value": null, "confirmed": false }
+  },
+  "social": [
+    { "id": "instagram", "label": "SNS", "url": null, "confirmed": false, "note": "곧 오픈 예정" }
+  ],
+  "inquiryPolicy": [
+    { "id": "min-people", "label": "최소 인원", "value": null, "confirmed": false },
+    { "id": "deadline", "label": "문의 마감", "value": null, "confirmed": false },
+    { "id": "payment", "label": "결제 방식", "value": null, "confirmed": false }
+  ]
+}

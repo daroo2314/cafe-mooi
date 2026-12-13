@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": "opening-soon",
+      "title": "곧 오픈 예정",
+      "body": "카페 mooi는 현재 개점 준비 중(인테리어 공사 중)입니다. 오픈 일정과 운영 안내는 확정되는 대로 이곳에 알려드리겠습니다.",
+      "date": null,
+      "pinned": true,
+      "published": true
+    }
+  ]
+}
