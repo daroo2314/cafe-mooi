@@ -33,7 +33,7 @@ export default function MenuPage() {
               <h2 className="display">메뉴 준비 중</h2>
               <div className="duo">
                 <div className="duo-item">
-                  <Photo id="drip" frame="circle" />
+                  <Photo id="drip" frame="circle" shape="muffin" />
                   <h3>Drip Coffee</h3>
                   <ul className="menu-lines">
                     <li><span>메뉴명</span><Pending /></li>
@@ -41,7 +41,7 @@ export default function MenuPage() {
                   </ul>
                 </div>
                 <div className="duo-item duo-offset">
-                  <Photo id="brunch" frame="blob" />
+                  <Photo id="brunch" frame="blob" shape="wedge" />
                   <h3>Brunch</h3>
                   <ul className="menu-lines">
                     <li><span>메뉴명</span><Pending /></li>
@@ -52,7 +52,7 @@ export default function MenuPage() {
             </div>
           </section>
           <div className="wrap wide-cut">
-            <Photo id="lunchbox" frame="wide" />
+            <Photo id="lunchbox" frame="wide" shape="batard" />
           </div>
         </>
       ) : (

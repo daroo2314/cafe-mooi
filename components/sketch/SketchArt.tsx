@@ -5,7 +5,7 @@ import type { SketchData, SketchStroke } from "./types";
  * 같은 g(움직이는 부분)의 선은 <g class="g-이름"> 으로 묶어 CSS 로만 움직인다.
  * 외곽선·해칭에는 pathLength=1 을 줘서 SketchDraw 가 "펜으로 그려지는" 전환을 걸 수 있게 한다.
  */
-export function SketchArt({ data, label, className }: { data: SketchData; label?: string; className?: string }) {
+export function SketchPaths({ data }: { data: SketchData }) {
   const blocks: { g?: string; items: SketchStroke[] }[] = [];
   const byGroup = new Map<string, SketchStroke[]>();
   for (const s of data.s) {
@@ -27,11 +27,7 @@ export function SketchArt({ data, label, className }: { data: SketchData; label?
     return <path key={i} d={s.d} className={`k-${s.k}`} {...(drawable ? { pathLength: 1 } : {})} />;
   };
   return (
-    <svg
-      viewBox={`0 0 ${data.w} ${data.h}`}
-      className={className}
-      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
-    >
+    <>
       {blocks.map((b, bi) =>
         b.g ? (
           <g key={bi} className={`g-${b.g.replace(/\d+$/, "")} g-${b.g}`}>{b.items.map(draw)}</g>
@@ -39,6 +35,18 @@ export function SketchArt({ data, label, className }: { data: SketchData; label?
           b.items.map((s, i) => draw(s, bi * 10000 + i))
         ),
       )}
+    </>
+  );
+}
+
+export function SketchArt({ data, label, className }: { data: SketchData; label?: string; className?: string }) {
+  return (
+    <svg
+      viewBox={`0 0 ${data.w} ${data.h}`}
+      className={className}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+    >
+      <SketchPaths data={data} />
     </svg>
   );
 }

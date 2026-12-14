@@ -55,7 +55,7 @@ export default function InquiryPage() {
       </section>
 
       <div className="wrap wide-cut">
-        <Photo id="lunchbox" frame="wide" />
+        <Photo id="lunchbox" frame="wide" shape="loaf" />
       </div>
 
       <section className="section band-beige">

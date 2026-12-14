@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { HeroSketch } from "@/components/sketch/HeroSketch";
-import { Wordmark } from "@/components/Wordmark";
+import { HeroStory } from "@/components/sketch/HeroStory";
+import { asset } from "@/lib/asset";
 import { Photo } from "@/components/Photo";
 import { IconStrip } from "@/components/sketch/IconStrip";
 import { GrinderSketch } from "@/components/sketch/GrinderSketch";
@@ -16,14 +16,26 @@ export default function HomePage() {
   const notices = getNotices().items.filter((n) => n.published).sort((a, b) => Number(b.pinned) - Number(a.pinned));
   return (
     <>
-      {/* 히어로: 왼쪽 공식 영문 워드마크 / 오른쪽 펜화 스토리(도도한 고양이) */}
+      {/* 히어로: 왼쪽 공식 로고(원본 색 그대로) / 오른쪽 펜화 스토리(손이 고양이를 안아 올림). 이전 장면은 HeroSketch.tsx */}
       <section className="hero band-peach">
         <div className="wrap hero-grid">
           <div className="hero-text">
             <span className="status-chip">{od.confirmed && od.value ? `${od.value} 오픈${od.tentative ? " 예정" : ""}` : site.status.banner.value}</span>
             <h1 className="hero-title">
               <span className="sr-only">{site.brand.nameKo.value}({site.brand.nameReading.value}) {site.brand.tagline.value}</span>
-              <Wordmark />
+              {/* 공식 로고 cafe-mooi_cat3_en 원본 색·형태 그대로(여백만 자른 WebP). 다크 모드는 크림 카드 위 */}
+              <span className="hero-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset("/brand/hero-logo-840.webp")}
+                  srcSet={`${asset("/brand/hero-logo-600.webp")} 600w, ${asset("/brand/hero-logo-840.webp")} 840w`}
+                  sizes="(max-width: 880px) 300px, 420px"
+                  width={1295}
+                  height={792}
+                  alt=""
+                  decoding="async"
+                />
+              </span>
             </h1>
             <p className="hero-lead">문을 열기 전, 하나밖에 없는 공간을<br className="br-wide" /> 천천히 준비하고 있습니다.</p>
             <div className="btn-row">
@@ -31,7 +43,7 @@ export default function HomePage() {
               <Link className="btn btn-ghost" href="/visit/">매장 안내</Link>
             </div>
           </div>
-          <HeroSketch />
+          <HeroStory />
         </div>
       </section>
 
@@ -48,7 +60,7 @@ export default function HomePage() {
 
       {/* 와이드 감성 컷 */}
       <div className="wrap wide-cut">
-        <Photo id="brunch" frame="wide" />
+        <Photo id="brunch" frame="wide" shape="batard" />
       </div>
 
       {/* Drip Coffee & Brunch */}
@@ -58,12 +70,12 @@ export default function HomePage() {
           <h2 className="display">천천히 내린 커피와<br /> 정성껏 차린 한 접시</h2>
           <div className="duo">
             <div className="duo-item">
-              <Photo id="drip" frame="blob" />
+              <Photo id="drip" frame="blob" shape="muffin" />
               <h3>드립 커피</h3>
               <p className="muted">한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
             </div>
             <div className="duo-item duo-offset">
-              <Photo id="lunchbox" frame="circle" />
+              <Photo id="lunchbox" frame="circle" shape="roll" />
               <h3>브런치 · 도시락</h3>
               <p className="muted">브런치와 도시락 메뉴를 준비하고 있습니다.</p>
             </div>
@@ -100,8 +112,8 @@ export default function HomePage() {
           <h2 className="display">햇살이 머무는 자리</h2>
           <p className="lead narrow">인테리어 공사가 한창입니다. 도면을 바탕으로 그려 본 모습처럼, 편히 머물 수 있는 공간을 만들고 있습니다.</p>
           <div className="space-pair">
-            <Photo id="interior" frame="arch" />
-            <Photo id="interior-plan" frame="blob-alt" />
+            <Photo id="interior" frame="arch" shape="toast" />
+            <Photo id="interior-plan" frame="blob-alt" shape="loaf" />
           </div>
         </div>
       </section>
@@ -112,7 +124,7 @@ export default function HomePage() {
           <p className="eyebrow">Visit</p>
           <h2 className="display">찾아오시는 곳</h2>
           <div className="visit-teaser">
-            <Photo id="exterior" frame="arch" className="exterior" />
+            <Photo id="exterior" frame="arch" shape="toast" className="exterior" />
             <div className="visit-copy">
               <p className="address">{site.location.address.value}</p>
               <p className="muted">{site.location.areaNote.value}</p>

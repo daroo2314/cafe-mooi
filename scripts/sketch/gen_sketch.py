@@ -112,6 +112,8 @@ class Art:
             self.strokes.append({"d": path_d(wobble(q, amp * 1.2)), "k": "h", **({"g": g} if g else {})})
 
     def h(self, poly, angle, spacing, g=None, dark=False, **kw):
+        # 12/14 선 굵기 통일: 선이 굵어진 만큼 해칭 간격을 넓힌다(h 1.3배·최소 2.6, d 1.15배)
+        spacing = spacing * 1.15 if dark else max(2.6, spacing * 1.3)
         for ln in hatch(poly, angle, spacing, **kw):
             self.strokes.append({"d": path_d(ln), "k": "d" if dark else "h", **({"g": g} if g else {})})
 
@@ -254,7 +256,7 @@ def divider():
                                  bez((112, 44), (108, 70), (90, 78), (56, 78), 12), bez((56, 78), (20, 78), (4, 66), (0, 40), 12))]
     A.o(body, closed=True, twice=True)
     A.h(body, 64, 2.4, trim=.06)
-    A.h(body, -20, 4.5, trim=.1, skip=.3)
+    # (검수 S3: 교차 방향 해칭 한 줄 뺌 — 한 방향만 남김)
     lid = [T(*p) for p in ell(58, 0, 30, 7, 180, 360, n=20)]
     A.o(lid, amp=.2)
     A.o([T(*p) for p in ell(58, -9, 5, 4, n=12)], closed=True, amp=.1)
@@ -303,7 +305,7 @@ def table():
     A.o(cup, closed=True, amp=.2)
     A.h(cup, 80, 1.8, trim=.05)
     A.o(ell(306, 106, 14, 3.5, n=20), closed=True, amp=.1)
-    A.h(ell(306, 106, 14, 3.5, n=20), 0, 1.1, dark=True)
+    A.h(ell(306, 106, 14, 3.5, n=20), 0, 1.1, g="cupin", dark=True)  # 모바일에서는 숨김(CSS)
     A.o(bez((320, 108), (330, 106), (330, 116), (318, 116), 8), amp=.1)
     for x in (300, 312):
         A.o(bez((x, 100), (x - 6, 90), (x + 6, 82), (x, 70), 12), g="steam", amp=.15)
@@ -312,7 +314,7 @@ def table():
         f = -1 if flip else 1
         seat = ell(cx, 178, 58, 15, n=60)
         A.o(seat, closed=True, twice=True)
-        A.h(seat, 90, 2.0, dark=True, trim=.04)
+        A.h(seat, 90, 2.8, dark=True, trim=.04)  # 12/14 검수 S2: 좌판 해칭 간격 ×1.4
         A.h(seat, 20 * f, 4.2, trim=.08)
         A.o(ell(cx, 184, 58, 15, 0, 180, n=40), amp=.3)
         # 등받이(곡선 살)

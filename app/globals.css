@@ -47,6 +47,10 @@
   --logo-fruit: #482f1c;
   --logo-paper: #ffffff;
   --focus: #1d4ed8;
+  /* 히어로 크림 카드(로고·펜화 장면). 라이트는 배경과 같은 색이라 보이지 않고, 다크는 #F7F1E8 카드 위에 원본 색 그대로 올린다 */
+  --card-bg: transparent; --card-paper: var(--peach); --card-ink: var(--ink);
+  /* 펜화 선 굵기: 다크 모드 보정 배율(밝은 선이 어두운 바탕에서 더 굵어 보임) */
+  --sk-k: 1; --sk-ho: .9;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,6 +59,7 @@
     --olive: #aeb98a; --clay: #e09a6c; --ink: #f1e9db; --mute: #a89e90; --line: #352c24;
     --mute-text: #b8ae9f; --clay-text: #e09a6c; --on-clay: #17130f;
     --logo-ink: #f1e9db; --logo-fruit: #c58a55; --logo-paper: #17130f; --focus: #8ab4ff;
+    --card-bg: #f7f1e8; --card-paper: #f7f1e8; --card-ink: #2b2926; --sk-k: .9; --sk-ho: .75;
     color-scheme: dark;
   }
 }
@@ -63,6 +68,7 @@
   --olive: #aeb98a; --clay: #e09a6c; --ink: #f1e9db; --mute: #a89e90; --line: #352c24;
   --mute-text: #b8ae9f; --clay-text: #e09a6c; --on-clay: #17130f;
   --logo-ink: #f1e9db; --logo-fruit: #c58a55; --logo-paper: #17130f; --focus: #8ab4ff;
+  --card-bg: #f7f1e8; --card-paper: #f7f1e8; --card-ink: #2b2926; --sk-k: .9; --sk-ho: .75;
   color-scheme: dark;
 }
 
@@ -191,8 +197,8 @@ img, svg { max-width: 100%; }
 .hero { padding: clamp(56px, 9vw, 128px) 0 clamp(64px, 10vw, 144px); }
 .hero-grid { display: grid; gap: clamp(36px, 5vw, 72px); grid-template-columns: 1fr 1.2fr; align-items: center; }
 .hero-text { text-align: center; }
-.hero-text .status-chip { display: inline-block; font-family: "Pretendard", sans-serif; font-weight: 600; font-size: .875rem; letter-spacing: .04em; color: var(--clay-text); border: 1px solid var(--clay-text); padding: 4px 16px; border-radius: 999px; margin-bottom: clamp(24px, 3vw, 36px); }
-.hero-title { margin: 0 auto clamp(24px, 3vw, 36px); line-height: 0; }
+.hero-text .status-chip { display: inline-block; font-family: "Pretendard", sans-serif; font-weight: 600; font-size: .875rem; letter-spacing: .04em; color: var(--clay-text); border: 1px solid var(--clay-text); padding: 4px 16px; border-radius: 999px; margin-bottom: 28px; }
+.hero-title { margin: 0 auto 32px; line-height: 0; }
 /* 공식 영문 워드마크(원본 픽셀 마스크). 형태는 그대로, 색만 테마를 따른다 */
 .wordmark-en {
   display: block; width: min(340px, 78%); aspect-ratio: 1817 / 765; margin-inline: auto;
@@ -201,6 +207,14 @@ img, svg { max-width: 100%; }
   mask: url("../public/brand/hero/wordmark-en.png") center / contain no-repeat;
 }
 @media (forced-colors: active) { .wordmark-en { background: CanvasText; } }
+/* 공식 로고 이미지(원본 색·형태 그대로, 늘이기·필터 없음). 다크 모드는 크림 카드 위(라이트에서는 카드가 투명) */
+.hero-logo { --lp: clamp(16px, 3vw, 28px); display: block; box-sizing: content-box; width: min(420px, 88%); max-width: calc(100% - 2 * var(--lp)); margin-inline: auto; padding: var(--lp); background: var(--card-bg); border-radius: 28px; }
+.hero-logo img { display: block; width: 100%; height: auto; aspect-ratio: 1295 / 792; }
+@media (max-width: 880px) {
+  .hero-text .status-chip { margin-bottom: 20px; }
+  .hero-title { margin-bottom: 24px; }
+  .hero-logo { width: min(300px, 78vw); min-width: 260px; border-radius: 20px; }
+}
 .hero-lead { font-size: clamp(1.0625rem, 1.5vw, 1.15rem); line-height: 1.95; margin-bottom: 28px; }
 .hero-text .btn-row { justify-content: center; }
 @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
@@ -246,11 +260,28 @@ img, svg { max-width: 100%; }
 .photo-frame { position: relative; overflow: hidden; background: var(--beige); }
 .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* 외곽은 components/PhotoShapes.tsx 의 SVG 형태로 자른다(사각형 없이 자연스러운 조약돌·쿠션). */
+/* 사진 프레임 = 빵 실루엣(12/14 v3). 되돌리기: 아래 다섯 줄을 지우고 바로 밑 주석의 조약돌 매핑 다섯 줄 주석을 푼다 */
+.f-blob .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
+.f-blob-alt .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
+.f-circle .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
+.f-arch .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
+.f-wide .photo-frame { -webkit-clip-path: url(#bread-batard); clip-path: url(#bread-batard); }
+/* 이전(조약돌·쿠션) 매핑 백업:
 .f-blob .photo-frame { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
 .f-blob-alt .photo-frame { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
 .f-circle .photo-frame { -webkit-clip-path: url(#shape-cushion-c); clip-path: url(#shape-cushion-c); }
 .f-arch .photo-frame { -webkit-clip-path: url(#shape-arch); clip-path: url(#shape-arch); }
 .f-wide .photo-frame { -webkit-clip-path: url(#shape-pebble); clip-path: url(#shape-pebble); }
+*/
+/* 빵 프레임 v2(12/14): 사진마다 shape 로 모양을 고른다(Photo shape → .s-*). 위 f-* 규칙보다 뒤에 두어 shape 가 있으면 이긴다.
+   v2 를 되돌리려면 아래 일곱 줄만 지우면 위의 f-* 빵(v1) 매핑으로 돌아간다 */
+.s-toast .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
+.s-muffin .photo-frame { -webkit-clip-path: url(#bread-muffin); clip-path: url(#bread-muffin); }
+.s-roll .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
+.s-batard .photo-frame { -webkit-clip-path: url(#bread-batard); clip-path: url(#bread-batard); }
+.s-loaf .photo-frame { -webkit-clip-path: url(#bread-loaf); clip-path: url(#bread-loaf); }
+.s-croissant .photo-frame { -webkit-clip-path: url(#bread-croissant); clip-path: url(#bread-croissant); }
+.s-wedge .photo-frame { -webkit-clip-path: url(#bread-wedge); clip-path: url(#bread-wedge); }
 .photo.is-empty { display: grid; place-items: center; background: var(--beige); border: 1px dashed var(--mute-text); color: var(--mute-text); font-size: .9375rem; border-radius: 50%; }
 /* 무드/예상 이미지 안내: sample:true 사진에는 항상 함께 보인다 */
 .sample-note { margin: 14px auto 0; font-size: .8125rem; line-height: 1.6; color: var(--mute-text); text-align: center; letter-spacing: .01em; }
@@ -320,14 +351,23 @@ img, svg { max-width: 100%; }
 .band-peach { --paper: var(--peach); }
 .sketch svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sketch path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
-.sketch .k-o { stroke-width: 1.15; }
-.sketch .k-h { stroke-width: .55; opacity: .9; }
-.sketch .k-d { stroke-width: .75; }
+/* 선 굵기(12/14 통일): 화면에 보이는 굵기 기준(PC 외곽 2.0px · 진한 해칭 1.1px · 해칭 .7px / 모바일 1.6 · .9 · .55).
+   viewBox 숫자는 그림마다 줄어드는 비율이 달라서, 그림별 변수 --sk-o/--sk-d/--sk-h 를 '목표 px × (viewBox 폭 ÷ 화면 폭)'으로 계산해 둔다.
+   다크 모드는 --sk-k(.9)를 곱한다. vector-effect 는 쓰지 않는다(선 그리기 pathLength 와 충돌 위험). 로고에는 적용하지 않는다. */
+.sketch { --sk-o: 1.15; --sk-d: .75; --sk-h: .55; }
+.sketch .k-o { stroke-width: calc(var(--sk-o) * var(--sk-k)); }
+.sketch .k-h { stroke-width: calc(var(--sk-h) * var(--sk-k)); opacity: var(--sk-ho); }
+.sketch .k-d { stroke-width: calc(var(--sk-d) * var(--sk-k)); }
 .sketch .k-fill { fill: var(--paper); stroke: none; }
-.sketch .k-paper { stroke: var(--paper); stroke-width: .9; }
+.sketch .k-paper { stroke: var(--paper); stroke-width: calc(var(--sk-o) * .8 * var(--sk-k)); }
 .sketch .k-grain { stroke-width: 2.4; }
-.sketch .k-eye { fill: #4f86b8; stroke: var(--ink); stroke-width: .9; }
-.sketch .k-lid { fill: var(--paper); stroke: var(--ink); stroke-width: .9; }
+.sketch .k-eye { fill: #4f86b8; stroke: var(--ink); stroke-width: calc(var(--sk-d) * var(--sk-k)); }
+.sketch .k-lid { fill: var(--paper); stroke: var(--ink); stroke-width: calc(var(--sk-d) * var(--sk-k)); }
+@media (max-width: 760px) {
+  :root { --sk-ho: .65; }
+  :root[data-theme="dark"] { --sk-ho: .55; }
+}
+@media (max-width: 760px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sk-ho: .55; } }
 .sketch .g-lid, .sketch .g-grounds { opacity: 0; }
 .sketch [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .sketch[data-sketch="armed"] [pathLength] { stroke-dashoffset: 1; }
@@ -344,20 +384,19 @@ img, svg { max-width: 100%; }
 .icon-strip li + li::before { content: "·"; position: absolute; left: calc(clamp(8px, 3vw, 40px) / -2 - 3px); bottom: 6px; color: var(--mute-text); }
 .icon-strip a { display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); border-radius: 12px; padding: 6px 4px; }
 .icon-strip svg { width: clamp(60px, 12vw, 88px); }
-.icon-strip .k-o { stroke-width: .9; }
-.icon-strip .k-h { stroke-width: .45; }
+/* 아이콘 띠 선 굵기: 아래 '그림별 선 굵기' 표 */
 .icon-label { font-size: .875rem; font-weight: 400; letter-spacing: .02em; white-space: nowrap; }
 .icon-strip a:hover .icon-label { text-decoration: underline; text-underline-offset: 6px; }
 .icon-strip[data-sketch="armed"] .icon-label { opacity: 0; transform: translateY(8px); }
 .icon-strip[data-sketch="drawn"] .icon-label { transition: opacity .7s ease, transform .7s ease; transition-delay: calc(1.7s + var(--i) * .38s); }
-@media (max-width: 420px) { .icon-label { font-size: .8125rem; } }
+@media (max-width: 420px) { .icon-label { font-size: .8125rem; white-space: normal; word-break: keep-all; text-align: center; line-height: 1.5; } }
 
 /* ② 커피 이야기: 큰 펜화 + 짧은 설명(왼쪽 그림이 살짝 넘쳐 나오게) */
 .coffee-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 5vw, 72px); align-items: center; max-width: 1000px; margin: clamp(24px, 4vw, 48px) auto 0; }
 .coffee-story .grinder { margin: 0 0 0 clamp(-60px, -4vw, 0px); }
 .coffee-copy { text-align: center; }
 .coffee-copy h3 { margin-bottom: 14px; }
-.coffee-copy .rule { width: 160px; height: 1px; background: var(--ink); margin: 0 auto 20px; opacity: .7; }
+.coffee-copy .rule { width: 200px; height: 1px; background: var(--ink); margin: 0 auto 20px; opacity: .7; }
 @media (max-width: 760px) { .coffee-story { grid-template-columns: 1fr; max-width: 460px; } .coffee-story .grinder { margin: 0; } }
 .g-crank { transform-box: view-box; transform-origin: 210px 104px; }
 .g-steam path, .g-stream path { stroke-dasharray: none; }
@@ -379,7 +418,6 @@ img, svg { max-width: 100%; }
 .bridge { position: relative; z-index: 5; height: 0; pointer-events: none; }
 .bridge > .sketch { position: absolute; left: 50%; top: 0; }
 .sketch-divider { width: min(1200px, 100vw); transform: translate(-50%, -72%); }
-.sketch-divider .k-o { stroke-width: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .sketch-divider[data-sketch="drawn"] .g-stream path { animation: stream 1.6s 1.6s ease-in-out infinite; }
   .sketch-divider[data-sketch="drawn"] .g-bean0 { animation: bean-float 3.2s 1.6s ease-in-out infinite; }
@@ -419,14 +457,14 @@ img, svg { max-width: 100%; }
 
 /* 다리(bridge) 펜화가 걸치는 자리만큼 위·아래 섹션에 여백을 더 준다 */
 .section.art-after { padding-bottom: calc(clamp(80px, 12vw, 168px) + clamp(60px, 9vw, 130px)); }
-.section.slant.art-before { padding-top: calc(clamp(80px, 12vw, 168px) + var(--sl) + clamp(80px, 11vw, 160px)); }
+.section.slant.art-before { padding-top: calc(clamp(80px, 12vw, 168px) + var(--sl) + clamp(80px, 11vw, 200px)); }
 /* 경계에 걸친 펜화가 가로 스크롤을 만들지 않게 */
 html, body { overflow-x: clip; }
 
 /* ───────── 히어로 펜화 스토리 ─────────
    순서: 지붕·아치창(0) → 올리브 가지(1) → 고양이(2) → 커피잔(3). 이후 도도한 동작이 반복된다. */
 .sketch .k-spot { fill: var(--paper); stroke: none; }
-.sketch .k-light { stroke: var(--paper); stroke-width: .8; }
+.sketch .k-light { stroke: var(--paper); stroke-width: calc(var(--sk-o) * .7 * var(--sk-k)); }
 .hero-sketch { margin: 0; width: 100%; }
 .hero-sketch .g-frame { --i: 0; }
 .hero-sketch .g-branch { --i: 1.3; }
@@ -472,3 +510,54 @@ html, body { overflow-x: clip; }
   color: color-mix(in srgb, var(--ink) 86%, var(--bg));
 }
 .lead strong { font-weight: 400; color: var(--olive); }
+
+
+/* ───────── 그림별 선 굵기(화면 px 기준 계산값) ─────────
+   값 = 목표 px × (viewBox 폭 ÷ 실제 표시 폭). 표시 폭은 1440px / 390px 화면에서 잰 값(개발실장 캡처 확인). */
+.icon-strip { --sk-o: 2.18; --sk-d: 1.2; --sk-h: .76; }
+.grinder { --sk-o: 1.69; --sk-d: .93; --sk-h: .59; }
+.sketch-divider { --sk-o: 2; --sk-d: 1.1; --sk-h: .7; }
+.table-sketch { --sk-o: 2.29; --sk-d: 1.26; --sk-h: .8; }
+.cat-sketch { --sk-o: 1.89; --sk-d: 1.04; --sk-h: .66; }
+@media (max-width: 760px) {
+  .icon-strip { --sk-o: 2.56; --sk-d: 1.44; --sk-h: .88; }
+  .grinder { --sk-o: 2.47; --sk-d: 1.39; --sk-h: .7; }
+  .sketch-divider { --sk-o: 4.92; --sk-d: 2.77; }
+  .sketch-divider .k-h { display: none; }
+  .table-sketch .g-cupin { display: none; }
+  .table-sketch { --sk-o: 3.06; --sk-d: 1.72; --sk-h: 1.05; }
+  .cat-sketch { --sk-o: 1.52; --sk-d: .85; --sk-h: .52; }
+}
+
+/* ───────── 히어로 스토리(확정 원화 v13): bg 위 장면 4장의 opacity 만 15초 한 바퀴 ───────── */
+.hero-story { margin: 0; width: 100%; --hv-h: clamp(420px, calc(100svh - 300px), 600px); }
+/* 크림 카드: 라이트는 투명(바탕과 같음), 다크는 #F7F1E8 */
+.hs-card { background: var(--card-bg); border-radius: 28px; padding: clamp(16px, 3vw, 28px); width: fit-content; max-width: 100%; margin-inline: auto; }
+.hv { position: relative; aspect-ratio: 1000 / 1095; width: calc(var(--hv-h) * 1000 / 1095); max-width: 100%; isolation: isolate; mix-blend-mode: multiply; }
+/* brightness 1.015: 원화 종이(252~254)를 순백으로 올려 multiply 뒤 네모 테두리가 남지 않게 */
+.hv img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: brightness(1.015); }
+.hv-scene { opacity: 0; }
+.hm-name { font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .hero-story .hv-s4 { opacity: 1; } }
+/* 노출 시간에 페이드 인·아웃 0.5초씩 포함. 장면 사이는 1초 동안 빈 배경 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-story[data-loop] .hv-s1 { animation: hv-s1 15s linear infinite both; }
+  .hero-story[data-loop] .hv-s2 { animation: hv-s2 15s linear infinite both; }
+  .hero-story[data-loop] .hv-s3 { animation: hv-s3 15s linear infinite both; }
+  .hero-story[data-loop] .hv-s4 { animation: hv-s4 15s linear infinite both; }
+  .hero-story[data-loop="off"] .hv-scene { animation-play-state: paused; }
+}
+@keyframes hv-s1 { 0% { opacity: 0; } 3.333%, 13.333% { opacity: 1; } 16.667%, 100% { opacity: 0; } }
+@keyframes hv-s2 { 0%, 23.333% { opacity: 0; } 26.667%, 36.667% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes hv-s3 { 0%, 46.667% { opacity: 0; } 50%, 63.333% { opacity: 1; } 66.667%, 100% { opacity: 0; } }
+@keyframes hv-s4 { 0%, 73.333% { opacity: 0; } 76.667%, 90% { opacity: 1; } 93.333%, 100% { opacity: 0; } }
+
+@media (min-width: 881px) {
+  .hero { padding-top: clamp(20px, 2.5vw, 36px); }
+  /* 왼쪽 로고 열은 (캡션을 뺀) 그림 높이의 가운데에 맞춘다 */
+  .hero-grid { align-items: start; }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; min-height: calc(clamp(420px, calc(100svh - 300px), 600px) + 2 * clamp(16px, 3vw, 28px)); }
+  .hero-text .status-chip { align-self: center; }
+}
+@media (max-width: 880px) { .hs-card { border-radius: 20px; } }
+@media (max-width: 760px) { .hs-card { width: auto; } .hv { width: 100%; } }

@@ -7,6 +7,8 @@ import { asset } from "@/lib/asset";
  * - arch: 위가 둥근 아치     - wide: 섹션 사이 와이드 감성 컷(모서리 크게 둥글게)
  */
 export type Frame = "blob" | "blob-alt" | "circle" | "arch" | "wide";
+/** 빵 실루엣 모양(사진마다 고른다). frame 은 사진 비율용, shape 는 clip-path 용. 없으면 frame 의 f-* 모양을 쓴다 */
+export type Shape = "toast" | "muffin" | "roll" | "batard" | "loaf" | "croissant" | "wedge";
 
 /**
  * images.json 의 id 로 사진을 그린다.
@@ -16,6 +18,7 @@ export type Frame = "blob" | "blob-alt" | "circle" | "arch" | "wide";
 export function Photo({
   id,
   frame = "blob",
+  shape,
   label,
   className,
   hideNotice = false,
@@ -23,6 +26,7 @@ export function Photo({
 }: {
   id: string;
   frame?: Frame;
+  shape?: Shape;
   label?: string;
   className?: string;
   /** 같은 묶음에서 안내 문구를 한 번만 보여 줄 때만 쓴다(그 묶음 옆에 NoticeLine 을 반드시 둘 것) */
@@ -34,7 +38,7 @@ export function Photo({
   if (!img) throw new Error(`images.json 에 id "${id}" 가 없습니다.`);
   const [w, h] = img.ratio.split(":").map(Number);
   const aspect = frame === "circle" ? "1 / 1" : `${w} / ${h}`;
-  const cls = ["photo", `f-${frame}`, className].filter(Boolean).join(" ");
+  const cls = ["photo", `f-${frame}`, shape ? `s-${shape}` : "", className].filter(Boolean).join(" ");
 
   if (img.placeholder || !img.file) {
     return (

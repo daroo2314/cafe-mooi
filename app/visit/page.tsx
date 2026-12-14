@@ -20,7 +20,7 @@ export default function VisitPage() {
           <p className="eyebrow">Location</p>
           <h2 className="display">위치</h2>
           <div className="visit-teaser">
-            <Photo id="exterior" frame="arch" className="exterior" priority />
+            <Photo id="exterior" frame="arch" shape="toast" className="exterior" priority />
             <div className="visit-copy">
               <p className="address"><Fact field={site.location.address} /></p>
               <p className="muted"><Fact field={site.location.areaNote} /></p>
@@ -64,7 +64,7 @@ export default function VisitPage() {
           <h2 className="display">공사 현황</h2>
           <p className="lead narrow">{site.status.state.value}입니다. 아래는 도면을 바탕으로 그려 본 내부 모습이며, 오픈 일정이 정해지면 공지로 알려드리겠습니다.</p>
           <div className="plan-wide">
-            <Photo id="interior-plan" frame="wide" />
+            <Photo id="interior-plan" frame="wide" shape="loaf" />
           </div>
         </div>
       </section>

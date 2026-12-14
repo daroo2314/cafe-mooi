@@ -22,7 +22,7 @@ export default function StoryPage() {
           <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>을 뜻합니다.</p>
         </div>
         <div className="wrap story-photo">
-          <Photo id="interior" frame="arch" />
+          <Photo id="interior" frame="arch" shape="toast" />
         </div>
       </section>
 
@@ -36,7 +36,7 @@ export default function StoryPage() {
       </section>
 
       <div className="wrap wide-cut">
-        <Photo id="drip" frame="wide" className="crop-wide" />
+        <Photo id="drip" frame="wide" shape="croissant" className="crop-wide" />
       </div>
 
       <section className="section band-white slant rev">
