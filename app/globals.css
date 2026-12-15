@@ -260,21 +260,20 @@ img, svg { max-width: 100%; }
 .photo-frame { position: relative; overflow: hidden; background: var(--beige); }
 .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* 외곽은 components/PhotoShapes.tsx 의 SVG 형태로 자른다(사각형 없이 자연스러운 조약돌·쿠션). */
-/* 사진 프레임 = 빵 실루엣(12/14 v3). 되돌리기: 아래 다섯 줄을 지우고 바로 밑 주석의 조약돌 매핑 다섯 줄 주석을 푼다 */
+/* 사진 프레임 = 조약돌(12/15 장이사님 지시로 처음 형태 복원). Photo 의 shape(s-*) 값은 지금 쓰지 않는다 */
+.f-blob .photo-frame { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
+.f-blob-alt .photo-frame { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
+.f-circle .photo-frame { -webkit-clip-path: url(#shape-cushion-c); clip-path: url(#shape-cushion-c); }
+/* 아치 자리도 조약돌로 통일. 처음의 아치로 쓰려면 shape-cushion-b 를 shape-arch 로 */
+.f-arch .photo-frame { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
+/* 와이드는 처음의 shape-pebble 이 왼쪽 아래가 각져 보여 둥근 cushion-a 를 쓴다(원래 것으로는 shape-pebble) */
+.f-wide .photo-frame { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
+/* [백업] 빵 실루엣 매핑(12/14). 되돌리기: 위 조약돌 다섯 줄을 지우고 이 주석을 푼다. 형태는 PhotoShapes.tsx 에 그대로 있다
 .f-blob .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
 .f-blob-alt .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
 .f-circle .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
 .f-arch .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
 .f-wide .photo-frame { -webkit-clip-path: url(#bread-batard); clip-path: url(#bread-batard); }
-/* 이전(조약돌·쿠션) 매핑 백업:
-.f-blob .photo-frame { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
-.f-blob-alt .photo-frame { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
-.f-circle .photo-frame { -webkit-clip-path: url(#shape-cushion-c); clip-path: url(#shape-cushion-c); }
-.f-arch .photo-frame { -webkit-clip-path: url(#shape-arch); clip-path: url(#shape-arch); }
-.f-wide .photo-frame { -webkit-clip-path: url(#shape-pebble); clip-path: url(#shape-pebble); }
-*/
-/* 빵 프레임 v2(12/14): 사진마다 shape 로 모양을 고른다(Photo shape → .s-*). 위 f-* 규칙보다 뒤에 두어 shape 가 있으면 이긴다.
-   v2 를 되돌리려면 아래 일곱 줄만 지우면 위의 f-* 빵(v1) 매핑으로 돌아간다 */
 .s-toast .photo-frame { -webkit-clip-path: url(#bread-toast); clip-path: url(#bread-toast); }
 .s-muffin .photo-frame { -webkit-clip-path: url(#bread-muffin); clip-path: url(#bread-muffin); }
 .s-roll .photo-frame { -webkit-clip-path: url(#bread-roll); clip-path: url(#bread-roll); }
@@ -282,6 +281,7 @@ img, svg { max-width: 100%; }
 .s-loaf .photo-frame { -webkit-clip-path: url(#bread-loaf); clip-path: url(#bread-loaf); }
 .s-croissant .photo-frame { -webkit-clip-path: url(#bread-croissant); clip-path: url(#bread-croissant); }
 .s-wedge .photo-frame { -webkit-clip-path: url(#bread-wedge); clip-path: url(#bread-wedge); }
+*/
 .photo.is-empty { display: grid; place-items: center; background: var(--beige); border: 1px dashed var(--mute-text); color: var(--mute-text); font-size: .9375rem; border-radius: 50%; }
 /* 무드/예상 이미지 안내: sample:true 사진에는 항상 함께 보인다 */
 .sample-note { margin: 14px auto 0; font-size: .8125rem; line-height: 1.6; color: var(--mute-text); text-align: center; letter-spacing: .01em; }
@@ -568,3 +568,84 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 880px) { .hs-card { border-radius: 20px; } }
 @media (max-width: 760px) { .hs-card { width: auto; } .hv { width: 100%; } }
+
+/* ───────── 한눈에 보는 구성(content/compose.json) ───────── */
+.compose-notice { font-size: .875rem; color: var(--mute-text); margin: 0; }
+.compose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); margin-top: clamp(32px, 5vw, 56px); text-align: left; }
+.compose-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3vw, 32px); min-width: 0; display: flex; flex-direction: column; }
+.compose-panel h3 { margin: 0 0 6px; }
+.compose-panel > p { margin: 0 0 18px; font-size: .9375rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.pills button { font-family: "Pretendard", sans-serif; font-size: .875rem; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.pills button[aria-pressed="true"] { background: var(--olive); border-color: var(--olive); color: var(--bg); font-weight: 600; }
+.cup-art, .box-art { margin-block: auto; }
+.cup-art { --sk-o: 1.6; --sk-d: 1.05; --sk-h: .8; }
+.box-art { --sk-o: 1.5; --sk-d: 1.1; --sk-h: .8; }
+.cup-art text, .box-art text { fill: var(--ink); font-family: "MaruBuri", "Noto Serif KR", serif; }
+.cup-art text { font-size: 15px; }
+.box-labels text { font-size: 16px; text-anchor: middle; }
+/* 채움: 토큰에 섞은 저채도 색. 음료·음식은 다크 모드에서도 서로 구분되게 밝기 차를 둔다 */
+.sketch .tone-coffee { fill: color-mix(in srgb, var(--clay) 34%, #5a4436); }
+.sketch .tone-crema { fill: color-mix(in srgb, var(--clay) 45%, #d9bb98); }
+.sketch .tone-milk { fill: color-mix(in srgb, var(--clay) 10%, #dcc6a8); }
+.sketch .tone-foam { fill: color-mix(in srgb, var(--clay) 4%, #f3eadc); }
+.sketch .tone-vanilla { fill: color-mix(in srgb, var(--clay) 22%, #e6cd8e); }
+.sketch .tone-syrup { fill: color-mix(in srgb, var(--clay) 30%, #e3b45c); }
+.sketch .tone-soda { fill: color-mix(in srgb, var(--sage) 14%, #efe6b6); }
+/* 도시락 그림: 선은 항상 잉크색이 아니라 밝은 채움 위의 진한 선(다크에서도 그림이 읽히게) */
+.box-art .box-item { --ink: #2b2926; }
+.box-art .box-item path[class^="tone-"] { stroke: none; }
+.sketch .tone-bread { fill: #ddb884; }
+.sketch .tone-crumb { fill: #f4e4c4; }
+.sketch .tone-ham { fill: #dea99a; }
+.sketch .tone-tomato { fill: #c96f5a; }
+.sketch .tone-leaf { fill: #aab873; }
+.sketch .tone-orange { fill: #e5ad62; }
+.sketch .tone-chip { fill: #8a6650; }
+.sketch .tone-juice { fill: #d9ddb2; }
+.sketch .tone-label { fill: #f6efe2; }
+.box-tray { fill: var(--beige); }
+.box-cell-a { fill: color-mix(in srgb, var(--peach) 70%, var(--beige)); }
+.box-cell-b { fill: color-mix(in srgb, var(--sage) 55%, var(--beige)); }
+.box-cell-c { fill: color-mix(in srgb, var(--blush) 40%, var(--beige)); }
+.box-lid-face { fill: color-mix(in srgb, var(--olive) 34%, var(--beige)); }
+.box-lid-tag { fill: var(--bg); }
+.box-lid text { font-size: 44px; text-anchor: middle; letter-spacing: .06em; }
+/* 움직임: data-state 가 없거나 static 이면 완성 상태(층 다 차 있고 상자는 열린 상태) */
+.cup-layer { transform-box: fill-box; transform-origin: bottom; }
+.box-lid { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.cup-art[data-state="armed"] .cup-layer { transform: scaleY(0); }
+.cup-art[data-state="armed"] .cup-label { opacity: 0; }
+.cup-art[data-state="drawn"] .cup-layer { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.cup-art[data-state="drawn"] .cup-label { transition: opacity .5s ease .9s; }
+.box-art[data-state="armed"] .box-lid { opacity: 1; }
+.box-art[data-state="armed"] .box-item { opacity: 0; transform: translateY(-34px); }
+.box-art[data-state="open"] .box-lid { transform: translate(40px, -110px) rotate(-8deg); transition: transform 1s cubic-bezier(.6, 0, .3, 1), opacity .6s ease .4s; }
+.box-art[data-state="open"] .box-item { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .6s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .cup-layer, .box-item { transform: none !important; opacity: 1 !important; }
+  .cup-label { opacity: 1 !important; }
+  .box-lid { display: none; }
+}
+@media (max-width: 880px) {
+  .compose-grid { grid-template-columns: minmax(0, 1fr); }
+  .cup-art { --sk-o: 2; --sk-d: 1.4; --sk-h: 1; }
+  .box-art { --sk-o: 2.2; --sk-d: 1.6; --sk-h: 1.1; }
+  .cup-art text { font-size: 17px; }
+  .box-labels text { font-size: 21px; }
+}
+
+/* ───────── 무이 걸어와 앉기(와이드 컷 위) ─────────
+   .mooi-perch 의 padding-top(% = 프레임 폭 기준)이 ⑤ 앉은 컷이 곡선 테두리에 닿는 높이. 걷는 컷의 위치는 MooiRun.tsx */
+.mooi-stage { position: relative; }
+.mooi-perch { --w: clamp(46px, 8.2vw, 94px); position: absolute; top: 0; left: 0; right: 0; height: 0; padding-top: 3.05%; pointer-events: none; z-index: 2; }
+.mooi-cat { position: absolute; bottom: 0; left: 29%; width: var(--w); margin-left: calc(var(--w) / -2); }
+.mooi-perch img { display: block; max-width: none; height: auto; }
+.mooi-sit { width: 100%; }
+.mooi-move { position: absolute; top: 0; left: 0; visibility: hidden; }
+.mooi-perch[data-frame]:not([data-frame="sit"]) .mooi-sit { visibility: hidden; }
+.mooi-perch[data-frame="w1"] .mooi-w1, .mooi-perch[data-frame="w2"] .mooi-w2, .mooi-perch[data-frame="w3"] .mooi-w3, .mooi-perch[data-frame="s4"] .mooi-s4 { visibility: visible; }
+@media (max-width: 640px) { .mooi-perch { padding-top: 4.7%; } }
+/* 다크: 검은 털이 배경에 묻히지 않게 아주 옅은 외곽빛(고양이 색은 그대로) */
+:root[data-theme="dark"] .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); } }

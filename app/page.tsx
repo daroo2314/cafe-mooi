@@ -2,10 +2,12 @@ import Link from "next/link";
 import { HeroStory } from "@/components/sketch/HeroStory";
 import { asset } from "@/lib/asset";
 import { Photo } from "@/components/Photo";
+import { MooiRun } from "@/components/MooiRun";
 import { IconStrip } from "@/components/sketch/IconStrip";
 import { GrinderSketch } from "@/components/sketch/GrinderSketch";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
 import { TableSketch } from "@/components/sketch/TableSketch";
+import { AtAGlance } from "@/components/compose/AtAGlance";
 import { getSite, getNotices } from "@/lib/content";
 
 export default function HomePage() {
@@ -60,7 +62,10 @@ export default function HomePage() {
 
       {/* 와이드 감성 컷 */}
       <div className="wrap wide-cut">
-        <Photo id="brunch" frame="wide" shape="batard" />
+        <div className="mooi-stage">
+          <Photo id="brunch" frame="wide" shape="batard" />
+          <MooiRun />
+        </div>
       </div>
 
       {/* Drip Coffee & Brunch */}
@@ -84,6 +89,9 @@ export default function HomePage() {
           <Link className="btn btn-ghost" href="/menu/">메뉴 안내</Link>
         </div>
       </section>
+
+      {/* 한눈에 보는 구성: 음료 층 · 도시락 예시 */}
+      <AtAGlance />
 
       {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
       <section className="section band-white slant rev art-after">

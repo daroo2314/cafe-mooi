@@ -75,3 +75,15 @@ export type ImageEntry = {
   note?: string;
 };
 export type Images = { sampleNotice: string; items: ImageEntry[] };
+
+/** 「한눈에 보는 구성」 섹션(content/compose.json) */
+export type DrinkLayer = { label: string; ratio: number; tone: "coffee" | "crema" | "milk" | "foam" | "vanilla" | "syrup" | "soda" };
+export type Drink = { name: string; straw?: boolean; layers: DrinkLayer[] };
+export type Compose = {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  notice: string;
+  cup: { title: string; sub: string; default: string; drinks: Drink[] };
+  box: { title: string; sub: string; lid: string; labels: { sandwich: string; fruit: string; cookie: string; drink: string } };
+};
