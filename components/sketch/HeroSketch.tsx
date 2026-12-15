@@ -20,7 +20,7 @@ export function HeroSketch() {
       {/* mooi 의 뜻: '유일무이'는 확정 정보(site.json), 아래 한 줄 카피는 샘플 문구(확정 전) */}
       <figcaption className="hero-meaning">
         <span className="hm-word">mooi <span className="hm-sep" aria-hidden="true">·</span> 唯一無二</span>
-        <span className="hm-line">세상에 하나밖에 없는, 우리만의 자리</span>
+        <span className="hm-line">유.일.무.이 · 세상에 하나밖에 없는, 우리만의 자리</span>
         <span className="sr-only">무이는 {site.brand.meaning.value}을 뜻합니다.</span>
       </figcaption>
     </SketchDraw>

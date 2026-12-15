@@ -27,7 +27,7 @@
   .arch-mooi[data-motion="on"] .am-stage { animation: am-in 1.4s ease-out 0s backwards; }
   /* 루프 6.1s: 0~2.4s 꼬리 한 번 살랑 → 2·3·4컷 0.18s 연달아 크로스오버 → 4컷 1.8s 음미 → 3·2·1컷 복귀 → 잠깐 쉬고 다시 시작 */
   .arch-mooi[data-motion="on"] .am-tail { animation: am-wag 6.1s ease-in-out .6s infinite; }
-  .arch-mooi[data-motion="on"] .am-leaves { animation: am-sway 6.1s ease-in-out .6s infinite; }
+  .arch-mooi[data-motion="on"] .am-leaves { animation: am-sway 5.6s ease-in-out -1.4s infinite; } /* 고양이 루프(6.1s)와 독립된 주기. -1.4s = 중간(0°)에서 부드럽게 출발 */
   .arch-mooi[data-motion="on"] .am-cut-2 { animation: am-cut-2 6.1s linear .6s infinite backwards; }
   .arch-mooi[data-motion="on"] .am-cut-3 { animation: am-cut-3 6.1s linear .6s infinite backwards; }
   .arch-mooi[data-motion="on"] .am-cut-4 { animation: am-cut-4 6.1s linear .6s infinite backwards; }
@@ -40,11 +40,9 @@
   9.84% { transform: rotate(-7.5deg); }
   29.51% { transform: rotate(7.5deg); }
 }
-@keyframes am-sway { /* 올리브 가지 ±4° */
-  0%, 39.34%, 100% { transform: rotate(0deg); }
-  8% { transform: rotate(4deg); }
-  20% { transform: rotate(-4deg); }
-  31% { transform: rotate(2deg); }
+@keyframes am-sway { /* 올리브 가지 ±1.8°, 5.6s 한 주기. 시작·끝 값이 같아 이음새 없음 */
+  0%, 100% { transform: rotate(-1.8deg); }
+  50% { transform: rotate(1.8deg); }
 }
 /* 컷당 0.18s(2.95%) 크로스오버. 꼬리 흔들기가 끝나는 2.4s(39.34%)부터 2→3→4컷이 연달아 올라오고, 4컷 1.8s 유지 후 3→2→1컷으로 복귀. 한 번 올라온 컷은 아래에 깔린 채 위 컷만 사라진다 */
 @keyframes am-cut-2 { 0%, 39.34% { opacity: 0; } 42.3%, 83.61% { opacity: 1; } 86.56%, 100% { opacity: 0; } }
