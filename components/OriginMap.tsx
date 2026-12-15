@@ -1,31 +1,27 @@
-import { ORIGIN_MAP_PATH } from "./OriginMapPath";
+import { asset } from "@/lib/asset";
 import type { Origin } from "@/lib/content";
 
-// 지도 범위: 경도 -100..52, 위도 -22..24 (scripts/map/gen_origin_map.py 와 같은 값)
-const pos = (o: Origin) => ({ left: `${((o.lon + 100) / 152) * 100}%`, top: `${((24 - o.lat) / 46) * 100}%` });
-
-/** COFFEE ORIGIN: 은은한 지도 윤곽 위 번호 핀 4개 + 같은 번호의 설명 카드. 문구는 content/coffee.json */
-export function OriginMap({ map, origins }: { map: string; origins: Origin[] }) {
+/**
+ * COFFEE ORIGIN: 흰 바탕 위에 나라별 펜화와 설명을 포스터처럼 좌우로 엇갈려 놓는다(홀수 행은 그림이 왼쪽, 짝수 행은 오른쪽).
+ * 모바일(≤760px)은 나라마다 그림 → 제목·설명 순서 1열. 문구는 content/coffee.json.
+ */
+export function OriginMap({ origins }: { origins: Origin[] }) {
   return (
     <div className="origin">
-      <p className="origin-eyebrow">Coffee Origin</p>
-      <div className="origin-map" role="img" aria-label={map}>
-        <svg viewBox="0 0 608 184" aria-hidden="true" focusable="false">
-          <path d={ORIGIN_MAP_PATH} />
-        </svg>
-        {origins.map((o) => (
-          <span className={`origin-pin pin-${o.id}`} style={pos(o)} key={o.id} aria-hidden="true">
-            <b>{o.no}</b>
-            <i>{o.country}</i>
-          </span>
-        ))}
-      </div>
-      <ul className="origin-grid">
-        {origins.map((o) => (
-          <li className="origin-card" key={o.id}>
-            <span className="origin-no" aria-hidden="true">{o.no}</span>
-            <h4>{o.name}</h4>
-            <p>{o.desc}</p>
+      <h3 className="origin-title">Coffee Origin</h3>
+      <div className="origin-rule" aria-hidden="true" />
+      <ul className="origin-list">
+        {origins.map((o, i) => (
+          <li className={`origin-row ${i % 2 ? "flip" : ""}`} key={o.id}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="origin-art" src={asset(`/images/origin/${o.id}.webp`)} alt={o.imageAlt} loading="lazy" decoding="async" />
+            <div className="origin-copy">
+              <h4>
+                {o.nameEn}
+                <span>({o.name})</span>
+              </h4>
+              <p>{o.desc}</p>
+            </div>
           </li>
         ))}
       </ul>

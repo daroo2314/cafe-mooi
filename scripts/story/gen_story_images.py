@@ -64,20 +64,44 @@ def poly_mask(pts):
 def dil(m, r): return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r+1, 2*r+1)))
 def ero(m, r): return cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r+1, 2*r+1)))
 
-# 꼬리
-tpoly = poly_mask([(300, 735), (452, 735), (452, 862), (441, 905), (433, 1045), (300, 1045)])
-dark = ((gray < 150) & (tpoly > 0)).astype(np.uint8) * 255
-dark = cv2.morphologyEx(dark, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
-cnts, _ = cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-filled = np.zeros_like(dark)
-for c in cnts:
-    if cv2.contourArea(c) > 400: cv2.drawContours(filled, [c], -1, 255, -1)
+# 꼬리: 몸통과 맞닿는 뿌리 경계선(CUT)에서 잘라, 꼬리 레이어는 경계선을 몸통 쪽으로 OVL px 더 겹쳐 자른다(흔들 때 틈 방지).
+# 베이스는 꼬리 전체(뿌리까지)를 주변 유리 배경색으로 메꾼다. 몸통 픽셀은 건드리지 않는다.
+OVL = 8
+def tail_poly(shift):
+    return poly_mask([(300, 735), (436, 735), (436, 790), (418, 830), (418, 960), (424, 976), (426 + shift, 986), (442 + shift, 1042), (442 + shift, 1052), (300, 1052)])
+tpoly_cut = tail_poly(0)          # 베이스에서 지울 영역(정확한 경계)
+tpoly = tail_poly(OVL)            # 꼬리 레이어가 가져갈 영역(몸통 쪽으로 겹침)
+def dark_fill(poly):
+    dark = ((gray < 150) & (poly > 0)).astype(np.uint8) * 255
+    dark = cv2.morphologyEx(dark, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    cnts, _ = cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    f = np.zeros_like(dark)
+    for c in cnts:
+        if cv2.contourArea(c) > 400: cv2.drawContours(f, [c], -1, 255, -1)
+    return f
+filled = dark_fill(tpoly)
 soft = np.clip((200 - gray) / 60, 0, 1)
 t_alpha = np.maximum(soft * (tpoly > 0), blur(ero(filled, 2).astype(np.float32) / 255, 1.0))
-t_alpha *= blur(tpoly.astype(np.float32) / 255, 2.5)
+t_alpha *= blur(tpoly.astype(np.float32) / 255, 1.2)
 t_alpha = np.clip(t_alpha, 0, 1)
-t_inp = dil((t_alpha > 0.02).astype(np.uint8) * 255, 5) & tpoly
-base = cv2.inpaint(img, t_inp, 9, cv2.INPAINT_TELEA)
+# 지울 영역: 꼬리 알파(+가장자리 번짐 6px)를 정확한 경계 안쪽에서만
+erase = dil((np.maximum(soft * (tpoly_cut > 0), dark_fill(tpoly_cut) / 255.0) > 0.02).astype(np.uint8) * 255, 6) & tpoly_cut
+# 배경색 추정: 꼬리·몸통·창틀·창턱을 뺀 유리 픽셀만으로 정규화 합성곱(어두운 몸통 색이 번지지 않게)
+known = (gray > 168).astype(np.float32)
+known[dil(((gray < 168) * 255).astype(np.uint8), 7) > 0] = 0
+known[erase > 0] = 0
+known[:, :300] = 0; known[1036:, :] = 0; known[:700, :] = 0; known[:, 560:] = 0
+num = np.dstack([cv2.GaussianBlur(img[..., c].astype(np.float32) * known, (0, 0), 16) for c in range(3)])
+den = np.maximum(cv2.GaussianBlur(known, (0, 0), 16), 1e-4)[..., None]
+fillc = num / den
+# 몸통·꼬리 같은 어두운 픽셀은 매끈한 배경색으로 바꿔 둔 사본에서 꼬리 자리를 인페인팅 → 몸통색이 번지지 않고 유리의 수채 얼룩결은 이어진다.
+dark_all = dil(((gray < 168) * 255).astype(np.uint8), 3) > 0
+tmp = img.copy(); tmp[dark_all] = fillc[dark_all].round().astype(np.uint8)
+tmp_in = cv2.inpaint(tmp, erase, 14, cv2.INPAINT_TELEA)
+lo = cv2.GaussianBlur(tmp_in.astype(np.float32), (0, 0), 5)
+fillc2 = np.clip(fillc * 0.0 + lo + (tmp_in.astype(np.float32) - lo) * 1.0, 0, 255)
+m = blur(erase.astype(np.float32) / 255, 1.3)[..., None]
+base = np.clip(img.astype(np.float32) * (1 - m) + fillc2 * m, 0, 255).round().astype(np.uint8)
 
 # 나뭇잎 가지
 LX0, LY0, LX1, LY1 = 640, 0, W, 385
@@ -134,9 +158,56 @@ def unmatte(x0, y0, x1, y1, a):
 def white(x0, y0, x1, y1, a): return np.full((y1-y0, x1-x0, 3), 255, np.uint8)
 
 save_base()
-save_layer("window-mooi-tail", t_alpha, unmatte, (300, 735, 455, 1048), (434, 1025))
+save_layer("window-mooi-tail", t_alpha, unmatte, (300, 735, 472, 1048), (454, 1020))  # 회전 중심은 몸통 털 안쪽 깊숙이
 save_layer("window-mooi-leaves", l_alpha, unmatte, (LX0, LY0, W, LY1), (1190, 0))
 save_layer("window-mooi-steam", s_alpha, white, (SX0, SY0, SX1, SY1), (812, 925))
+# ---- ③ 4컷 시퀀스(무이 커피 향 음미): 1컷 캔버스(1199x1312)에 맞춰 정렬 후 바깥 흰 종이만 투명 처리 ----
+# 2~4컷은 AI 로 다시 그린 이미지라 크기·위치가 조금씩 다르다. 창틀·벽돌 특징점(SIFT)으로 1컷에 대한 유사변환(크기+회전+이동)을 구해 맞춘다.
+# (슬랙 지시의 수치 'x1.352, 위로 46px'는 부호가 반대여서 실측값을 썼다.)
+def align_to_cut1(name):
+    ref = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    mv = load(name)
+    sift = cv2.SIFT_create(4000)
+    ka, da = sift.detectAndCompute(ref, None)
+    kb, db = sift.detectAndCompute(cv2.cvtColor(mv, cv2.COLOR_BGR2GRAY), None)
+    ms = cv2.BFMatcher().knnMatch(db, da, k=2)
+    good = [m for m, n2 in ms if m.distance < 0.7 * n2.distance]
+    src = np.float32([kb[m.queryIdx].pt for m in good]); dst = np.float32([ka[m.trainIdx].pt for m in good])
+    M, _ = cv2.estimateAffinePartial2D(src, dst, ransacReprojThreshold=2.0)
+    return cv2.warpAffine(mv, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=(255, 255, 255))
+# 장이사님 지시(20:38): 1컷 전체가 고정 배경. 2~4컷은 '창틀 안쪽 고양이 머리·상반신 + 커피 김' 영역만 부드러운 마스크로 잘라 그 위에 겹친다
+# (컷 사이 창틀·벽돌·유리 배경은 움직이거나 번지지 않고, 꼬리는 1컷 레이어가 맡는다).
+gray1 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+ZX0, ZY0, ZX1, ZY1 = 430, 470, 930, 1062          # 몸통·머리가 움직이는 범위(1컷 캔버스 기준). x<430 은 꼬리 쪽이라 제외
+def cat_mask(c):
+    z = np.zeros((H, W), np.uint8)
+    for g in (gray1, cv2.cvtColor(c, cv2.COLOR_BGR2GRAY)):
+        d = ((g < 95)).astype(np.uint8) * 255
+        d[:ZY0] = 0; d[ZY1:] = 0; d[:, :ZX0] = 0; d[:, ZX1:] = 0
+        d = cv2.morphologyEx(d, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))   # 가는 창살·털 끝 제거
+        z |= d
+    z = cv2.morphologyEx(z, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45)))  # 눈·진주 목걸이 같은 안쪽 밝은 곳 메움
+    cnts, _ = cv2.findContours(z, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    f = np.zeros_like(z)
+    for ct in cnts:
+        if cv2.contourArea(ct) > 3000: cv2.drawContours(f, [ct], -1, 255, -1)
+    f = cv2.dilate(f, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (37, 37)))
+    f[:, :ZX0 - 6] = 0
+    # 커피 김(컵 윗부분 제외): 컷마다 김 모양이 달라서 같이 교체
+    f[690:940, 745:900] = 255
+    return np.clip(cv2.GaussianBlur(f.astype(np.float32) / 255, (0, 0), 6.0) * 1.0, 0, 1)
+for src_name, name in [("story-cat-2-look.jpg", "window-mooi-2"), ("story-cat-3-lean.jpg", "window-mooi-3"), ("story-cat-4-sniff.jpg", "window-mooi-4")]:
+    c = align_to_cut1(src_name); a = cat_mask(c)
+    rgb = cv2.cvtColor(c, cv2.COLOR_BGR2RGB)
+    print(name, "mask px", int((a > 0.5).sum()), "box345", float(a[800, 800]))
+    ys, xs = np.where(a > 0.003); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1   # 마스크 영역만 잘라 가볍게
+    im = Image.fromarray(np.dstack([rgb, (a * 255).round().astype(np.uint8)])[y0:y1, x0:x1], "RGBA")
+    im = im.resize((max(1, round(im.width * S)), max(1, round(im.height * S))), Image.LANCZOS)
+    im.save(os.path.join(OUT, name + ".webp"), "WEBP", quality=82, alpha_quality=92, method=6)
+    geo[name] = {"left": round(x0 / W * 100, 3), "top": round(y0 / H * 100, 3), "width": round((x1 - x0) / W * 100, 3), "height": round((y1 - y0) / H * 100, 3)}
+    if os.environ.get("STORY_DEBUG"):
+        vis = cv2.addWeighted(img, 1, np.dstack([a * 0, a * 0, a * 255]).astype(np.uint8), 0.5, 0)
+        Image.fromarray(cv2.cvtColor(vis, cv2.COLOR_BGR2RGB)).resize((600, 656)).save(os.environ["STORY_DEBUG"] + f"/mask_{name}.png")
 print(json.dumps(geo, ensure_ascii=False, indent=1))
 if os.environ.get("STORY_DEBUG"):
     d = os.environ["STORY_DEBUG"]

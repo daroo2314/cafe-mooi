@@ -71,7 +71,7 @@ export default function HomePage() {
       </div>
 
       {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
-      <section className="section band-coffee art-after">
+      <section className="section band-white art-after">
         <div className="wrap center">
           <p className="eyebrow">Coffee Story</p>
           <h2 className="display">커피 이야기</h2>
@@ -83,7 +83,7 @@ export default function HomePage() {
               <p className="lead">원두를 갈고, 물을 천천히 부어<br className="br-wide" /> 한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
             </div>
           </div>
-          <OriginMap map={coffee.mapAlt} origins={coffee.origins} />
+          <OriginMap origins={coffee.origins} />
         </div>
       </section>
 

@@ -740,44 +740,30 @@ html, body { overflow-x: clip; }
   .menu-page .page-head .lead { font-size: .875rem; line-height: 1.5; }
 }
 
-/* ───────── 커피 이야기: 커피색 밴드 + 원두 산지 4종 ─────────
-   위·아래 경계는 선 없이 그라데이션으로 풀어 준다(사선 clip 없음). 안쪽 펜화·글자는 크림색. */
-.band-coffee {
-  --ink: #f4e9d6; --paper: #3e2a20; --mute: #cdbba4; --mute-text: #d8c8b2; --line: #5a4234;
-  --cf: #3e2a20;
-  position: relative; color: var(--ink);
-  padding-top: calc(clamp(80px, 12vw, 168px) + clamp(40px, 6vw, 90px));
-  background: linear-gradient(to bottom, transparent 0, var(--cf) clamp(70px, 11vw, 160px), var(--cf) calc(100% - clamp(140px, 18vw, 260px)), transparent 100%);
-}
-.band-coffee .eyebrow, .band-coffee .display, .band-coffee h3, .band-coffee .lead, .band-coffee .muted { color: var(--ink); }
-.band-coffee .rule { background: var(--ink); }
-.band-coffee.art-after { padding-bottom: calc(clamp(80px, 12vw, 168px) + clamp(120px, 16vw, 230px)); }
+/* ───────── 커피 이야기: 흰 바탕(band-white) + COFFEE ORIGIN 영역만 은은한 커피색 ─────────
+   섹션 배경은 그대로 흰색이라 그라인더·주전자 펜화는 흰 바탕에 검은 선이 살아 있다.
+   커피색은 COFFEE ORIGIN(지도+원두 카드) 영역 안에만 깔고, 가장자리는 선 없이 희미하게 번지게(페더링) 한다. */
 .drip-brunch { padding-bottom: calc(clamp(80px, 12vw, 168px) / 2); }
 .compose.section { padding-bottom: calc(clamp(80px, 12vw, 168px) / 2); }
 .space-after-glance { padding-top: calc(clamp(80px, 12vw, 168px) / 2 + var(--sl)); }
 
-.origin { margin: clamp(48px, 7vw, 88px) auto 0; max-width: 1080px; }
-.origin-eyebrow { font-size: .8125rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); opacity: .75; margin: 0 0 18px; }
-.origin-map { position: relative; width: 100%; max-width: 920px; margin: 0 auto; }
-.origin-map svg { display: block; width: 100%; height: auto;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  mask-composite: intersect; }
-.origin-map path { fill: rgba(244, 233, 214, .09); stroke: rgba(244, 233, 214, .28); stroke-width: .8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.origin-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; pointer-events: none; }
-.origin-pin b, .origin-no { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #f4e9d6; color: #3e2a20; font: 700 .75rem/1 "Pretendard", sans-serif; box-shadow: 0 0 0 4px rgba(244, 233, 214, .2); }
-.origin-pin i { display: none; position: absolute; left: 30px; font: 300 .8125rem/1 "Pretendard", sans-serif; font-style: normal; color: var(--ink); white-space: nowrap; }
-.pin-guatemala i, .pin-colombia i { left: auto; right: 30px; }
-.origin-grid { list-style: none; margin: clamp(24px, 4vw, 40px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
-.origin-card { position: relative; text-align: left; min-width: 0; padding: 18px 16px 18px; border-radius: 16px; background: rgba(244, 233, 214, .08); border: 1px solid rgba(244, 233, 214, .2); }
-.origin-no { width: 24px; height: 24px; box-shadow: none; margin-bottom: 10px; }
-.origin-card h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(1rem, 1.5vw, 1.1rem); color: var(--ink); margin: 0 0 8px; line-height: 1.4; word-break: keep-all; }
-.origin-card p { font-size: .875rem; line-height: 1.75; font-weight: 300; color: var(--ink); margin: 0; word-break: keep-all; }
-@media (min-width: 761px) { .origin-pin i { display: block; } }
+.origin { max-width: 1040px; margin: clamp(56px, 8vw, 104px) auto 0; text-align: left; }
+.origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.9rem, 4.6vw, 3rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; }
+.origin-rule { height: 0; margin: 18px auto 0; width: min(100%, 760px); border-top: 1.5px solid var(--ink); opacity: .75; border-radius: 2px; }
+.origin-list { list-style: none; margin: 0; padding: 0; }
+.origin-row { display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 6.5vw, 88px); }
+.origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 47%); }
+.origin-row.flip .origin-art { order: 2; }
+.origin-art { display: block; width: 100%; max-width: 460px; max-height: 400px; object-fit: contain; margin-inline: auto; }
+.origin-row.flip .origin-copy { text-align: left; }
+.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; margin: 0 0 14px; color: var(--ink); word-break: keep-all; }
+.origin-copy h4 span { display: block; }
+.origin-copy p { font-size: clamp(.9375rem, 1.3vw, 1.0625rem); line-height: 1.95; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; }
 @media (max-width: 760px) {
-  .origin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .origin-card { padding: 14px 12px; }
-  .origin-card p { font-size: .8125rem; line-height: 1.7; }
-  .origin-pin b { width: 20px; height: 20px; font-size: .6875rem; box-shadow: 0 0 0 3px rgba(244, 233, 214, .2); }
+  .origin-row, .origin-row.flip { grid-template-columns: 1fr; gap: 18px; margin-top: 44px; }
+  .origin-row.flip .origin-art { order: 0; }
+  .origin-art { max-width: 340px; max-height: 320px; }
 }
+/* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; } }
+:root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
