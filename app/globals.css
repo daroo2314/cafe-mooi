@@ -400,10 +400,17 @@ img, svg { max-width: 100%; }
 @media (max-width: 760px) { .coffee-story { grid-template-columns: 1fr; max-width: 460px; } .coffee-story .grinder { margin: 0; } }
 .g-crank { transform-box: view-box; transform-origin: 210px 104px; }
 .g-steam path, .g-stream path { stroke-dasharray: none; }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .grinder[data-sketch="drawn"] .g-crank { animation: crank 3.5s 1.8s linear infinite; }
-  .grinder[data-sketch="drawn"] .g-grounds { animation: grounds 3.5s 1.8s ease-in infinite; }
+/* 선 그리기(1.7s) → 1초 정지 → 손 페이드인(.8s) → 3.5s 부터 손잡이·손 함께 회전(같은 주기·위상) */
+.sketch[data-sketch="armed"] .g-hand-in { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .grinder[data-sketch="drawn"] .g-hand-in { animation: hand-in .8s 2.7s ease both; }
+  .grinder[data-sketch="drawn"] .g-crank { animation: crank 3.5s 3.5s linear infinite; }
+  .grinder[data-sketch="drawn"] .g-hand { animation: hand 3.5s 3.5s linear infinite; }
+  .grinder[data-sketch="drawn"] .g-grounds { animation: grounds 3.5s 3.5s ease-in infinite; }
 }
+@keyframes hand-in { from { opacity: 0; } to { opacity: 1; } }
+/* 꼭지 x = 210 + 139 × scaleX 이므로 손의 이동량 = 139 × (scaleX - 1) */
+@keyframes hand { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-139px); } 50% { transform: translateX(-278px); } }
 @media (prefers-reduced-motion: no-preference) {
   .sketch[data-sketch="drawn"] .g-steam path { animation: sk-steam 3.1s 1.8s ease-in-out infinite; }
   .sketch[data-sketch="drawn"] .g-steam path:nth-child(2) { animation-delay: 2.8s; }

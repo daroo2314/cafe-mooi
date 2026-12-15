@@ -39,7 +39,7 @@ export function SketchPaths({ data }: { data: SketchData }) {
   );
 }
 
-export function SketchArt({ data, label, className }: { data: SketchData; label?: string; className?: string }) {
+export function SketchArt({ data, label, className, children }: { data: SketchData; label?: string; className?: string; children?: React.ReactNode }) {
   return (
     <svg
       viewBox={`0 0 ${data.w} ${data.h}`}
@@ -47,6 +47,7 @@ export function SketchArt({ data, label, className }: { data: SketchData; label?
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
       <SketchPaths data={data} />
+      {children}
     </svg>
   );
 }
