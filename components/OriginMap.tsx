@@ -3,7 +3,7 @@ import type { Origin } from "@/lib/content";
 
 /**
  * COFFEE ORIGIN: 흰 바탕 위에 나라별 펜화와 설명을 포스터처럼 좌우로 엇갈려 놓는다(홀수 행은 그림이 왼쪽, 짝수 행은 오른쪽).
- * 모바일(≤760px)은 나라마다 그림 → 제목·설명 순서 1열. 문구는 content/coffee.json.
+ * 모바일(≤760px)도 같은 2열 지그재그(그림 42% / 글 나머지)를 유지하고 글자만 줄인다. 문구는 content/coffee.json.
  */
 export function OriginMap({ origins }: { origins: Origin[] }) {
   return (
