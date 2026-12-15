@@ -7,11 +7,13 @@ import { IconStrip } from "@/components/sketch/IconStrip";
 import { GrinderSketch } from "@/components/sketch/GrinderSketch";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
 import { TableSketch } from "@/components/sketch/TableSketch";
+import { OriginMap } from "@/components/OriginMap";
 import { AtAGlance } from "@/components/compose/AtAGlance";
-import { getSite, getNotices } from "@/lib/content";
+import { getSite, getNotices, getCoffee } from "@/lib/content";
 
 export default function HomePage() {
   const site = getSite();
+  const coffee = getCoffee();
   const od = site.status.openDate;
   // 확정(또는 예정 표기 승인)된 경우에만 노출. 값이 없으면 아무것도 붙이지 않는다
   const openDate = od.confirmed && od.value ? `${od.value}${od.tentative ? "(예정)" : ""}` : null;
@@ -68,8 +70,28 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
+      <section className="section band-coffee art-after">
+        <div className="wrap center">
+          <p className="eyebrow">Coffee Story</p>
+          <h2 className="display">커피 이야기</h2>
+          <div className="coffee-story">
+            <GrinderSketch />
+            <div className="coffee-copy">
+              <h3>한 잔을 위한 시간</h3>
+              <div className="rule" aria-hidden="true" />
+              <p className="lead">원두를 갈고, 물을 천천히 부어<br className="br-wide" /> 한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
+            </div>
+          </div>
+          <OriginMap map={coffee.mapAlt} origins={coffee.origins} />
+        </div>
+      </section>
+
+      {/* 사선 구분선: 주전자·원두 펜화가 두 섹션 경계에 걸친다 */}
+      <div className="bridge" aria-hidden="true"><SketchDivider /></div>
+
       {/* Drip Coffee & Brunch */}
-      <section className="section band-beige slant">
+      <section className="section band-beige slant art-before drip-brunch">
         <div className="wrap center">
           <p className="eyebrow">Drip Coffee &amp; Brunch</p>
           <h2 className="display">천천히 내린 커피와<br /> 정성껏 차린 한 접시</h2>
@@ -93,28 +115,8 @@ export default function HomePage() {
       {/* 한눈에 보는 구성: 음료 층 · 도시락 예시 */}
       <AtAGlance />
 
-      {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
-      <section className="section band-white slant rev art-after">
-        <div className="wrap center">
-          <p className="eyebrow">Coffee Story</p>
-          <h2 className="display">커피 이야기</h2>
-          <div className="coffee-story">
-            <GrinderSketch />
-            <div className="coffee-copy">
-              <h3>한 잔을 위한 시간</h3>
-              <div className="rule" aria-hidden="true" />
-              <p className="lead">원두를 갈고, 물을 천천히 부어<br className="br-wide" /> 한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
-              <p className="muted">사용할 원두와 산지는 확정되는 대로 안내합니다.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 사선 구분선: 주전자·원두 펜화가 두 섹션 경계에 걸친다 */}
-      <div className="bridge" aria-hidden="true"><SketchDivider /></div>
-
       {/* 공간 */}
-      <section className="section band-peach slant art-before">
+      <section className="section band-peach slant space-after-glance">
         <div className="wrap center">
           <p className="eyebrow">Space</p>
           <h2 className="display">햇살이 머무는 자리</h2>

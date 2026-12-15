@@ -9,6 +9,8 @@ export const getHours = (): Hours => readJson<Hours>("hours");
 export const getNotices = (): Notices => readJson<Notices>("notices");
 /** 사진 자리 규격(16:9 / 1:1 / 4:3)과 alt 를 관리하는 images.json 읽기 */
 export const getImages = (): Images => readJson<Images>("images");
+export type Origin = { id: string; no: number; country: string; name: string; lon: number; lat: number; desc: string };
+export const getCoffee = () => readJson<{ mapAlt: string; origins: Origin[] }>("coffee");
 export const getCompose = (): Compose => readJson<Compose>("compose");
 
 /** /story 페이지 문구(확정된 사실만 담는다) */
