@@ -789,18 +789,22 @@ html, body { overflow-x: clip; }
 
 /* ───────── Space 섹션: 오른쪽 아래에서 위 사진을 올려다보는 무이(4컷, 장식) ─────────
    컷 4장은 같은 캔버스·발끝 바닥선·몸통 중심으로 재단(scripts/mooi/gen_space_mooi.py)해서 겹쳐 두고 opacity 만 바꾼다.
-   1회 재생(4.7s): 1컷 1.5s → 2·3·4컷 0.18s씩 곧바로 올려다봄 → 4컷 2.0s 정지 → 3·2·1컷 0.22s씩 복귀 → 1컷 상태로 정지(forwards). 화면에서 완전히 벗어났다 다시 들어오면 data-motion 을 껐다 켜서 처음부터(replayOnView). 들어가는 컷이 오르는 동안 나가는 컷은 중간쯤부터 사라져 몸통이 비치거나 이전 컷 머리 조각이 남지 않는다 */
+   첫 사이클 5.2s(1컷 2s → 2·3·4컷 0.18s씩 → 4컷 2s → 3·2·1컷 0.22s씩)를 한 번 재생하고, 이어서 반복 구간 7.2s(1컷 3s → 올려다봄 → 4컷 3s → 복귀)를 무한 반복(animation-delay 로 연결, 이음새는 둘 다 1컷). 화면에서 완전히 벗어났다 다시 들어오면 data-motion 을 껐다 켜서 첫 사이클부터(replayOnView). 들어가는 컷이 오르는 동안 나가는 컷은 중간쯤부터 사라져 몸통이 비치거나 이전 컷 머리 조각이 남지 않는다 */
 .space-mooi { position: absolute; z-index: 0; pointer-events: none; right: clamp(16px, 3vw, 56px); bottom: calc(var(--sl) * .16 + 1px); width: clamp(96px, 8.5vw, 136px); aspect-ratio: 420 / 432; }
 .space-mooi img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
 .space-mooi .sm-1 { opacity: 1; }
 @media (max-width: 760px) { .space-mooi { right: 8px; width: clamp(68px, 20vw, 96px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .space-mooi[data-motion="on"] .sm-1 { animation: sm-cut-1 4.7s linear 1 forwards; }
-  .space-mooi[data-motion="on"] .sm-2 { animation: sm-cut-2 4.7s linear 1 forwards; }
-  .space-mooi[data-motion="on"] .sm-3 { animation: sm-cut-3 4.7s linear 1 forwards; }
-  .space-mooi[data-motion="on"] .sm-4 { animation: sm-cut-4 4.7s linear 1 forwards; }
+  .space-mooi[data-motion="on"] .sm-1 { animation: sm-a-1 5.2s linear 1 forwards, sm-b-1 7.2s linear 5.2s infinite; }
+  .space-mooi[data-motion="on"] .sm-2 { animation: sm-a-2 5.2s linear 1 forwards, sm-b-2 7.2s linear 5.2s infinite; }
+  .space-mooi[data-motion="on"] .sm-3 { animation: sm-a-3 5.2s linear 1 forwards, sm-b-3 7.2s linear 5.2s infinite; }
+  .space-mooi[data-motion="on"] .sm-4 { animation: sm-a-4 5.2s linear 1 forwards, sm-b-4 7.2s linear 5.2s infinite; }
 }
-@keyframes sm-cut-1 { 0.0% { opacity: 1; } 33.83% { opacity: 1; } 35.745% { opacity: 0; } 95.319% { opacity: 0; } 100.0% { opacity: 1; } }
-@keyframes sm-cut-2 { 0.0% { opacity: 0; } 31.915% { opacity: 0; } 35.745% { opacity: 1; } 37.66% { opacity: 1; } 39.574% { opacity: 0; } 90.638% { opacity: 0; } 95.319% { opacity: 1; } 97.66% { opacity: 1; } 100.0% { opacity: 0; } }
-@keyframes sm-cut-3 { 0.0% { opacity: 0; } 35.745% { opacity: 0; } 39.574% { opacity: 1; } 41.489% { opacity: 1; } 43.404% { opacity: 0; } 85.957% { opacity: 0; } 90.638% { opacity: 1; } 92.979% { opacity: 1; } 95.319% { opacity: 0; } 100.0% { opacity: 0; } }
-@keyframes sm-cut-4 { 0.0% { opacity: 0; } 39.574% { opacity: 0; } 43.404% { opacity: 1; } 88.298% { opacity: 1; } 90.638% { opacity: 0; } 100.0% { opacity: 0; } }
+@keyframes sm-a-1 { 0.0% { opacity: 1; } 40.192% { opacity: 1; } 41.923% { opacity: 0; } 95.769% { opacity: 0; } 100.0% { opacity: 1; } }
+@keyframes sm-a-2 { 0.0% { opacity: 0; } 38.462% { opacity: 0; } 41.923% { opacity: 1; } 43.654% { opacity: 1; } 45.385% { opacity: 0; } 91.538% { opacity: 0; } 95.769% { opacity: 1; } 97.885% { opacity: 1; } 100.0% { opacity: 0; } }
+@keyframes sm-a-3 { 0.0% { opacity: 0; } 41.923% { opacity: 0; } 45.385% { opacity: 1; } 47.115% { opacity: 1; } 48.846% { opacity: 0; } 87.308% { opacity: 0; } 91.538% { opacity: 1; } 93.654% { opacity: 1; } 95.769% { opacity: 0; } 100.0% { opacity: 0; } }
+@keyframes sm-a-4 { 0.0% { opacity: 0; } 45.385% { opacity: 0; } 48.846% { opacity: 1; } 89.423% { opacity: 1; } 91.538% { opacity: 0; } 100.0% { opacity: 0; } }
+@keyframes sm-b-1 { 0.0% { opacity: 1; } 42.917% { opacity: 1; } 44.167% { opacity: 0; } 96.944% { opacity: 0; } 100.0% { opacity: 1; } }
+@keyframes sm-b-2 { 0.0% { opacity: 0; } 41.667% { opacity: 0; } 44.167% { opacity: 1; } 45.417% { opacity: 1; } 46.667% { opacity: 0; } 93.889% { opacity: 0; } 96.944% { opacity: 1; } 98.472% { opacity: 1; } 100.0% { opacity: 0; } }
+@keyframes sm-b-3 { 0.0% { opacity: 0; } 44.167% { opacity: 0; } 46.667% { opacity: 1; } 47.917% { opacity: 1; } 49.167% { opacity: 0; } 90.833% { opacity: 0; } 93.889% { opacity: 1; } 95.417% { opacity: 1; } 96.944% { opacity: 0; } 100.0% { opacity: 0; } }
+@keyframes sm-b-4 { 0.0% { opacity: 0; } 46.667% { opacity: 0; } 49.167% { opacity: 1; } 92.361% { opacity: 1; } 93.889% { opacity: 0; } 100.0% { opacity: 0; } }
