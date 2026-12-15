@@ -747,22 +747,23 @@ html, body { overflow-x: clip; }
 .compose.section { padding-bottom: calc(clamp(80px, 12vw, 168px) / 2); }
 .space-after-glance { padding-top: calc(clamp(80px, 12vw, 168px) / 2 + var(--sl)); }
 
-.origin { max-width: 1040px; margin: clamp(56px, 8vw, 104px) auto 0; text-align: left; }
-.origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.9rem, 4.6vw, 3rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; }
-.origin-rule { height: 0; margin: 18px auto 0; width: min(100%, 760px); border-top: 1.5px solid var(--ink); opacity: .75; border-radius: 2px; }
+/* COFFEE ORIGIN: 포스터식 좌우 지그재그. 장이사님 지시(12/15 20:52)로 그림·글자 크기와 행 간격을 직전의 50%로 줄임(설명 글자만 읽히는 최소 12px 로 고정) */
+.origin { max-width: 540px; margin: clamp(56px, 8vw, 104px) auto 0; text-align: left; }
+.origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.05rem, 2.3vw, 1.5rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; }
+.origin-rule { height: 0; margin: 10px auto 0; width: min(100%, 380px); border-top: 1px solid var(--ink); opacity: .75; border-radius: 2px; }
 .origin-list { list-style: none; margin: 0; padding: 0; }
-.origin-row { display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 6.5vw, 88px); }
+.origin-row { display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2.5vw, 36px); margin-top: clamp(20px, 3.25vw, 44px); }
 .origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 47%); }
 .origin-row.flip .origin-art { order: 2; }
-.origin-art { display: block; width: 100%; max-width: 460px; max-height: 400px; object-fit: contain; margin-inline: auto; }
+.origin-art { display: block; width: 100%; max-width: 230px; max-height: 200px; object-fit: contain; margin-inline: auto; }
 .origin-row.flip .origin-copy { text-align: left; }
-.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; margin: 0 0 14px; color: var(--ink); word-break: keep-all; }
+.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.875rem, 1.1vw, .9375rem); line-height: 1.5; margin: 0 0 7px; color: var(--ink); word-break: keep-all; }
 .origin-copy h4 span { display: block; }
-.origin-copy p { font-size: clamp(.9375rem, 1.3vw, 1.0625rem); line-height: 1.95; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; }
+.origin-copy p { font-size: .75rem; line-height: 1.8; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; }
 @media (max-width: 760px) {
-  .origin-row, .origin-row.flip { grid-template-columns: 1fr; gap: 18px; margin-top: 44px; }
+  .origin-row, .origin-row.flip { grid-template-columns: 1fr; gap: 9px; margin-top: 22px; }
   .origin-row.flip .origin-art { order: 0; }
-  .origin-art { max-width: 340px; max-height: 320px; }
+  .origin-art { max-width: 170px; max-height: 160px; }
 }
 /* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; } }

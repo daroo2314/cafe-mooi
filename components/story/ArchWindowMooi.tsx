@@ -18,7 +18,7 @@ const LEAVES: Box = { left: 53.378, top: 0, width: 46.622, height: 29.345, origi
 const STEAM: Box = { left: 63.803, top: 51.448, width: 7.923, height: 19.436, origin: "49.5% 98%" };
 
 /** 2~4컷: 창틀 안쪽 고양이 머리·상반신(+커피 김)만 부드러운 마스크로 잘라 둔 이미지. 세 장이 같은 영역이라 위치도 같다. */
-const CUT: Box = { left: 34.028, top: 35.061, width: 42.369, height: 48.476, origin: "50% 50%" };
+const CUT: Box = { left: 34.028, top: 33.841, width: 43.953, height: 49.695, origin: "50% 50%" };
 const pos = (b: Box): React.CSSProperties => ({ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%`, transformOrigin: b.origin });
 
 export function ArchWindowMooi({ alt }: { alt: string }) {

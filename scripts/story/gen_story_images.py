@@ -179,35 +179,37 @@ def align_to_cut1(name):
 # (컷 사이 창틀·벽돌·유리 배경은 움직이거나 번지지 않고, 꼬리는 1컷 레이어가 맡는다).
 gray1 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 ZX0, ZY0, ZX1, ZY1 = 430, 470, 930, 1062          # 몸통·머리가 움직이는 범위(1컷 캔버스 기준). x<430 은 꼬리 쪽이라 제외
-def cat_mask(c):
+def cat_mask(imgs):
+    # 1컷과 2·3·4컷 고양이 실루엣의 합집합. 컷이 쌓여 있어서(앞 컷이 아래에 깔림) 어느 컷의 머리·귀도 다음 컷 밖에 남지 않게 세 장이 같은 마스크를 쓴다.
     z = np.zeros((H, W), np.uint8)
-    for g in (gray1, cv2.cvtColor(c, cv2.COLOR_BGR2GRAY)):
-        d = ((g < 95)).astype(np.uint8) * 255
+    for g in [gray1] + [cv2.cvtColor(c, cv2.COLOR_BGR2GRAY) for c in imgs]:
+        d = ((g < 112)).astype(np.uint8) * 255
         d[:ZY0] = 0; d[ZY1:] = 0; d[:, :ZX0] = 0; d[:, ZX1:] = 0
-        d = cv2.morphologyEx(d, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))   # 가는 창살·털 끝 제거
+        d = cv2.morphologyEx(d, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))   # 가는 창살 제거(귀 끝은 살림)
         z |= d
     z = cv2.morphologyEx(z, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45)))  # 눈·진주 목걸이 같은 안쪽 밝은 곳 메움
     cnts, _ = cv2.findContours(z, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     f = np.zeros_like(z)
     for ct in cnts:
-        if cv2.contourArea(ct) > 3000: cv2.drawContours(f, [ct], -1, 255, -1)
+        if cv2.contourArea(ct) > 200: cv2.drawContours(f, [ct], -1, 255, -1)
     f = cv2.dilate(f, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (37, 37)))
+    f[585:670, 455:795] = 255                      # 수염(1컷·각 컷 모두): 가는 선이라 따로 덮는다
     f[:, :ZX0 - 6] = 0
     # 커피 김(컵 윗부분 제외): 컷마다 김 모양이 달라서 같이 교체
     f[690:940, 745:900] = 255
     return np.clip(cv2.GaussianBlur(f.astype(np.float32) / 255, (0, 0), 6.0) * 1.0, 0, 1)
+cuts = []
 for src_name, name in [("story-cat-2-look.jpg", "window-mooi-2"), ("story-cat-3-lean.jpg", "window-mooi-3"), ("story-cat-4-sniff.jpg", "window-mooi-4")]:
-    c = align_to_cut1(src_name); a = cat_mask(c)
+    cuts.append((name, align_to_cut1(src_name)))
+shared = cat_mask([c for _, c in cuts]); cuts = [(n, c, shared) for n, c in cuts]
+ys, xs = np.where(np.max([m for _, _, m in cuts], axis=0) > 0.003)
+x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1   # 세 컷 마스크의 합집합 영역만 잘라 가볍게(세 장 같은 위치·크기)
+for name, c, a in cuts:
     rgb = cv2.cvtColor(c, cv2.COLOR_BGR2RGB)
-    print(name, "mask px", int((a > 0.5).sum()), "box345", float(a[800, 800]))
-    ys, xs = np.where(a > 0.003); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1   # 마스크 영역만 잘라 가볍게
     im = Image.fromarray(np.dstack([rgb, (a * 255).round().astype(np.uint8)])[y0:y1, x0:x1], "RGBA")
     im = im.resize((max(1, round(im.width * S)), max(1, round(im.height * S))), Image.LANCZOS)
     im.save(os.path.join(OUT, name + ".webp"), "WEBP", quality=82, alpha_quality=92, method=6)
     geo[name] = {"left": round(x0 / W * 100, 3), "top": round(y0 / H * 100, 3), "width": round((x1 - x0) / W * 100, 3), "height": round((y1 - y0) / H * 100, 3)}
-    if os.environ.get("STORY_DEBUG"):
-        vis = cv2.addWeighted(img, 1, np.dstack([a * 0, a * 0, a * 255]).astype(np.uint8), 0.5, 0)
-        Image.fromarray(cv2.cvtColor(vis, cv2.COLOR_BGR2RGB)).resize((600, 656)).save(os.environ["STORY_DEBUG"] + f"/mask_{name}.png")
 print(json.dumps(geo, ensure_ascii=False, indent=1))
 if os.environ.get("STORY_DEBUG"):
     d = os.environ["STORY_DEBUG"]
