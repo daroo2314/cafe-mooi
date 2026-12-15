@@ -521,13 +521,13 @@ html, body { overflow-x: clip; }
 
 /* ───────── 그림별 선 굵기(화면 px 기준 계산값) ─────────
    값 = 목표 px × (viewBox 폭 ÷ 실제 표시 폭). 표시 폭은 1440px / 390px 화면에서 잰 값(개발실장 캡처 확인). */
-.icon-strip { --sk-o: 2.18; --sk-d: 1.2; --sk-h: .76; }
+.icon-strip { --sk-o: 1.36; --sk-d: 1.02; --sk-h: .72; --sk-ho: .95; }
 .grinder { --sk-o: 1.69; --sk-d: .93; --sk-h: .59; }
 .sketch-divider { --sk-o: 2; --sk-d: 1.1; --sk-h: .7; }
 .table-sketch { --sk-o: 2.29; --sk-d: 1.26; --sk-h: .8; }
 .cat-sketch { --sk-o: 1.89; --sk-d: 1.04; --sk-h: .66; }
 @media (max-width: 760px) {
-  .icon-strip { --sk-o: 2.56; --sk-d: 1.44; --sk-h: .88; }
+  .icon-strip { --sk-o: 1.72; --sk-d: 1.28; --sk-h: .9; }
   .grinder { --sk-o: 2.47; --sk-d: 1.39; --sk-h: .7; }
   .sketch-divider { --sk-o: 4.92; --sk-d: 2.77; }
   .sketch-divider .k-h { display: none; }
