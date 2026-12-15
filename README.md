@@ -84,7 +84,7 @@ scripts/        check-content.mjs(빌드 전 검수), logo/(로고 추출·워�
 
 ## 글꼴 출처·라이선스
 
-- **마루 부리 (MaruBuri, Light·Regular)** — Light: 섹션 제목·브랜드 포인트, Regular: 상단 nav 메뉴. 네이버 배포, SIL Open Font License 1.1 (https://hangeul.naver.com/fonts/search?f=maru). 웹폰트 파일은 `@kfonts/maruburi`(OFL-1.1) 패키지의 `MaruBuri-Light.woff2`, `MaruBuri-Regular.woff2` 를 그대로 `public/fonts/` 에 두었습니다.
+- **마루 부리 (MaruBuri, Light·Regular)** — Light: 섹션 제목·브랜드 포인트, /story 로고 설명 문장(`.logo-line`), Regular: 상단 nav 메뉴. 네이버 배포, SIL Open Font License 1.1 (https://hangeul.naver.com/fonts/search?f=maru). 웹폰트 파일은 `@kfonts/maruburi`(OFL-1.1) 패키지의 `MaruBuri-Light.woff2`, `MaruBuri-Regular.woff2` 를 그대로 `public/fonts/` 에 두었습니다.
 - **Pretendard** — 본문·안내·메뉴명·가격·버튼. SIL Open Font License 1.1, Copyright (c) Kil Hyung-jin (https://github.com/orioncactus/pretendard). 대체 글꼴: Noto Sans KR(사용자 PC 에 있을 때).
 - 역할을 섞지 않습니다: 상단 nav = 마루 부리 / 섹션 제목·브랜드 포인트 = 마루 부리 Light / 본문·메뉴명·가격·버튼 = Pretendard.
 

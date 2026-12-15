@@ -55,3 +55,6 @@
   30% { opacity: .8; }
   100% { opacity: 0; transform: translate(4%, -16%) scaleX(1.07); }
 }
+
+/* 로고 설명 문장 하나에만 마루 부리 Light(300, globals.css 의 @font-face 재사용, font-display: swap). 다른 본문은 Pretendard 그대로 */
+.lead.logo-line { font-family: "MaruBuri", "Noto Serif KR", "Nanum Myeongjo", serif; font-weight: 300; letter-spacing: .01em; }

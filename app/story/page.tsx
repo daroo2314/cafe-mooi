@@ -37,7 +37,7 @@ export default function StoryPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/images/story/story-logo.webp")} alt="Cafe 무이" width={503} height={252} decoding="async" />
           </p>
-          <p className="lead">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
+          <p className="lead logo-line">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
           <p className="muted">{story.logoNote}</p>
         </div>
       </section>
