@@ -1,20 +1,38 @@
-/* 스토리 상단 수채 일러스트: 흰 배경 원화를 밝은 종이 카드로 두어 다크 모드에서도 번지지 않게 한다 */
-.window-cat { width: min(100%, 520px); margin: clamp(36px, 7vw, 72px) auto 0; border-radius: 28px; overflow: hidden; background: #fefefe; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(60, 40, 20, .35); }
-.wc-stage { position: relative; aspect-ratio: 1000 / 1094; }
-.wc-base { display: block; width: 100%; height: auto; }
-.wc-layer { position: absolute; display: block; max-width: none; pointer-events: none; will-change: transform; }
-.wc-steam { opacity: 0; }
+/* 스토리 상단 무이 캐릭터 로고: 테두리·카드 없음. 라이트는 배경 그대로(투명 WebP), 다크는 크림 카드(--card-bg) 위에 원본 색 그대로 */
+.window-cat { width: min(100%, 560px); margin: clamp(36px, 7vw, 72px) auto 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent; }
+.wc-stage { position: relative; background: var(--card-bg); }
+.wc-base { display: block; width: 100%; height: auto; object-fit: contain; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wc-stage { border-radius: 24px; padding: 4% 4% 5%; } }
+:root[data-theme="dark"] .wc-stage { border-radius: 24px; padding: 4% 4% 5%; }
+
+/* 로고 섹션: 공식 로고 이미지(Cafe 무이 · Drip Coffee & Brunch) */
+.story-logo { display: block; width: min(100%, 360px); margin: 8px auto 20px; background: var(--card-bg); }
+.story-logo img { display: block; width: 100%; height: auto; aspect-ratio: 503 / 252; object-fit: contain; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .story-logo { border-radius: 20px; padding: 14px 16px 18px; box-sizing: border-box; } }
+:root[data-theme="dark"] .story-logo { border-radius: 20px; padding: 14px 16px 18px; box-sizing: border-box; }
+
+/* 스토리 하단 아치 창가 무이: 꼬리·나뭇잎·김만 은은하게 */
+.arch-mooi { width: min(calc(100% - 40px), 420px); margin: clamp(40px, 6vw, 72px) auto 0; padding: 0; border: 0; background: transparent; }
+.am-stage { position: relative; aspect-ratio: 1000 / 1094; background: var(--card-bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .am-stage { border-radius: 24px; } }
+:root[data-theme="dark"] .am-stage { border-radius: 24px; }
+.am-base { display: block; width: 100%; height: auto; object-fit: contain; }
+.am-layer { position: absolute; display: block; max-width: none; pointer-events: none; will-change: transform; }
+.am-steam { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .window-cat[data-motion="on"] .wc-tail { animation: wc-wag 3.6s ease-in-out infinite; }
-  .window-cat[data-motion="on"] .wc-leaves { animation: wc-sway 5.4s ease-in-out infinite; }
-  .window-cat[data-motion="on"] .wc-steam { animation: wc-steam 5s ease-in-out infinite backwards; }
-  .window-cat[data-motion="on"] .wc-steam-b { animation-delay: 2.5s; }
+  .arch-mooi[data-motion="armed"] .am-stage { opacity: 0; }
+  .arch-mooi[data-motion="on"] .am-stage { animation: am-in 1.4s ease-out 1s backwards; }
+  .arch-mooi[data-motion="on"] .am-tail { animation: am-wag 3.6s ease-in-out 1.6s infinite; }
+  .arch-mooi[data-motion="on"] .am-leaves { animation: am-sway 5.4s ease-in-out 1.6s infinite; }
+  .arch-mooi[data-motion="on"] .am-steam { animation: am-steam 5s ease-in-out 1.6s infinite backwards; }
+  .arch-mooi[data-motion="on"] .am-steam-b { animation-delay: 4.1s; }
 }
-@keyframes wc-wag { 0%, 100% { transform: rotate(0deg); } 28% { transform: rotate(-3.6deg); } 72% { transform: rotate(3.4deg); } }
-@keyframes wc-sway { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(1deg); } 75% { transform: rotate(-1deg); } }
-@keyframes wc-steam {
+@keyframes am-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes am-wag { 0%, 100% { transform: rotate(0deg); } 28% { transform: rotate(-3.6deg); } 72% { transform: rotate(3.4deg); } }
+@keyframes am-sway { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(.9deg); } 75% { transform: rotate(-.9deg); } }
+@keyframes am-steam {
   0% { opacity: 0; transform: translate(0, 4%) scaleX(.96); }
-  30% { opacity: .75; }
+  30% { opacity: .8; }
   100% { opacity: 0; transform: translate(4%, -16%) scaleX(1.07); }
 }

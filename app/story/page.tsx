@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
-import { CatSketch } from "@/components/sketch/CatSketch";
+import { ArchWindowMooi } from "@/components/story/ArchWindowMooi";
+import { asset } from "@/lib/asset";
 import { WindowCat } from "@/components/story/WindowCat";
 import { getSite, getStory } from "@/lib/content";
 import "./story.css";
@@ -24,14 +25,18 @@ export default function StoryPage() {
           <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>을 뜻합니다.</p>
         </div>
         <div className="wrap">
-          <WindowCat alt={story.illustration.alt} />
+          <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자, Drip Coffee & Brunch" />
         </div>
       </section>
 
       <section className="section band-beige slant">
         <div className="wrap center narrow">
           <p className="eyebrow">Logo</p>
-          <h2 className="display">로고</h2>
+          <h2 className="sr-only">로고</h2>
+          <p className="story-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/images/story/story-logo.webp")} alt="Cafe 무이" width={503} height={252} decoding="async" />
+          </p>
           <p className="lead">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
           <p className="muted">{story.logoNote}</p>
         </div>
@@ -49,7 +54,7 @@ export default function StoryPage() {
             <p key={p} className="lead">{p}</p>
           ))}
         </div>
-        <CatSketch />
+        <ArchWindowMooi alt={story.illustration.alt} />
       </section>
     </>
   );
