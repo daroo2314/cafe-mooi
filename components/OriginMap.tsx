@@ -8,6 +8,14 @@ import type { Origin } from "@/lib/content";
 export function OriginMap({ origins }: { origins: Origin[] }) {
   return (
     <div className="origin">
+      {/* 장식: 4개국 뒤를 S자로 흐르는 수채 드라이브러시 붓터치(마스크 = public/images/origin/brush.webp, 색은 CSS) */}
+      <div className="origin-wash" aria-hidden="true">
+        <i className="bw bw1" />
+        <i className="bw bw2" />
+        <i className="bw bw3" />
+        <i className="bw bw4" />
+        <i className="bw bw5" />
+      </div>
       <h3 className="origin-title">Coffee Origin</h3>
       <div className="origin-rule" aria-hidden="true" />
       <ul className="origin-list">
