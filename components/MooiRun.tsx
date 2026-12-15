@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
+import { replayOnView } from "@/lib/replayOnView";
 
 /**
- * 와이드 컷 프레임 위로 '무이'가 곡선 테두리를 따라 걸어와 앉는다(5컷, 한 번만, 페이드 없음).
+ * 와이드 컷 프레임 위로 '무이'가 곡선 테두리를 따라 걸어와 앉는다(5컷, 화면에 들어올 때마다, 페이드 없음).
  * 걷기 ①②③ 순환 → ④ 앉기 시작 → ⑤ 앉은 컷 유지. 컷 교체는 visibility 만 쓴다.
  * 기본값은 ⑤라서 JS 없음·동작 줄이기에서는 처음부터 앉아 있다(⑤ 크기·위치는 globals.css 의 .mooi-*)
  */
@@ -52,7 +53,7 @@ export function MooiRun() {
     const imgs = Array.from(el.querySelectorAll("img"));
     const img = (n: string) => el.querySelector<HTMLImageElement>(`.mooi-${n}`)!;
     if (!frame) return;
-    let raf = 0, live = true;
+    let raf = 0, run = 0;
     el.dataset.frame = "none";
 
     const play = () => {
@@ -101,20 +102,27 @@ export function MooiRun() {
       raf = requestAnimationFrame(tick);
     };
 
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        // 5장을 모두 풀어 둔 뒤 시작해 빈 컷이 보이지 않게 한다
-        Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => live && play());
-      },
-      { rootMargin: "0px 0px -20% 0px" },
-    );
-    io.observe(el);
-    return () => {
-      live = false;
-      io.disconnect();
+    // 진행 중인 걸음·디코딩 대기를 모두 버리고 빈 컷으로
+    const reset = () => {
+      run++;
       cancelAnimationFrame(raf);
+      el.dataset.frame = "none";
+    };
+    const off = replayOnView(el, {
+      enterMargin: "0px 0px -20% 0px",
+      // 고양이는 무대(.mooi-stage) 위로 솟아 있으므로 그만큼 더 벗어나야 초기화
+      exitTarget: el.parentElement!,
+      exitMargin: "160px 0px",
+      onEnter: () => {
+        const id = ++run;
+        // 5장을 모두 풀어 둔 뒤 시작해 빈 컷이 보이지 않게 한다
+        Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => id === run && play());
+      },
+      onExit: reset,
+    });
+    return () => {
+      off();
+      reset();
       delete el.dataset.frame;
     };
   }, []);

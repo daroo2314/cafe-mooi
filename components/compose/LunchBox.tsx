@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Compose } from "@/lib/content/types";
 import { Baguette, Cookie, Drink, Fruit } from "@/components/sketch/compose.generated";
 import type { SketchData } from "@/components/sketch/types";
+import { replayOnView } from "@/lib/replayOnView";
 
 /** 채움(빵·채소 등)은 pathLength 없이, 선은 gen_compose.py 의 k 그대로 */
 function Art({ data, delay }: { data: SketchData; delay: number }) {
@@ -15,7 +16,7 @@ function Art({ data, delay }: { data: SketchData; delay: number }) {
   );
 }
 
-/** 도시락 상자: 화면에 들어오면 한 번만 뚜껑이 열리고 구성이 차례로 내려앉는다. JS 없음·모션 줄이기는 열린 상태. */
+/** 도시락 상자: 화면에 들어올 때마다 뚜껑이 열리고 구성이 차례로 내려앉는다. JS 없음·모션 줄이기는 열린 상태. */
 export function LunchBox({ box }: { box: Compose["box"] }) {
   const [state, setState] = useState<"static" | "armed" | "open">("static");
   const ref = useRef<HTMLDivElement>(null);
@@ -24,17 +25,7 @@ export function LunchBox({ box }: { box: Compose["box"] }) {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     setState("armed");
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setState("open");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    return replayOnView(el, { threshold: 0.2, onEnter: () => setState("open"), onExit: () => setState("armed") });
   }, []);
 
   const { labels } = box;

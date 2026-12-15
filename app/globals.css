@@ -553,6 +553,7 @@ html, body { overflow-x: clip; }
   .hero-story[data-loop] .hv-s3 { animation: hv-s3 15s linear infinite both; }
   .hero-story[data-loop] .hv-s4 { animation: hv-s4 15s linear infinite both; }
   .hero-story[data-loop="off"] .hv-scene { animation-play-state: paused; }
+  .hero-story[data-loop="reset"] .hv-scene { animation: none; }
 }
 @keyframes hv-s1 { 0% { opacity: 0; } 3.333%, 13.333% { opacity: 1; } 16.667%, 100% { opacity: 0; } }
 @keyframes hv-s2 { 0%, 23.333% { opacity: 0; } 26.667%, 36.667% { opacity: 1; } 40%, 100% { opacity: 0; } }
@@ -618,6 +619,8 @@ html, body { overflow-x: clip; }
 .cup-art[data-state="armed"] .cup-label { opacity: 0; }
 .cup-art[data-state="drawn"] .cup-layer { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .cup-art[data-state="drawn"] .cup-label { transition: opacity .5s ease .9s; }
+/* 초기화는 즉시: 요소에 직접 준 transition-delay 가 되돌림을 늦추지 않게 */
+.cup-art[data-state="armed"] .cup-layer, .box-art[data-state="armed"] .box-item { transition: none; }
 .box-art[data-state="armed"] .box-lid { opacity: 1; }
 .box-art[data-state="armed"] .box-item { opacity: 0; transform: translateY(-34px); }
 .box-art[data-state="open"] .box-lid { transform: translate(40px, -110px) rotate(-8deg); transition: transform 1s cubic-bezier(.6, 0, .3, 1), opacity .6s ease .4s; }

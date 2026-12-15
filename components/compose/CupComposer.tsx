@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Compose } from "@/lib/content/types";
+import { replayOnView } from "@/lib/replayOnView";
 
 /** 컵 단면(viewBox 380×290). 층은 아래에서 위로 바닥(y=246)부터 186×비율만큼 쌓는다. */
 const CUP = "M40 60H180L168 232Q166 250 148 250H72Q54 250 52 232Z";
@@ -12,31 +13,37 @@ export function CupComposer({ cup }: { cup: Compose["cup"] }) {
   const [name, setName] = useState(cup.default);
   const [state, setState] = useState<State>("static");
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useRef(false);
+  const raf = useRef(0);
   const motion = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const play = () => requestAnimationFrame(() => requestAnimationFrame(() => setState("drawn")));
+  const stop = () => cancelAnimationFrame(raf.current);
+  const play = () => {
+    stop();
+    raf.current = requestAnimationFrame(() => {
+      raf.current = requestAnimationFrame(() => setState("drawn"));
+    });
+  };
 
   useEffect(() => {
     const el = ref.current;
     if (!el || !motion() || !("IntersectionObserver" in window)) return;
     setState("armed");
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          seen.current = true;
-          play();
-          io.disconnect();
-        }
+    const off = replayOnView(el, {
+      threshold: 0.2,
+      onEnter: play,
+      onExit: () => {
+        stop();
+        setName(cup.default);
+        setState("armed");
       },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    });
+    return () => {
+      off();
+      stop();
+    };
   }, []);
 
   const pick = (next: string) => {
     if (next === name) return;
-    seen.current = true;
     setName(next);
     if (!motion()) return;
     setState("armed");
