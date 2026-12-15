@@ -545,10 +545,6 @@ html, body { overflow-x: clip; }
   .grinder { --sk-o: 2.47; --sk-d: 1.39; --sk-h: .7; }
   .sketch-divider { --sk-o: 4.92; --sk-d: 2.77; }
   .sketch-divider .k-h { display: none; }
-  /* 주전자 몸통 해칭만 모바일에서도 보이게(굵기는 화면 px 기준으로 키움). 콩은 크게 + 움직임도 크게 */
-  .sketch-divider .g-kettle .k-h { display: inline; stroke-width: 1.6; }
-  .sketch-divider { --sk-bean-x: -13px; --sk-bean-y: -19px; }
-  .sketch-divider [class*="g-bean"] { transform-box: fill-box; transform-origin: center; scale: 2.2; }
   .table-sketch .g-cupin { display: none; }
   .table-sketch { --sk-o: 3.06; --sk-d: 1.72; --sk-h: 1.05; }
   .cat-sketch { --sk-o: 1.52; --sk-d: .85; --sk-h: .52; }
