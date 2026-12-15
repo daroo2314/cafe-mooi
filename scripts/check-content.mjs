@@ -45,7 +45,6 @@ for (const f of fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsW
 
 // 사진: 파일이 있다고 적힌 항목은 public/images/<section>/<file> 에 실제 파일이 있어야 하고, 무드/예상 이미지는 sample:true 여야 한다
 const images = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "images.json"), "utf-8"));
-if (!images.sampleNotice) problems.push("content/images.json: sampleNotice(무드/예상 이미지 안내 문구)가 비어 있습니다");
 for (const img of images.items) {
   if (!/^\d+:\d+$/.test(img.ratio)) problems.push(`content/images.json ${img.id}: ratio 는 "가로:세로" 형식이어야 합니다`);
   if (img.file && !img.placeholder && !fs.existsSync(path.join(ROOT, "public", "images", img.section, img.file))) {

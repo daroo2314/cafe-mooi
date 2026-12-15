@@ -283,7 +283,7 @@ img, svg { max-width: 100%; }
 .s-wedge .photo-frame { -webkit-clip-path: url(#bread-wedge); clip-path: url(#bread-wedge); }
 */
 .photo.is-empty { display: grid; place-items: center; background: var(--beige); border: 1px dashed var(--mute-text); color: var(--mute-text); font-size: .9375rem; border-radius: 50%; }
-/* 무드/예상 이미지 안내: sample:true 사진에는 항상 함께 보인다 */
+/* /menu 의 '임시 샘플 이미지' 안내 한 줄 */
 .sample-note { margin: 14px auto 0; font-size: .8125rem; line-height: 1.6; color: var(--mute-text); text-align: center; letter-spacing: .01em; }
 .sample-note::before { content: "※ "; }
 
@@ -545,6 +545,7 @@ html, body { overflow-x: clip; }
   .grinder { --sk-o: 2.47; --sk-d: 1.39; --sk-h: .7; }
   .sketch-divider { --sk-o: 4.92; --sk-d: 2.77; }
   .sketch-divider .k-h { display: none; }
+  .sketch-divider .g-kettle .k-h { display: inline; stroke-width: 0.5; }
   .table-sketch .g-cupin { display: none; }
   .table-sketch { --sk-o: 3.06; --sk-d: 1.72; --sk-h: 1.05; }
   .cat-sketch { --sk-o: 1.52; --sk-d: .85; --sk-h: .52; }
@@ -661,7 +662,7 @@ html, body { overflow-x: clip; }
 .mooi-sit { width: 100%; }
 .mooi-move { position: absolute; top: 0; left: 0; visibility: hidden; }
 .mooi-perch[data-frame]:not([data-frame="sit"]) .mooi-sit { visibility: hidden; }
-.mooi-perch[data-frame="w1"] .mooi-w1, .mooi-perch[data-frame="w2"] .mooi-w2, .mooi-perch[data-frame="w3"] .mooi-w3, .mooi-perch[data-frame="s4"] .mooi-s4 { visibility: visible; }
+.mooi-perch[data-frame="w1"] .mooi-w1, .mooi-perch[data-frame="w2"] .mooi-w2, .mooi-perch[data-frame="w3"] .mooi-w3, .mooi-perch[data-frame="w4"] .mooi-w4, .mooi-perch[data-frame="s4"] .mooi-s4 { visibility: visible; }
 @media (max-width: 640px) { .mooi-perch { padding-top: 4.7%; } }
 /* 다크: 검은 털이 배경에 묻히지 않게 아주 옅은 외곽빛(고양이 색은 그대로) */
 :root[data-theme="dark"] .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); }
@@ -785,3 +786,21 @@ html, body { overflow-x: clip; }
 /* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; } }
 :root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
+
+/* ───────── Space 섹션: 오른쪽 아래에서 위 사진을 올려다보는 무이(4컷, 장식) ─────────
+   컷 4장은 같은 캔버스·발끝 바닥선·몸통 중심으로 재단(scripts/mooi/gen_space_mooi.py)해서 겹쳐 두고 opacity 만 바꾼다.
+   1회 재생(3.7s): 1컷 1.5s → 2·3·4컷 0.18s씩 곧바로 올려다봄 → 4컷 1.0s 정지 → 3·2·1컷 0.22s씩 복귀 → 1컷 상태로 정지(forwards). 화면에서 완전히 벗어났다 다시 들어오면 data-motion 을 껐다 켜서 처음부터(replayOnView). 들어가는 컷이 오르는 동안 나가는 컷은 중간쯤부터 사라져 몸통이 비치거나 이전 컷 머리 조각이 남지 않는다 */
+.space-mooi { position: absolute; z-index: 0; pointer-events: none; right: clamp(16px, 3vw, 56px); bottom: calc(var(--sl) * .16 + 1px); width: clamp(96px, 8.5vw, 136px); aspect-ratio: 420 / 432; }
+.space-mooi img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.space-mooi .sm-1 { opacity: 1; }
+@media (max-width: 760px) { .space-mooi { right: 8px; width: clamp(68px, 20vw, 96px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .space-mooi[data-motion="on"] .sm-1 { animation: sm-cut-1 3.7s linear 1 forwards; }
+  .space-mooi[data-motion="on"] .sm-2 { animation: sm-cut-2 3.7s linear 1 forwards; }
+  .space-mooi[data-motion="on"] .sm-3 { animation: sm-cut-3 3.7s linear 1 forwards; }
+  .space-mooi[data-motion="on"] .sm-4 { animation: sm-cut-4 3.7s linear 1 forwards; }
+}
+@keyframes sm-cut-1 { 0.0% { opacity: 1; } 42.973% { opacity: 1; } 45.405% { opacity: 0; } 94.054% { opacity: 0; } 100.0% { opacity: 1; } }
+@keyframes sm-cut-2 { 0.0% { opacity: 0; } 40.541% { opacity: 0; } 45.405% { opacity: 1; } 47.838% { opacity: 1; } 50.27% { opacity: 0; } 88.108% { opacity: 0; } 94.054% { opacity: 1; } 97.027% { opacity: 1; } 100.0% { opacity: 0; } }
+@keyframes sm-cut-3 { 0.0% { opacity: 0; } 45.405% { opacity: 0; } 50.27% { opacity: 1; } 52.703% { opacity: 1; } 55.135% { opacity: 0; } 82.162% { opacity: 0; } 88.108% { opacity: 1; } 91.081% { opacity: 1; } 94.054% { opacity: 0; } 100.0% { opacity: 0; } }
+@keyframes sm-cut-4 { 0.0% { opacity: 0; } 50.27% { opacity: 0; } 55.135% { opacity: 1; } 85.135% { opacity: 1; } 88.108% { opacity: 0; } 100.0% { opacity: 0; } }

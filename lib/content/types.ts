@@ -72,12 +72,12 @@ export type ImageEntry = {
   height?: number;
   /** 사진이 아직 없어 빈 자리만 그릴 때 true */
   placeholder: boolean;
-  /** 오픈 준비 중 무드/예상 이미지면 true → 화면에 sampleNotice 안내가 항상 함께 표시된다. 실제 촬영본으로 바꾸면 이 줄만 지운다 */
+  /** 오픈 준비 중 무드/예상 이미지(실제 촬영본이 아님)면 true. 화면에 안내 문구는 띄우지 않는다. 실제 촬영본으로 바꾸면 이 줄만 지운다 */
   sample?: boolean;
   /** 이미지 설명(관리용 메모, 화면에는 나오지 않음) */
   note?: string;
 };
-export type Images = { sampleNotice: string; items: ImageEntry[] };
+export type Images = { items: ImageEntry[] };
 
 /** 「한눈에 보는 구성」 섹션(content/compose.json) */
 export type DrinkLayer = { label: string; ratio: number; tone: "coffee" | "crema" | "milk" | "foam" | "vanilla" | "syrup" | "soda" };

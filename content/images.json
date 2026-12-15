@@ -1,5 +1,4 @@
 {
-  "sampleNotice": "현재 사진은 오픈 준비 중 무드/예상 이미지입니다",
   "items": [
     { "id": "drip", "section": "sample", "file": "drip.png", "alt": "유리 드리퍼에 뜨거운 물을 부어 커피를 내리는 모습", "ratio": "1122:1402", "width": 1122, "height": 1402, "placeholder": false, "sample": true, "note": "핸드드립 커피 무드" },
     { "id": "brunch", "section": "sample", "file": "brunch.png", "alt": "나무 테이블 위 연어·달걀·아보카도 샌드위치와 커피 한 잔", "ratio": "1402:1122", "width": 1402, "height": 1122, "placeholder": false, "sample": true, "note": "브런치·샌드위치 무드" },

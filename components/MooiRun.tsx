@@ -6,20 +6,22 @@ import { replayOnView } from "@/lib/replayOnView";
 
 /**
  * 와이드 컷 프레임 위로 '무이'가 곡선 테두리를 따라 걸어와 앉는다(5컷, 화면에 들어올 때마다, 페이드 없음).
- * 걷기 ①②③ 순환 → ④ 앉기 시작 → ⑤ 앉은 컷 유지. 컷 교체는 visibility 만 쓴다.
+ * 걷기 ①②③④ 순환(앞·뒷다리 교차 4컷) → ④ 앉기 시작 → ⑤ 앉은 컷 유지. 컷 교체는 visibility 만 쓴다.
  * 기본값은 ⑤라서 JS 없음·동작 줄이기에서는 처음부터 앉아 있다(⑤ 크기·위치는 globals.css 의 .mooi-*)
  */
 type Pt = [number, number];
 // w,h: 이미지 px(모든 컷이 같은 배율) · back,front: 바닥에 닿는 뒷발·앞발 좌표
-const CUTS: Record<"w1" | "w2" | "w3" | "s4" | "sit", { w: number; h: number; back: Pt; front: Pt }> = {
-  w1: { w: 474, h: 348, back: [13.0, 307.0], front: [383.0, 347.5] },
-  w2: { w: 436, h: 360, back: [17.1, 334.0], front: [328.3, 360.0] },
-  w3: { w: 427, h: 361, back: [15.0, 343.2], front: [391.9, 360.8] },
+const CUTS: Record<"w1" | "w2" | "w3" | "w4" | "s4" | "sit", { w: number; h: number; back: Pt; front: Pt }> = {
+  w1: { w: 478, h: 370, back: [182.8, 343.0], front: [368.3, 362.0] },
+  w2: { w: 424, h: 370, back: [156.0, 357.0], front: [279.7, 361.0] },
+  w3: { w: 448, h: 368, back: [181.9, 353.0], front: [275.5, 358.0] },
+  w4: { w: 408, h: 372, back: [162.0, 362.0], front: [339.4, 364.0] },
   s4: { w: 338, h: 317, back: [43.2, 316.7], front: [230.3, 315.4] },
   sit: { w: 222, h: 333, back: [43.6, 333.0], front: [156.2, 319.5] },
 };
-const WALK = ["w1", "w2", "w3"] as const;
-const WALK_MS = 2800, STEP_MS = 280, SIT_DOWN_MS = 450;
+const WALK = ["w1", "w2", "w3", "w4"] as const;
+// WALK_MS 는 STEP_MS×4(=1바퀴)의 배수: 12걸음 = 3바퀴, 마지막이 w4 로 끝나 s4 로 이어진다
+const WALK_MS = 3360, STEP_MS = 280, SIT_DOWN_MS = 450;
 
 /** .f-wide 사진 외곽(PhotoShapes 의 shape-cushion-a) 왼쪽 위 곡선. 모양을 바꾸면 여기도 맞춘다 */
 const CURVE: Pt[] = [[0.012, 0.64], [0, 0.3], [0.12, 0.025], [0.48, 0.015]];
@@ -115,7 +117,7 @@ export function MooiRun() {
       exitMargin: "160px 0px",
       onEnter: () => {
         const id = ++run;
-        // 5장을 모두 풀어 둔 뒤 시작해 빈 컷이 보이지 않게 한다
+        // 6장을 모두 풀어 둔 뒤 시작해 빈 컷이 보이지 않게 한다
         Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => id === run && play());
       },
       onExit: reset,
@@ -133,7 +135,7 @@ export function MooiRun() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="mooi-sit" src={asset("/images/mooi/mooi-sit.webp")} width={CUTS.sit.w} height={CUTS.sit.h} alt="" />
       </div>
-      {(["w1", "w2", "w3", "s4"] as const).map((n) => (
+      {(["w1", "w2", "w3", "w4", "s4"] as const).map((n) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={n} className={`mooi-move mooi-${n}`} src={asset(`/images/mooi/mooi-${n}.webp`)} width={CUTS[n].w} height={CUTS[n].h} alt="" />
       ))}

@@ -3,6 +3,7 @@ import { HeroStory } from "@/components/sketch/HeroStory";
 import { asset } from "@/lib/asset";
 import { Photo } from "@/components/Photo";
 import { MooiRun } from "@/components/MooiRun";
+import { SpaceMooi } from "@/components/SpaceMooi";
 import { IconStrip } from "@/components/sketch/IconStrip";
 import { GrinderSketch } from "@/components/sketch/GrinderSketch";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
@@ -126,6 +127,7 @@ export default function HomePage() {
             <Photo id="interior-plan" frame="blob-alt" shape="loaf" />
           </div>
         </div>
+        <SpaceMooi />
       </section>
 
       {/* 찾아오는 곳 */}

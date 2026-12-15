@@ -25,7 +25,7 @@ npm run build    # 정적 빌드 → out/ 폴더 (빌드 전 콘텐츠 검수가
 | `content/hours.json` | 요일별 영업시간, 휴무일·주차·배달·픽업 |
 | `content/menu.json` | 메뉴 분류·메뉴(이름·설명·가격·사진), 안내 문구 |
 | `content/notices.json` | 공지 |
-| `content/images.json` | 사진(파일명·규격·설명 글 alt·무드/예상 이미지 여부 `sample`)과 안내 문구 `sampleNotice` |
+| `content/images.json` | 사진(파일명·규격·설명 글 alt·무드/예상 이미지 여부 `sample`) |
 
 **확정/미확정 규칙**
 
@@ -49,7 +49,7 @@ npm run build    # 정적 빌드 → out/ 폴더 (빌드 전 콘텐츠 검수가
 | `exterior.png` | 실제 건물 외관 정리본(빨간 차·콘 제거) | 1083×1452 (세로) |
 | `interior-plan.png` | Plan_A 도면 기반 인테리어 3D 조감도 | 1491×1055 (가로) |
 
-- 모두 `content/images.json` 에 `"sample": true` 로 등록되어 있고, 화면에서 사진마다 "현재 사진은 오픈 준비 중 무드/예상 이미지입니다"(`sampleNotice`) 안내가 함께 보입니다.
+- 모두 `content/images.json` 에 `"sample": true` 로 등록되어 있습니다(2026-12-15 장이사님 지시로 화면의 "무드/예상 이미지" 안내 문구는 삭제함).
 - **실제 촬영본으로 바꾸는 법**: 같은 파일명·같은 규격(가로×세로)으로 `public/images/sample/` 의 파일을 덮어쓰고, `images.json` 에서 해당 항목의 `"sample": true` 줄만 지웁니다. 코드는 건드리지 않습니다.
 - 둥근 프레임(원형·아치·유기적 형태)은 화면 연출이라 사진 파일은 자르지 않은 원본 그대로 둡니다.
 - 새 사진 자리를 만들 때는 `images.json` 에 항목을 추가합니다(`ratio` 는 `"가로:세로"`). 빌드 전 검수가 파일 존재 여부와 `sample` 표시를 확인합니다.
