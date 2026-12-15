@@ -8,7 +8,7 @@ import { replayOnView } from "@/lib/replayOnView";
  * - 그 외에는 마운트 직후 선을 감춰 두었다가(data-sketch="armed"), 화면에 들어오면 그린다(data-sketch="drawn"). 완전히 벗어나면 armed 로 즉시 되돌린다.
  * 선 그리기는 각 path 의 pathLength="1" + stroke-dashoffset 전환(CSS)으로만 한다. 라이브러리·영상 없음.
  */
-export function SketchDraw({ children, className, as: Tag = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "figure" | "ul" }) {
+export function SketchDraw({ children, className, as: Tag = "div", exitMargin }: { children: React.ReactNode; className?: string; as?: "div" | "figure" | "ul"; exitMargin?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [state, setState] = useState<"static" | "armed" | "drawn">("static");
 
@@ -17,8 +17,8 @@ export function SketchDraw({ children, className, as: Tag = "div" }: { children:
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     setState("armed");
-    return replayOnView(el, { threshold: 0.35, onEnter: () => setState("drawn"), onExit: () => setState("armed") });
-  }, []);
+    return replayOnView(el, { threshold: 0.35, exitMargin, onEnter: () => setState("drawn"), onExit: () => setState("armed") });
+  }, [exitMargin]);
 
   const cls = ["sketch", className].filter(Boolean).join(" ");
   return (

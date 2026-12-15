@@ -254,18 +254,18 @@ def divider():
         a = math.radians(ang); return (ox + x * math.cos(a) - y * math.sin(a), oy + x * math.sin(a) + y * math.cos(a))
     body = [T(*p) for p in chain(bez((0, 40), (-6, 10), (20, 0), (60, 0), 12), bez((60, 0), (100, 0), (118, 12), (112, 44), 12),
                                  bez((112, 44), (108, 70), (90, 78), (56, 78), 12), bez((56, 78), (20, 78), (4, 66), (0, 40), 12))]
-    A.o(body, closed=True, twice=True)
-    A.h(body, 64, 2.4, trim=.06)
+    A.o(body, closed=True, twice=True, g="kettle")
+    A.h(body, 64, 2.4, trim=.06, g="kettle")
     # (검수 S3: 교차 방향 해칭 한 줄 뺌 — 한 방향만 남김)
     lid = [T(*p) for p in ell(58, 0, 30, 7, 180, 360, n=20)]
-    A.o(lid, amp=.2)
-    A.o([T(*p) for p in ell(58, -9, 5, 4, n=12)], closed=True, amp=.1)
+    A.o(lid, amp=.2, g="kettle")
+    A.o([T(*p) for p in ell(58, -9, 5, 4, n=12)], closed=True, amp=.1, g="kettle")
     handle = [T(*p) for p in bez((108, 10), (150, 0), (150, 70), (106, 60), 18)]
-    A.o(handle, amp=.3, twice=True)
+    A.o(handle, amp=.3, twice=True, g="kettle")
     spout = [T(*p) for p in bez((4, 52), (-30, 58), (-50, 30), (-86, 18), 18)]
     spout2 = [T(*p) for p in bez((6, 62), (-34, 68), (-56, 38), (-88, 26), 18)]
-    A.o(spout, amp=.2); A.o(spout2, amp=.2)
-    A.h(spout + spout2[::-1], 30, 2.2, dark=True)
+    A.o(spout, amp=.2, g="kettle"); A.o(spout2, amp=.2, g="kettle")
+    A.h(spout + spout2[::-1], 30, 2.2, dark=True, g="kettle")
     tip = T(-87, 22)
     # 물줄기(움직임) → 사선 위 드리퍼로
     A.o(bez(tip, (tip[0] - 6, tip[1] + 20), (tip[0] - 4, tip[1] + 50), (tip[0] - 2, 128), 16), g="stream", amp=.15)
