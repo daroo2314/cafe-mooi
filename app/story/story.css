@@ -24,15 +24,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .arch-mooi[data-motion="armed"] .am-stage { opacity: 0; }
-  .arch-mooi[data-motion="on"] .am-stage { animation: am-in 1.4s ease-out 1s backwards; }
+  .arch-mooi[data-motion="on"] .am-stage { animation: am-in 1.4s ease-out 0s backwards; }
   /* 루프 8.5s: 0~4.8s 꼬리 2번 살랑(고개 숙임은 두 번째 흔들 때, 49.41%부터 3컷) → 2·3·4컷을 컷당 0.18s 로 연달아 크로스오버 → 4컷 1.8s 음미 → 3·2·1컷 복귀 → 잠깐 쉬고 다시 시작 */
-  .arch-mooi[data-motion="on"] .am-tail { animation: am-wag 8.5s ease-in-out 1.6s infinite; }
-  .arch-mooi[data-motion="on"] .am-leaves { animation: am-sway 8.5s ease-in-out 1.6s infinite; }
-  .arch-mooi[data-motion="on"] .am-cut-2 { animation: am-cut-2 8.5s linear 1.6s infinite backwards; }
-  .arch-mooi[data-motion="on"] .am-cut-3 { animation: am-cut-3 8.5s linear 1.6s infinite backwards; }
-  .arch-mooi[data-motion="on"] .am-cut-4 { animation: am-cut-4 8.5s linear 1.6s infinite backwards; }
-  .arch-mooi[data-motion="on"] .am-steam { animation: am-steam 5s ease-in-out 1.6s infinite backwards; }
-  .arch-mooi[data-motion="on"] .am-steam-b { animation-delay: 4.1s; }
+  .arch-mooi[data-motion="on"] .am-tail { animation: am-wag 8.5s ease-in-out .6s infinite; }
+  .arch-mooi[data-motion="on"] .am-leaves { animation: am-sway 8.5s ease-in-out .6s infinite; }
+  .arch-mooi[data-motion="on"] .am-cut-2 { animation: am-cut-2 8.5s linear .6s infinite backwards; }
+  .arch-mooi[data-motion="on"] .am-cut-3 { animation: am-cut-3 8.5s linear .6s infinite backwards; }
+  .arch-mooi[data-motion="on"] .am-cut-4 { animation: am-cut-4 8.5s linear .6s infinite backwards; }
+  .arch-mooi[data-motion="on"] .am-steam { animation: am-steam 5s ease-in-out .6s infinite backwards; }
+  .arch-mooi[data-motion="on"] .am-steam-b { animation-delay: 3.1s; }
 }
 @keyframes am-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes am-wag { /* 꼬리 ±7.5°, 2번 */
