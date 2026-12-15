@@ -1,0 +1,20 @@
+/* 스토리 상단 수채 일러스트: 흰 배경 원화를 밝은 종이 카드로 두어 다크 모드에서도 번지지 않게 한다 */
+.window-cat { width: min(100%, 520px); margin: clamp(36px, 7vw, 72px) auto 0; border-radius: 28px; overflow: hidden; background: #fefefe; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(60, 40, 20, .35); }
+.wc-stage { position: relative; aspect-ratio: 1000 / 1094; }
+.wc-base { display: block; width: 100%; height: auto; }
+.wc-layer { position: absolute; display: block; max-width: none; pointer-events: none; will-change: transform; }
+.wc-steam { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .window-cat[data-motion="on"] .wc-tail { animation: wc-wag 3.6s ease-in-out infinite; }
+  .window-cat[data-motion="on"] .wc-leaves { animation: wc-sway 5.4s ease-in-out infinite; }
+  .window-cat[data-motion="on"] .wc-steam { animation: wc-steam 5s ease-in-out infinite backwards; }
+  .window-cat[data-motion="on"] .wc-steam-b { animation-delay: 2.5s; }
+}
+@keyframes wc-wag { 0%, 100% { transform: rotate(0deg); } 28% { transform: rotate(-3.6deg); } 72% { transform: rotate(3.4deg); } }
+@keyframes wc-sway { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(1deg); } 75% { transform: rotate(-1deg); } }
+@keyframes wc-steam {
+  0% { opacity: 0; transform: translate(0, 4%) scaleX(.96); }
+  30% { opacity: .75; }
+  100% { opacity: 0; transform: translate(4%, -16%) scaleX(1.07); }
+}

@@ -36,7 +36,10 @@ export type MenuItem = {
   name: string | null;
   description: string | null;
   price: number | null;
+  /** (미사용) images.json 큰 사진 id. 메뉴 목록의 작은 사진은 아래 thumbnail 을 쓴다. */
   imageId: string | null;
+  /** 목록용 작은 사진. public/images/ 아래 경로(예: "menu/drip-01.jpg", 정사각 권장). 없으면 null·생략 → 사진 자리 없이 글만 표시 */
+  thumbnail?: string | null;
   confirmed: boolean;
 };
 export type Menu = {

@@ -670,3 +670,72 @@ html, body { overflow-x: clip; }
 /* 다크: 검은 털이 배경에 묻히지 않게 아주 옅은 외곽빛(고양이 색은 그대로) */
 :root[data-theme="dark"] .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); } }
+
+/* /menu — 모바일 우선 목록(고정 탭 + 한 줄 행 + 부드러운 펼침 + 선택 썸네일). 데이터는 content/menu.json.
+   [백업] 이전 48px 펜화 아이콘판은 components/menu/icons.generated.ts·scripts/sketch/gen_menu_icons.py 에 보존(사용 중단). */
+.menu-section { padding-top: 0; }
+.menu-tabs-wrap { position: sticky; top: var(--hdr, 56px); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * var(--pad, 20px)) 4px; padding: 8px var(--pad, 20px); }
+.menu-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; }
+.menu-tabs::-webkit-scrollbar { display: none; }
+.menu-tab { flex: 0 0 auto; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background-color .18s, color .18s, border-color .18s; }
+.menu-tab-n { margin-left: 4px; font-size: .8125rem; opacity: .7; font-variant-numeric: tabular-nums; }
+.menu-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
+.menu-tab[aria-selected="true"] .menu-tab-n { opacity: .9; }
+.menu-tab:focus-visible, .mi-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.menu-group { padding-top: 6px; }
+.menu-group + .menu-group { margin-top: 28px; }
+.menu-group-title { font-size: 1.125rem; margin: 0 0 2px; }
+.mi-list { display: grid; grid-template-columns: 1fr; column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (min-width: 901px) { .mi-list { grid-template-columns: 1fr 1fr; } }
+.mi { border-bottom: 1px solid var(--line); }
+.mi-h { margin: 0; font: inherit; }
+/* 행 전체가 버튼: 눌리면 살짝 작아지고 배경이 옅어진다 */
+.mi-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 6px; margin: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .14s ease, background-color .14s ease; }
+.mi-btn:active { transform: scale(.985); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (hover: hover) { .mi-btn:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); } }
+.mi-th { flex: 0 0 auto; width: 56px; height: 56px; overflow: hidden; background: var(--line); }
+.mi-th img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* 썸네일 실루엣 3종(메인 사진과 같은 조약돌 cushion-a·b·c)을 항목 순서대로 순환 */
+.mi-th.sh-0 { -webkit-clip-path: url(#shape-cushion-a); clip-path: url(#shape-cushion-a); }
+.mi-th.sh-1 { -webkit-clip-path: url(#shape-cushion-b); clip-path: url(#shape-cushion-b); }
+.mi-th.sh-2 { -webkit-clip-path: url(#shape-cushion-c); clip-path: url(#shape-cushion-c); }
+.mi-line { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.mi-name { flex: 0 1 auto; min-width: 0; font-size: 1rem; font-weight: 500; line-height: 1.35; }
+.mi-dots { flex: 1; min-width: 8px; border-bottom: 1.5px dotted var(--mute); opacity: .7; transform: translateY(-4px); }
+.mi-price { flex: 0 0 auto; font-size: .875rem; color: var(--mute-text); white-space: nowrap; }
+.mi-chev { flex: 0 0 auto; width: 20px; height: 20px; color: var(--clay-text); transition: transform .28s ease; }
+.mi-chev svg { display: block; width: 20px; height: 20px; }
+.mi-btn[aria-expanded="true"] .mi-chev { transform: rotate(180deg); }
+/* 설명: grid 0fr→1fr 로 높이가 부드럽게 열린다 */
+.mi-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s linear .3s; }
+.mi[data-open="true"] .mi-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+.mi-panel-in { overflow: hidden; min-height: 0; }
+.mi-desc { margin: 0; padding: 0 6px 14px; font-size: .875rem; line-height: 1.7; color: var(--mute-text); opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease; }
+.mi[data-open="true"] .mi-desc { opacity: 1; transform: none; }
+.mi.has-th .mi-desc { padding-left: 74px; }
+@media (min-width: 761px) {
+  .menu-section { padding-top: 8px; }
+  .menu-tab { padding: 0 20px; }
+  .mi-btn { min-height: 64px; padding: 12px 10px; gap: 16px; }
+  .mi-name { font-size: 1.1875rem; }
+  .mi-price { font-size: .9375rem; }
+  .mi-th { width: 72px; height: 72px; }
+  .mi-desc { padding: 0 10px 18px; font-size: .9375rem; }
+  .mi.has-th .mi-desc { padding-left: 98px; }
+  .menu-group + .menu-group { margin-top: 48px; }
+  .menu-group-title { font-size: 1.25rem; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-tab, .mi-btn, .mi-chev, .mi-panel, .mi[data-open="true"] .mi-panel, .mi-desc { transition: none; }
+  .mi-btn:active { transform: none; }
+  .mi-desc { transform: none; }
+}
+.menu-page .page-head { padding: clamp(28px, 5vw, 56px) 0 clamp(20px, 4vw, 36px); }
+.menu-page .page-head h1 { margin-bottom: 10px; }
+.menu-note { margin: 28px 0 0; font-size: .875rem; text-align: center; }
+@media (max-width: 760px) {
+  .menu-page .page-head { padding: 12px 0 10px; }
+  .menu-page .page-head .eyebrow { display: none; }
+  .menu-page .page-head h1 { margin-bottom: 4px; font-size: 1.5rem; line-height: 1.25; }
+  .menu-page .page-head .lead { font-size: .875rem; line-height: 1.5; }
+}

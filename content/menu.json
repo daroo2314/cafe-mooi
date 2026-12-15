@@ -1,7 +1,50 @@
 {
-  "categories": [],
-  "items": [],
+  "categories": [
+    { "id": "drip-coffee", "name": "드립 커피", "order": 1 },
+    { "id": "sandwich", "name": "샌드위치", "order": 2 },
+    { "id": "salad", "name": "샐러드", "order": 3 },
+    { "id": "main-dish", "name": "메인디쉬", "order": 4 },
+    { "id": "soup", "name": "수프", "order": 5 }
+  ],
+  "items": [
+    { "id": "drip-01", "categoryId": "drip-coffee", "name": "에티오피아 예가체프", "description": "커피도 와인처럼 풀 향기, 꽃 향기를 느낄 수 있는 커피. 과실향과 꽃향기가 나고 부드러운 신맛이 뛰어나며, 깔끔하면서도 부드러운 신맛과 중후한 맛이 뛰어난 커피입니다.", "price": null, "imageId": null, "thumbnail": "menu/drip/drip-01.jpg", "confirmed": true },
+    { "id": "drip-02", "categoryId": "drip-coffee", "name": "케냐 AA", "description": "와인향과 과일 같은 상큼한 신맛이 특징인 프리미엄급 커피. 안정된 품질로 양질의 산미, 깊은 맛, 고산지대에서 자라 독특한 쌉쌉한 맛이 특징이며, 달콤한 과일 향이 강하고 신맛과 밸런스가 좋은 고급 커피입니다.", "price": null, "imageId": null, "thumbnail": "menu/drip/drip-02.jpg", "confirmed": true },
+    { "id": "drip-03", "categoryId": "drip-coffee", "name": "콜롬비아 수프리모", "description": "중량감 있는 맛과 진한 향기, 균형 잡힌 산도가 특징. 약배전, 중배전, 강배전 등 어떤 강도의 로스팅에도 좋은 맛을 내는 고급 커피입니다.", "price": null, "imageId": null, "thumbnail": "menu/drip/drip-01.jpg", "confirmed": true },
+    { "id": "drip-04", "categoryId": "drip-coffee", "name": "과테말라 안티구아 SHB", "description": "스모키한 맛과 격조 높은 풍미가 일품인 고급 커피. 중부 고지대에서 재배되는 커피는 신맛이 매우 강하며 감칠맛이 나고, 초콜릿 같은 달콤함과 연기가 타는 듯한 스모키한 향이 나타나는 독특한 커피로 바디와 신맛이 강해 드립용 커피로 많이 이용됩니다.", "price": null, "imageId": null, "thumbnail": "menu/drip/drip-03.jpg", "confirmed": true },
+
+    { "id": "sandwich-01", "categoryId": "sandwich", "name": "잠봉뵈르 바게트", "description": "바삭한 바게트에 고소한 버터와 무화과잼을 바르고, 촉촉한 잠봉을 겹겹이 올렸습니다. 담백함과 은은한 단맛이 어우러진 클래식 파리지앵 샌드위치입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-01.jpg", "confirmed": true },
+    { "id": "sandwich-02", "categoryId": "sandwich", "name": "길거리아 바게트", "description": "돼지고기와 토마토, 양파, 완두콩을 뭉근하게 끓여 만든 칠리 콘 카르네를 바삭한 바게트 속에 가득 채웠습니다. 매콤하고 진한 풍미의 든든한 한 끼입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-02.jpg", "confirmed": true },
+    { "id": "sandwich-03", "categoryId": "sandwich", "name": "프렌치 토스트", "description": "두툼한 브리오슈를 달걀과 우유에 푹 적셔 버터에 노릇하게 구웠습니다. 메이플시럽과 생크림, 블루베리를 곁들인 브런치 대표 메뉴입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-03.jpg", "confirmed": true },
+    { "id": "sandwich-04", "categoryId": "sandwich", "name": "당근라페 바게트", "description": "달콤한 당근 크림과 크림치즈를 바게트에 듬뿍 바르고 호두와 루꼴라로 마무리했습니다. 부드럽고 고소하면서 산뜻한 맛입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-01.jpg", "confirmed": true },
+    { "id": "sandwich-05", "categoryId": "sandwich", "name": "치킨바게트", "description": "데리야끼 소스로 윤기 나게 구운 닭가슴살을 신선한 채소, 체다치즈와 함께 바게트에 담았습니다. 달콤짭짤한 치킨과 아삭한 식감이 매력적입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-01.jpg", "confirmed": true },
+    { "id": "sandwich-06", "categoryId": "sandwich", "name": "크로크 무슈", "description": "식빵 사이에 햄과 치즈를 넣고 베샤멜 소스를 얹어 오븐에 구웠습니다. 겉은 바삭하고 속은 크리미한 프랑스식 구운 샌드위치입니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-03.jpg", "confirmed": true },
+    { "id": "sandwich-07", "categoryId": "sandwich", "name": "크로크 마담", "description": "크로크 무슈 위에 반숙 계란프라이를 올렸습니다. 노른자를 터뜨려 먹으면 더욱 풍부하고 부드러운 맛을 즐길 수 있습니다.", "price": null, "imageId": null, "thumbnail": "menu/sandwich/sandwich-03.jpg", "confirmed": true },
+
+    { "id": "salad-01", "categoryId": "salad", "name": "쿠스쿠스 새우샐러드", "description": "톡톡 터지는 쿠스쿠스에 탱글한 새우와 아삭한 채소를 더하고 레몬 드레싱으로 버무렸습니다. 가볍지만 포만감 있는 샐러드입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-01.jpg", "confirmed": true },
+    { "id": "salad-02", "categoryId": "salad", "name": "세비체 연어", "description": "신선한 연어를 라임과 적양파로 새콤하게 버무린 페루식 요리입니다. 아보카도의 고소함이 더해져 상큼하면서 부드럽습니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-01.jpg", "confirmed": true },
+    { "id": "salad-03", "categoryId": "salad", "name": "세비체 새우", "description": "탱글한 새우를 오렌지와 색색의 채소, 올리브와 함께 새콤달콤한 드레싱에 버무렸습니다. 입맛을 깨우는 산뜻한 샐러드입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-01.jpg", "confirmed": true },
+    { "id": "salad-04", "categoryId": "salad", "name": "문어 샐러드", "description": "부드럽게 삶은 문어를 방울토마토, 올리브와 함께 올리브유와 레몬으로 가볍게 버무렸습니다. 케이퍼와 파프리카 향이 어우러진 지중해식 샐러드입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-02.jpg", "confirmed": true },
+    { "id": "salad-05", "categoryId": "salad", "name": "알배추 웨지샐러드", "description": "달고 아삭한 알배추를 웨지 모양으로 썰어 그릭요거트 드레싱을 끼얹고 바삭한 베이컨과 빵가루를 올렸습니다. 시원하고 고소한 한 접시입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-02.jpg", "confirmed": true },
+    { "id": "salad-06", "categoryId": "salad", "name": "브라타 샐러드", "description": "크리미한 브라타 치즈를 방울토마토와 루꼴라 위에 올리고 발사믹과 꿀을 둘렀습니다. 구운 바게트와 함께 즐기는 신선한 샐러드입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-03.jpg", "confirmed": true },
+    { "id": "salad-07", "categoryId": "salad", "name": "비트 샐러드", "description": "달큰한 비트와 크림치즈, 오렌지, 호두를 어린잎 위에 담고 발사믹 드레싱을 곁들였습니다. 색감이 고운 상큼하고 고소한 샐러드입니다.", "price": null, "imageId": null, "thumbnail": "menu/salad/salad-03.jpg", "confirmed": true },
+
+    { "id": "main-01", "categoryId": "main-dish", "name": "들기름 파스타", "description": "향긋한 들기름과 마늘, 양송이를 볶아 간장으로 간한 한국식 파스타입니다. 파마산 치즈와 김가루로 고소함을 더했습니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-02.jpg", "confirmed": true },
+    { "id": "main-02", "categoryId": "main-dish", "name": "골뱅이 크림파스타", "description": "쫄깃한 골뱅이를 마늘과 화이트와인으로 볶아 부드러운 크림소스에 버무렸습니다. 청양고추가 느끼함을 잡아 줍니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-02.jpg", "confirmed": true },
+    { "id": "main-03", "categoryId": "main-dish", "name": "토마토 해물 파스타", "description": "새우, 오징어 등 해물과 토마토소스를 함께 오븐에 구워 풍미를 끌어올렸습니다. 모짜렐라 치즈가 녹아 진하고 든든한 한 그릇입니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-01.jpg", "confirmed": true },
+    { "id": "main-04", "categoryId": "main-dish", "name": "가지 라자냐", "description": "부드러운 가지와 진한 라구소스, 베샤멜 소스를 겹겹이 쌓아 치즈를 얹어 구웠습니다. 깊고 따뜻한 맛의 오븐 요리입니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-01.jpg", "confirmed": true },
+    { "id": "main-05", "categoryId": "main-dish", "name": "꿀 은대구", "description": "수비드로 부드럽게 익힌 은대구에 아이올리 소스를 올려 토치로 그을리고 꿀을 둘렀습니다. 달콤 고소한 풍미가 일품입니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-02.jpg", "confirmed": true },
+    { "id": "main-06", "categoryId": "main-dish", "name": "에그 베네딕트", "description": "구운 잉글리시 머핀 위에 잠봉과 바삭한 베이컨, 치미추리 소스, 수란을 올렸습니다. 홀랜다이스 소스를 곁들인 브런치 대표 메뉴입니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-03.jpg", "confirmed": true },
+    { "id": "main-07", "categoryId": "main-dish", "name": "오믈렛", "description": "버터로 부드럽게 말아 낸 오믈렛에 양송이와 양파, 체다치즈를 채웠습니다. 신선한 샐러드와 함께 가볍게 즐길 수 있습니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-03.jpg", "confirmed": true },
+    { "id": "main-08", "categoryId": "main-dish", "name": "봉골레", "description": "탱글한 바지락을 마늘과 화이트와인에 볶아 만든 담백한 오일 파스타입니다. 바다 향이 가득한 깔끔한 맛입니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-02.jpg", "confirmed": true },
+    { "id": "main-09", "categoryId": "main-dish", "name": "연어 누들 그라탕", "description": "부드러운 연어와 브로콜리, 양송이를 크림소스에 버무려 치즈를 얹어 구웠습니다. 겉은 노릇하고 속은 고소하고 촉촉합니다.", "price": null, "imageId": null, "thumbnail": "menu/main/main-01.jpg", "confirmed": true },
+
+    { "id": "soup-01", "categoryId": "soup", "name": "양파 수프", "description": "양파를 오래 볶아 낸 깊은 단맛의 수프에 바게트와 치즈를 얹어 구웠습니다. 따뜻하게 속을 채워 주는 프랑스식 수프입니다.", "price": null, "imageId": null, "thumbnail": "menu/soup/soup-01.jpg", "confirmed": true },
+    { "id": "soup-02", "categoryId": "soup", "name": "브로콜리 수프", "description": "신선한 브로콜리를 갈아 크림과 함께 부드럽게 끓였습니다. 고소하면서 건강한 맛의 수프입니다.", "price": null, "imageId": null, "thumbnail": "menu/soup/soup-02.jpg", "confirmed": true },
+    { "id": "soup-03", "categoryId": "soup", "name": "머쉬롬 수프", "description": "향이 진한 양송이를 볶아 크림과 함께 곱게 갈았습니다. 부드럽고 고소한 버섯 풍미가 가득합니다.", "price": null, "imageId": null, "thumbnail": "menu/soup/soup-02.jpg", "confirmed": true },
+    { "id": "soup-04", "categoryId": "soup", "name": "토마토 수프", "description": "잘 익은 토마토를 마늘과 양파와 함께 끓이고 생크림으로 마무리했습니다. 새콤달콤하고 부드러운 맛입니다.", "price": null, "imageId": null, "thumbnail": "menu/soup/soup-03.jpg", "confirmed": true },
+    { "id": "soup-05", "categoryId": "soup", "name": "크램차우더", "description": "바지락과 감자, 베이컨을 넣어 걸쭉하게 끓인 크림 수프입니다. 진한 바다 풍미와 포근한 식감이 어우러집니다.", "price": null, "imageId": null, "thumbnail": "menu/soup/soup-02.jpg", "confirmed": true }
+  ],
   "notes": [
-    { "id": "sandwich-bento", "text": "샌드위치·도시락은 현재 준비 중이며, 추후 판매 예정입니다.", "confirmed": true }
+    { "id": "draft-notice", "text": "메뉴·가격은 확정 전 초안이며, 재료와 조리법이 확정되면 다시 안내드립니다.", "confirmed": true }
   ]
 }

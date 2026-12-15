@@ -3,6 +3,7 @@ import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
 import { Pending } from "@/components/Fact";
 import { getMenu } from "@/lib/content";
+import { MenuBrowser } from "@/components/menu/MenuBrowser";
 
 export const metadata: Metadata = { title: "메뉴 안내" };
 
@@ -10,12 +11,12 @@ export default function MenuPage() {
   const menu = getMenu();
   const items = menu.items.filter((i) => i.confirmed && i.name);
   return (
-    <>
+    <div className={items.length ? "menu-page" : undefined}>
       <PageHead eyebrow="Menu" title="메뉴 안내">
-        <p className="lead">메뉴와 가격은 확정되는 대로 이곳에 안내합니다.</p>
+        <p className="lead">{items.length === 0 ? "메뉴와 가격은 확정되는 대로 이곳에 안내합니다." : "임시 제안 메뉴입니다. 실제 재료와 가격은 확정 후 반영됩니다."}</p>
       </PageHead>
 
-      {menu.notes.some((n) => n.confirmed) && (
+      {items.length === 0 && menu.notes.some((n) => n.confirmed) && (
         <section className="section band-white">
           <div className="wrap center narrow stack">
             {menu.notes.filter((n) => n.confirmed).map((n) => (
@@ -56,24 +57,21 @@ export default function MenuPage() {
           </div>
         </>
       ) : (
-        <section className="section band-white">
-          <div className="wrap center">
-            {menu.categories.sort((a, b) => a.order - b.order).map((c) => (
-              <div key={c.id} className="menu-cat">
-                <h2 className="display">{c.name}</h2>
-                <ul className="menu-lines">
-                  {items.filter((i) => i.categoryId === c.id).map((i) => (
-                    <li key={i.id}>
-                      <span className="menu-name">{i.name}{i.description && <small className="muted">{i.description}</small>}</span>
-                      <span className="price">{i.price === null ? <Pending /> : `${i.price.toLocaleString("ko-KR")}원`}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <>
+          <section className="section band-white menu-section">
+            <div className="wrap">
+              <MenuBrowser categories={menu.categories} items={items} />
+              {menu.notes.filter((n) => n.confirmed).map((n) => (
+                <p className="menu-note muted" key={n.id}>{n.text}</p>
+              ))}
+              {items.some((i) => i.thumbnail) && <p className="sample-note">현재 사진은 임시 샘플 이미지입니다</p>}
+            </div>
+          </section>
+          <div className="wrap wide-cut">
+            <Photo id="lunchbox" frame="wide" shape="batard" />
           </div>
-        </section>
+        </>
       )}
-    </>
+    </div>
   );
 }

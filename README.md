@@ -36,6 +36,7 @@ npm run build    # 정적 빌드 → out/ 폴더 (빌드 전 콘텐츠 검수가
 
 **메뉴 추가 예**: `menu.json` 의 `categories` 에 `{ "id": "coffee", "name": "커피", "order": 1 }` 를 넣고, `items` 에
 `{ "id": "item-1", "categoryId": "coffee", "name": "(확정된 이름)", "description": null, "price": 0000, "imageId": null, "confirmed": true }` 를 추가합니다.
+**메뉴 사진(작은 썸네일)**: 정사각 사진을 `public/images/menu/` 에 넣고 항목에 `"thumbnail": "menu/파일명.jpg"` 를 적습니다. 비워 두면(`null`) 사진 자리 없이 글만 나옵니다.
 
 **사진 (현재: 오픈 준비 중 무드/예상 이미지 6장)**
 
