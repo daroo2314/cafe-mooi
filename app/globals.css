@@ -748,7 +748,7 @@ html, body { overflow-x: clip; }
 .space-after-glance { padding-top: calc(clamp(80px, 12vw, 168px) / 2 + var(--sl)); }
 
 /* COFFEE ORIGIN: 포스터식 좌우 지그재그(PC·모바일 동일 2열). 무이매니저 지시(12/15 21:05·21:08): 중앙에 오밀조밀, 뒤에 수채 붓터치 */
-.origin { --bw-a: rgba(230, 211, 184, .45); --bw-b: rgba(216, 192, 160, .40); position: relative; isolation: isolate; max-width: 670px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: left; }
+.origin { position: relative; isolation: isolate; overflow: clip; max-width: 670px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: left; }
 .origin-title, .origin-rule, .origin-list { position: relative; z-index: 1; }
 .origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.6rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; }
 .origin-rule { height: 0; margin: 10px auto 0; width: min(100%, 420px); border-top: 1px solid var(--ink); opacity: .75; border-radius: 2px; }
@@ -761,19 +761,19 @@ html, body { overflow-x: clip; }
 .origin-copy h4 span { display: block; }
 .origin-copy p { font-size: clamp(.8125rem, 1.05vw, .9375rem); line-height: 1.75; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; }
 
-/* 수채 붓터치 배경: 가장자리가 흰 바탕에 스며들게 레이어 전체에 페이드 마스크, 붓마다 크기·기울기·방향·톤을 달리해 1행 왼쪽 → 2행 오른쪽 → 3행 왼쪽 → 4행 오른쪽 S자 */
-.origin-wash { position: absolute; inset: -6% -2% -4%; z-index: 0; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect; }
-.bw { position: absolute; display: block; aspect-ratio: 762 / 442; background-color: var(--bw-a);
+/* 수채 붓터치: 나라 행마다 독립된 1획(드라이브러시 마스크 brush.webp), 나라별 맑은 파스텔. blur 없음 - 가장자리는 마스크가 스며들게 한다 */
+.origin-row { position: relative; isolation: isolate; }
+.row-brush { position: absolute; inset: 5% -2%; z-index: 0; pointer-events: none; background-color: var(--sw);
   -webkit-mask: url("../public/images/origin/brush.webp") center / 100% 100% no-repeat; mask: url("../public/images/origin/brush.webp") center / 100% 100% no-repeat; }
-.bw1 { left: 2%; top: 4%; width: 72%; transform: rotate(-12deg); }
-.bw2 { right: 0; top: 27%; width: 66%; transform: rotate(5deg) scaleX(-1); background-color: var(--bw-b); }
-.bw3 { left: 0; top: 49%; width: 70%; transform: rotate(-16deg); background-color: var(--bw-b); }
-.bw4 { right: 2%; top: 70%; width: 64%; transform: rotate(-3deg) scaleX(-1); }
-.bw5 { left: 22%; top: 38%; width: 38%; transform: rotate(-8deg); opacity: .75; }
+.origin-art, .origin-copy { position: relative; z-index: 1; }
+.origin-list > li:nth-child(1) { --sw: rgba(244, 184, 155, .48); }
+.origin-list > li:nth-child(2) { --sw: rgba(223, 180, 200, .52); }
+.origin-list > li:nth-child(3) { --sw: rgba(235, 195, 134, .50); }
+.origin-list > li:nth-child(4) { --sw: rgba(181, 206, 182, .55); }
+.origin-list > li:nth-child(1) .row-brush { transform: rotate(-3deg); }
+.origin-list > li:nth-child(2) .row-brush { transform: scaleX(-1) rotate(2.5deg); }
+.origin-list > li:nth-child(3) .row-brush { transform: rotate(3deg); }
+.origin-list > li:nth-child(4) .row-brush { transform: scaleX(-1) rotate(-2deg); }
 @media (max-width: 760px) {
   .origin { padding-inline: clamp(6px, 2vw, 10px); }
   .origin-row, .origin-row.flip { column-gap: 8px; margin-top: 16px; }
@@ -784,8 +784,8 @@ html, body { overflow-x: clip; }
   .origin-copy p { font-size: 11.5px; line-height: 1.7; }
 }
 @media (max-width: 340px) { .origin-copy h4 { font-size: 12px; } .origin-copy p { font-size: 11px; } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin { --bw-a: rgba(58, 42, 32, .30); --bw-b: rgba(58, 42, 32, .26); } }
-:root[data-theme="dark"] .origin { --bw-a: rgba(58, 42, 32, .30); --bw-b: rgba(58, 42, 32, .26); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-list > li:nth-child(1) { --sw: rgba(107, 68, 51, .32); } :root:not([data-theme="light"]) .origin-list > li:nth-child(2) { --sw: rgba(78, 52, 66, .32); } :root:not([data-theme="light"]) .origin-list > li:nth-child(3) { --sw: rgba(90, 69, 38, .32); } :root:not([data-theme="light"]) .origin-list > li:nth-child(4) { --sw: rgba(53, 70, 58, .32); } }
+:root[data-theme="dark"] .origin-list > li:nth-child(1) { --sw: rgba(107, 68, 51, .32); } :root[data-theme="dark"] .origin-list > li:nth-child(2) { --sw: rgba(78, 52, 66, .32); } :root[data-theme="dark"] .origin-list > li:nth-child(3) { --sw: rgba(90, 69, 38, .32); } :root[data-theme="dark"] .origin-list > li:nth-child(4) { --sw: rgba(53, 70, 58, .32); }
 /* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; } }
 :root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
