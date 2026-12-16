@@ -4,12 +4,12 @@ import { getSite } from "@/lib/content";
 
 /**
  * 홈 히어로 오른쪽(12/14 장이사님 확정 원화 방식, v13): 빈 배경 bg 를 늘 깔고 장면 scene1~4 의 opacity 만 바꾼다.
- * 1(2.5초) → 빈 배경 1초 → 2(2.5초) → 1초 → 3(3초) → 1초 → 4(3초) → 1초, 한 바퀴 15초 반복. 장면은 서로 겹치지 않는다.
+ * 1(2.5초) → 빈 배경 1초 → 2(2.5초) → 1초 → 3(3초) → 곧바로 1초 크로스페이드로 3b(줌인, 3초) → 1초 → 4(3초) → 1초, 한 바퀴 18초 반복(타이밍은 globals.css 의 hv-s*).
  * 화면 밖·탭 숨김은 일시정지(HeroLoop), 동작 줄이기·JS 없음은 4장면 정지.
- * 그림 교체: public/hero/ 의 bg.webp, scene1~4.webp 를 같은 이름·같은 비율(1000×1095)로 덮어쓰면 된다. 코드는 그대로.
+ * 그림 교체: public/hero/ 의 bg.webp, scene1~4·scene3b·scene3b.webp 를 같은 이름·같은 비율(1000×1095)로 덮어쓰면 된다. 코드는 그대로.
  * 흰 종이는 묶음(.hv) 전체에 multiply 를 걸어 크림 바탕에 녹인다(장마다 걸면 배경과 겹쳐 진해진다).
  */
-const SCENES = [1, 2, 3, 4] as const;
+const SCENES = ["scene1", "scene2", "scene3", "scene3b", "scene4"] as const;
 
 export function HeroStory() {
   const site = getSite();
@@ -23,17 +23,17 @@ export function HeroStory() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="hv-bg" src={asset("/hero/bg.webp")} width={1000} height={1095} alt="" fetchPriority="high" />
-          {SCENES.map((n) => (
+          {SCENES.map((name) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              key={n}
-              className={`hv-scene hv-s${n}`}
-              src={asset(`/hero/scene${n}.webp`)}
+              key={name}
+              className={`hv-scene hv-${name.replace("scene", "s")}`}
+              src={asset(`/hero/${name}.webp`)}
               width={1000}
               height={1095}
               alt=""
               decoding="async"
-              {...(n === 1 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+              {...(name === "scene1" ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
             />
           ))}
         </div>
