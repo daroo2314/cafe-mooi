@@ -174,7 +174,8 @@ img, svg { max-width: 100%; }
 }
 
 /* ───────── 푸터 ───────── */
-.site-footer { background: var(--beige); border-top: 1px solid var(--line); padding: clamp(64px, 9vw, 112px) 0 40px; font-size: .96875rem; }
+/* touch-action: manipulation — 모바일에서 푸터를 연속으로 톡톡 두드릴 때 더블탭 확대가 끼어들지 않게 */
+.site-footer { background: var(--beige); border-top: 1px solid var(--line); padding: clamp(64px, 9vw, 112px) 0 40px; font-size: .96875rem; touch-action: manipulation; }
 .footer-logo { margin: 0 auto 20px; }
 .footer-logo svg { width: 180px; height: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 28px 0; }
@@ -183,6 +184,22 @@ img, svg { max-width: 100%; }
 .footer-info { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute-text); font-size: .875rem; }
 .footer-bottom p { margin: 0 0 4px; }
+
+/* ───────── 푸터 숨은 관리자 진입(비밀번호 창) ─────────
+   푸터 5연속 탭으로만 열린다. 평소에는 DOM 에 없어서 흔적·커서 변화가 없다. */
+.admin-gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(24, 19, 15, .42); backdrop-filter: blur(3px); }
+.admin-gate__panel { width: min(360px, 100%); margin: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 30px); box-shadow: 0 24px 64px rgba(24, 19, 15, .18); text-align: center; }
+.admin-gate__title { font-family: "MaruBuri", "Noto Serif KR", "Nanum Myeongjo", serif; font-weight: 300; font-size: 1.25rem; letter-spacing: .06em; margin: 0 0 6px; }
+.admin-gate__desc { margin: 0 0 18px; color: var(--mute-text); font-size: .9375rem; line-height: 1.6; }
+.admin-gate__input { width: 100%; height: 56px; padding: 0 16px; text-align: center; font-family: "Pretendard", sans-serif; font-size: 1.5rem; letter-spacing: .5em; text-indent: .5em; color: var(--ink); background: var(--peach); border: 1px solid var(--line); border-radius: 14px; }
+.admin-gate__input:focus { outline: 3px solid var(--focus); outline-offset: 2px; border-color: transparent; }
+.admin-gate__input[aria-invalid="true"] { border-color: var(--clay-text); }
+.admin-gate__error { min-height: 1.4em; margin: 8px 0 0; color: var(--clay-text); font-size: .875rem; line-height: 1.4; }
+.admin-gate__actions { display: flex; gap: 8px; margin-top: 16px; }
+.admin-gate__btn { flex: 1 1 0; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: "Pretendard", sans-serif; font-size: .96875rem; cursor: pointer; }
+.admin-gate__btn:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.admin-gate__btn--primary { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+.admin-gate__btn--primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
 
 /* ───────── 히어로 ───────── */
 .hero { padding: clamp(56px, 9vw, 128px) 0 clamp(64px, 10vw, 144px); }

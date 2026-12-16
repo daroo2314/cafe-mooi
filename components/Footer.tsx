@@ -3,6 +3,7 @@ import { LogoPanel } from "./brand/LogoPanel";
 import { Fact } from "./Fact";
 import { getSite } from "@/lib/content";
 import { NAV } from "@/lib/nav";
+import { FooterAdminEntry } from "./FooterAdminEntry";
 
 export function Footer() {
   const site = getSite();
@@ -24,6 +25,8 @@ export function Footer() {
           <p>© {site.brand.nameKo.value}. 현재 개점 준비 중입니다.</p>
         </div>
       </div>
+      {/* 푸터 5연속 탭 → 비밀번호(1111) → /admin/ (숨은 관리자 진입, 시각적 힌트 없음) */}
+      <FooterAdminEntry />
     </footer>
   );
 }
