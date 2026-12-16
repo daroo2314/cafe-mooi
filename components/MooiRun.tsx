@@ -21,7 +21,7 @@ const CUTS: Record<"w1" | "w2" | "w3" | "w4" | "s4" | "sit", { w: number; h: num
 };
 const WALK = ["w1", "w2", "w3", "w4"] as const;
 // WALK_MS 는 STEP_MS×4(=1바퀴)의 배수: 12걸음 = 3바퀴, 마지막이 w4 로 끝나 s4 로 이어진다
-const WALK_MS = 3360, STEP_MS = 280, SIT_DOWN_MS = 450;
+const WALK_MS = 2340, STEP_MS = 195, SIT_DOWN_MS = 320;
 
 /** .f-wide 사진 외곽(PhotoShapes 의 shape-cushion-a) 왼쪽 위 곡선. 모양을 바꾸면 여기도 맞춘다 */
 const CURVE: Pt[] = [[0.012, 0.64], [0, 0.3], [0.12, 0.025], [0.48, 0.015]];
@@ -57,6 +57,8 @@ export function MooiRun() {
     if (!frame) return;
     let raf = 0, run = 0;
     el.dataset.frame = "none";
+    // 마운트 시점에 6장 디코딩을 미리 시작해 두고, 진입 때는 이 약속을 기다린다
+    const ready = Promise.all(imgs.map((i) => i.decode().catch(() => {})));
 
     const play = () => {
       const W = frame.offsetWidth, H = frame.offsetHeight, y = ground(W, H);
@@ -111,14 +113,14 @@ export function MooiRun() {
       el.dataset.frame = "none";
     };
     const off = replayOnView(el, {
-      enterMargin: "0px 0px -20% 0px",
+      enterMargin: "0px 0px -5% 0px",
       // 고양이는 무대(.mooi-stage) 위로 솟아 있으므로 그만큼 더 벗어나야 초기화
       exitTarget: el.parentElement!,
       exitMargin: "160px 0px",
       onEnter: () => {
         const id = ++run;
-        // 6장을 모두 풀어 둔 뒤 시작해 빈 컷이 보이지 않게 한다
-        Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => id === run && play());
+        // 미리 디코딩 중이어도 최대 0.4초 안에는 시작한다(빈 컷 노출 최소화)
+        Promise.race([ready, new Promise((r) => setTimeout(r, 400))]).then(() => id === run && play());
       },
       onExit: reset,
     });
