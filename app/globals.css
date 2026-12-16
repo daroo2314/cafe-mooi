@@ -563,20 +563,20 @@ html, body { overflow-x: clip; }
 .hv-s1 { opacity: 1; } /* 1번은 바닥에 고정(애니메이션 없음). 2·3·3b·4번이 위에서 올라와 덮고, 마지막 4번이 사라지며 1번이 드러난다 */
 .hm-name { font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .hero-story .hv-s4 { opacity: 1; } }
-/* 12초 한 바퀴, 빈 배경 없음: 장면이 자기 구간 앞 0.7초 동안 위에서 0→1로 앞 장면을 덮고, 덮인 프레임에서 앞 장면을 1→0으로 즉시 내린다(합성 불투명도 항상 1). 4번은 마지막 0.7초에 1→0으로 사라지며 바닥의 1번이 드러난다 */
+/* 8.5초 한 바퀴, 빈 배경 없음: 장면이 자기 구간 앞 0.45초 동안 위에서 0→1로 앞 장면을 덮고, 덮인 프레임에서 앞 장면을 1→0으로 즉시 내린다(합성 불투명도 항상 1). 4번은 마지막 0.45초에 1→0으로 사라지며 바닥의 1번이 드러난다 */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-story[data-loop] .hv-s2 { animation: hv-s2 12s linear infinite both; }
-  .hero-story[data-loop] .hv-s3 { animation: hv-s3 12s linear infinite both; }
-  .hero-story[data-loop] .hv-s3b { animation: hv-s3b 12s linear infinite both; }
-  .hero-story[data-loop] .hv-s4 { animation: hv-s4 12s linear infinite both; }
+  .hero-story[data-loop] .hv-s2 { animation: hv-s2 8.5s linear infinite both; }
+  .hero-story[data-loop] .hv-s3 { animation: hv-s3 8.5s linear infinite both; }
+  .hero-story[data-loop] .hv-s3b { animation: hv-s3b 8.5s linear infinite both; }
+  .hero-story[data-loop] .hv-s4 { animation: hv-s4 8.5s linear infinite both; }
   .hero-story[data-loop="off"] .hv-scene { animation-play-state: paused; }
   .hero-story[data-loop="reset"] .hv-scene { animation: none; }
 }
-/* 12s 한 바퀴: 전환 0.7s(5.833%) · 구간 2.4s. 앞 장면은 덮인 직후(.001% 뒤) 즉시 0 */
-@keyframes hv-s2 { 0%, 20% { opacity: 0; } 25.833%, 45.833% { opacity: 1; } 45.834%, 100% { opacity: 0; } }
-@keyframes hv-s3 { 0%, 40% { opacity: 0; } 45.833%, 65.833% { opacity: 1; } 65.834%, 100% { opacity: 0; } }
-@keyframes hv-s3b { 0%, 60% { opacity: 0; } 65.833%, 85.833% { opacity: 1; } 85.834%, 100% { opacity: 0; } }
-@keyframes hv-s4 { 0%, 80% { opacity: 0; } 85.833%, 94.167% { opacity: 1; } 100% { opacity: 0; } }
+/* 8.5s 한 바퀴: 전환 0.45s(5.294%) · 구간 1.7s(20%). 앞 장면은 덮인 직후(.001% 뒤) 즉시 0 */
+@keyframes hv-s2 { 0%, 20% { opacity: 0; } 25.294%, 45.294% { opacity: 1; } 45.295%, 100% { opacity: 0; } }
+@keyframes hv-s3 { 0%, 40% { opacity: 0; } 45.294%, 65.294% { opacity: 1; } 65.295%, 100% { opacity: 0; } }
+@keyframes hv-s3b { 0%, 60% { opacity: 0; } 65.294%, 85.294% { opacity: 1; } 85.295%, 100% { opacity: 0; } }
+@keyframes hv-s4 { 0%, 80% { opacity: 0; } 85.294%, 94.706% { opacity: 1; } 100% { opacity: 0; } }
 
 @media (min-width: 881px) {
   .hero { padding-top: clamp(20px, 2.5vw, 36px); }
