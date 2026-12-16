@@ -400,24 +400,32 @@ img, svg { max-width: 100%; }
 @media (max-width: 760px) { .coffee-story { grid-template-columns: 1fr; max-width: 460px; } .coffee-story .grinder { margin: 0; } }
 .g-crank { transform-box: view-box; transform-origin: 210px 104px; }
 .g-steam path, .g-stream path { stroke-dasharray: none; }
-/* 진입 0.5초 후 손 페이드인(.8s) → 1.3s 부터 손잡이·손 함께 회전(같은 주기·위상). 선 그리기는 그대로 */
+/* 진입 즉시 손 페이드인(.7s)과 손잡이·손 회전이 함께 시작(대기 없음, 같은 주기·위상). 선 그리기는 그대로 */
 .sketch[data-sketch="armed"] .g-hand-in { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .grinder[data-sketch="drawn"] .g-hand-in { animation: hand-in .8s .5s ease both; }
-  .grinder[data-sketch="drawn"] .g-crank { animation: crank 3.5s 1.3s linear infinite; }
-  .grinder[data-sketch="drawn"] .g-hand { animation: hand 3.5s 1.3s linear infinite; }
-  .grinder[data-sketch="drawn"] .g-grounds { animation: grounds 3.5s 1.3s ease-in infinite; }
+  .grinder[data-sketch="drawn"] .g-hand-in { animation: hand-in .7s 0s cubic-bezier(.22, 1, .36, 1) both; }
+  .grinder[data-sketch="drawn"] .g-crank { animation: crank 3.5s 0s linear infinite; }
+  .grinder[data-sketch="drawn"] .g-hand { animation: hand 3.5s 0s linear infinite; }
+  .grinder[data-sketch="drawn"] .g-grounds { animation: grounds 3.5s 0s ease-in infinite; }
 }
 @keyframes hand-in { from { opacity: 0; } to { opacity: 1; } }
 /* 꼭지 x = 210 + 139 × scaleX 이므로 손의 이동량 = 139 × (scaleX - 1) */
-@keyframes hand { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-139px); } 50% { transform: translateX(-278px); } }
+@keyframes hand {
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
+  50% { transform: translateX(-278px); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
+  100% { transform: translateX(0); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sketch[data-sketch="drawn"] .g-steam path { animation: sk-steam 3.1s 1.8s ease-in-out infinite; }
   .sketch[data-sketch="drawn"] .g-steam path:nth-child(2) { animation-delay: 2.8s; }
   .sketch[data-sketch="drawn"] .g-steam path:nth-child(3) { animation-delay: 3.8s; }
 }
 /* 손잡이 회전: 옆에서 본 크랭크라 가로 폭이 줄었다 뒤집히는 것으로 회전을 표현 */
-@keyframes crank { 0% { transform: scaleX(1); } 25% { transform: scaleX(0); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes crank {
+  0% { transform: scaleX(1); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
+  50% { transform: scaleX(-1); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
+  100% { transform: scaleX(1); }
+}
 @keyframes grounds { 0% { opacity: 0; transform: translateY(-8px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(22px); } }
 @keyframes sk-steam { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: .85; } 100% { opacity: 0; transform: translateY(-12px); } }
 
