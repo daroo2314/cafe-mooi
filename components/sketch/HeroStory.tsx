@@ -4,7 +4,7 @@ import { getSite } from "@/lib/content";
 
 /**
  * 홈 히어로 오른쪽(12/14 장이사님 확정 원화 방식, v13): 빈 배경 bg 를 늘 깔고 장면 scene1~4 의 opacity 만 바꾼다.
- * 8.5초 한 바퀴, 빈 배경 없음: 1번은 바닥에 고정, 2→3→3b→4번이 자기 구간 앞 0.45초 동안 위에서 0→1로 올라와 앞 장면을 덮고(덮인 뒤 앞 장면은 즉시 0), 마지막에 4번이 0.45초간 1→0으로 사라지며 1번이 드러난다(타이밍은 globals.css 의 hv-s*).
+ * 6.8초 한 바퀴, 빈 배경 없음: 1번은 바닥에 고정, 2→3→3b→4번이 자기 구간 앞 0.35초 동안 위에서 0→1로 올라와 앞 장면을 덮고(덮인 뒤 앞 장면은 즉시 0), 마지막에 4번이 0.35초간 1→0으로 사라지며 1번이 드러난다(타이밍은 globals.css 의 hv-s*).
  * 화면 밖·탭 숨김은 일시정지(HeroLoop), 동작 줄이기·JS 없음은 4장면 정지.
  * 그림 교체: public/hero/ 의 bg.webp, scene1~4·scene3b·scene3b.webp 를 같은 이름·같은 비율(1000×1095)로 덮어쓰면 된다. 코드는 그대로.
  * 흰 종이는 묶음(.hv) 전체에 multiply 를 걸어 크림 바탕에 녹인다(장마다 걸면 배경과 겹쳐 진해진다).
@@ -33,7 +33,7 @@ export function HeroStory() {
               height={1095}
               alt=""
               decoding="async"
-              {...(name === "scene1" ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+              {...(name === "scene1" ? { fetchPriority: "high" as const } : {})}
             />
           ))}
         </div>
