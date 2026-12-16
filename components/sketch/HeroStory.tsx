@@ -45,7 +45,7 @@ export function HeroStory() {
       <figcaption className="hero-meaning">
         <span className="hm-name">카페 mooi</span>
         <span className="hm-word">mooi <span className="hm-sep" aria-hidden="true">·</span> 唯一無二</span>
-        <span className="hm-line">유.일.무.이 · 세상에 하나밖에 없는, 우리만의 자리</span>
+        <span className="hm-line"><span className="hm-brand">유·일·무·이</span> 세상에 하나밖에 없는, 우리만의 자리</span>
         <span className="sr-only">무이는 {site.brand.meaning.value}을 뜻합니다.</span>
       </figcaption>
     </HeroLoop>
