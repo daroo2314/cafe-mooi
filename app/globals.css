@@ -539,7 +539,7 @@ html, body { overflow-x: clip; }
 .hm-sep { color: var(--olive); margin: 0 .3em; }
 .hm-line { font-size: .9375rem; font-weight: 300; letter-spacing: .04em; color: var(--ink); }
 /* 12/17 장이사님 요청: '유·일·무·이'를 본문(300)보다 확실히 두껍게. Pretendard 가변(45~920)이 600을 그대로 렌더한다 */
-.hm-line .hm-brand { font-weight: 600; white-space: nowrap; }
+.hm-line .hm-brand { font-weight: 500; white-space: nowrap; }
 .hero-meaning::before { content: ""; width: 48px; height: 1px; background: var(--ink); opacity: .6; margin-bottom: 6px; }
 .hero-sketch[data-sketch="armed"] .hero-meaning { opacity: 0; transform: translateY(8px); }
 .hero-sketch[data-sketch="drawn"] .hero-meaning { transition: opacity .8s ease 3.2s, transform .8s ease 3.2s; }
