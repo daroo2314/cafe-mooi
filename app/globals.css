@@ -174,8 +174,13 @@ img, svg { max-width: 100%; }
 }
 
 /* ───────── 푸터 ───────── */
-/* touch-action: manipulation — 모바일에서 푸터를 연속으로 톡톡 두드릴 때 더블탭 확대가 끼어들지 않게 */
-.site-footer { background: var(--beige); border-top: 1px solid var(--line); padding: clamp(64px, 9vw, 112px) 0 40px; font-size: .96875rem; touch-action: manipulation; }
+.site-footer { background: var(--beige); border-top: 1px solid var(--line); padding: clamp(64px, 9vw, 112px) 0 40px; font-size: .96875rem; }
+/* touch-action: manipulation — 모바일에서 푸터를 연속으로 톡톡 두드릴 때 더블탭 확대가 끼어들지 않게(하위 요소까지) */
+.site-footer, .site-footer * { touch-action: manipulation; }
+/* user-select: none / -webkit-touch-callout: none — 푸터를 연속으로 두드릴 때 안드로이드 크롬이 단어를 잡아
+   '탭하여 검색' 팝업·길게 누르기 메뉴를 띄우면 뒤따르는 탭이 그 팝업으로 먹혀 5연속 탭이 끊긴다.
+   푸터 안에서는 텍스트 선택 자체를 막아 그 개입을 없앤다(주소·전화·이메일 포함 푸터 전체). */
+.site-footer, .site-footer * { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .footer-logo { margin: 0 auto 20px; }
 .footer-logo svg { width: 180px; height: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 28px 0; }
@@ -194,6 +199,8 @@ img, svg { max-width: 100%; }
 .admin-gate__input { width: 100%; height: 56px; padding: 0 16px; text-align: center; font-family: "Pretendard", sans-serif; font-size: 1.5rem; letter-spacing: .5em; text-indent: .5em; color: var(--ink); background: var(--peach); border: 1px solid var(--line); border-radius: 14px; }
 .admin-gate__input:focus { outline: 3px solid var(--focus); outline-offset: 2px; border-color: transparent; }
 .admin-gate__input[aria-invalid="true"] { border-color: var(--clay-text); }
+/* 비밀번호 창은 body 로 포털되어 푸터 밖이지만, 혹시 푸터 안에 렌더되는 경우에도 입력·선택이 막히지 않게 되돌린다. */
+.admin-gate, .admin-gate * { -webkit-user-select: auto; user-select: auto; -webkit-touch-callout: default; touch-action: manipulation; }
 .admin-gate__error { min-height: 1.4em; margin: 8px 0 0; color: var(--clay-text); font-size: .875rem; line-height: 1.4; }
 .admin-gate__actions { display: flex; gap: 8px; margin-top: 16px; }
 .admin-gate__btn { flex: 1 1 0; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: "Pretendard", sans-serif; font-size: .96875rem; cursor: pointer; }
