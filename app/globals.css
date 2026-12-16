@@ -53,16 +53,7 @@
   --sk-k: 1; --sk-ho: .9;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #17130f; --peach: #211a14; --beige: #1e1813; --blush: #3a2a20; --sage: #2c3022;
-    --olive: #aeb98a; --clay: #e09a6c; --ink: #f1e9db; --mute: #a89e90; --line: #352c24;
-    --mute-text: #b8ae9f; --clay-text: #e09a6c; --on-clay: #17130f;
-    --logo-ink: #f1e9db; --logo-fruit: #c58a55; --logo-paper: #17130f; --focus: #8ab4ff;
-    --card-bg: #f7f1e8; --card-paper: #f7f1e8; --card-ink: #2b2926; --sk-k: .9; --sk-ho: .75;
-    color-scheme: dark;
-  }
-}
+/* 다크 모드는 사용자가 토글했을 때만(:root[data-theme="dark"]). OS 설정으로 자동 전환하지 않는다 */
 :root[data-theme="dark"] {
   --bg: #17130f; --peach: #211a14; --beige: #1e1813; --blush: #3a2a20; --sage: #2c3022;
   --olive: #aeb98a; --clay: #e09a6c; --ink: #f1e9db; --mute: #a89e90; --line: #352c24;
@@ -367,7 +358,6 @@ img, svg { max-width: 100%; }
   :root { --sk-ho: .65; }
   :root[data-theme="dark"] { --sk-ho: .55; }
 }
-@media (max-width: 760px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sk-ho: .55; } }
 .sketch .g-lid, .sketch .g-grounds { opacity: 0; }
 .sketch [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .sketch[data-sketch="armed"] [pathLength] { stroke-dashoffset: 1; }
@@ -677,7 +667,6 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) { .mooi-perch { padding-top: 4.7%; } }
 /* 다크: 검은 털이 배경에 묻히지 않게 아주 옅은 외곽빛(고양이 색은 그대로) */
 :root[data-theme="dark"] .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mooi-perch img { filter: drop-shadow(0 0 1px rgba(247, 241, 232, .6)) drop-shadow(0 0 5px rgba(247, 241, 232, .18)); } }
 
 /* /menu — 모바일 우선 목록(고정 탭 + 한 줄 행 + 부드러운 펼침 + 선택 썸네일). 데이터는 content/menu.json.
    [백업] 이전 48px 펜화 아이콘판은 components/menu/icons.generated.ts·scripts/sketch/gen_menu_icons.py 에 보존(사용 중단). */
@@ -782,7 +771,6 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 340px) { .origin-copy h4 { font-size: 12px; } .origin-copy p { font-size: 11px; } }
 /* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; } }
 :root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
 
 /* ───────── Space 섹션: 오른쪽 아래에서 위 사진을 올려다보는 무이(4컷, 장식) ─────────
