@@ -314,9 +314,10 @@ img, svg { max-width: 100%; }
 .duo-offset { margin-top: clamp(48px, 10vw, 140px); }
 @media (max-width: 720px) { .duo { grid-template-columns: 1fr; max-width: 420px; } .duo-offset { margin-top: 0; } }
 
-/* 공간: 아치 + 조감도 */
+/* 공간: 매장 내부 아치 사진 한 장 */
 .space-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(40px, 6vw, 80px); }
 @media (max-width: 720px) { .space-pair { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
+.space-single { max-width: 500px; margin: clamp(40px, 6vw, 80px) auto 0; }
 .story-photo { max-width: 420px; margin-top: clamp(48px, 7vw, 88px); }
 .plan-wide { max-width: 960px; margin: clamp(40px, 6vw, 72px) auto 0; }
 

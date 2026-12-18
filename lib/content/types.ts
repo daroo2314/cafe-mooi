@@ -89,7 +89,7 @@ export type Compose = {
   eyebrow: string;
   title: string;
   desc: string;
-  notice: string;
+  notice?: string;
   cup: { title: string; sub: string; default: string; drinks: Drink[] };
   box: { title: string; sub: string; lid: string; labels: { sandwich: string; fruit: string; cookie: string; drink: string } };
 };

@@ -11,7 +11,7 @@ export function AtAGlance() {
         <p className="eyebrow">{c.eyebrow}</p>
         <h2 className="display">{c.title}</h2>
         <p className="lead">{c.desc}</p>
-        <p className="compose-notice">{c.notice}</p>
+        {c.notice && <p className="compose-notice">{c.notice}</p>}
         <div className="compose-grid">
           <CupComposer cup={c.cup} />
           <LunchBox box={c.box} />

@@ -29,14 +29,18 @@ function Row({ item, n }: { item: MenuItem; n: number }) {
   const [open, setOpen] = useState(false);
   const descId = `desc-${item.id}`;
   const th = item.thumbnail;
-  const price = item.price === null ? "가격 확정 전" : `${item.price.toLocaleString("ko-KR")}원`;
+  const price = item.price === null ? null : `${item.price.toLocaleString("ko-KR")}원`;
   const inner = (
     <>
       {th && <span className={`mi-th sh-${n % SHAPES}`} aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={asset(`/images/${th}`)} alt="" loading="lazy" decoding="async" /></span>}
       <span className="mi-line">
         <span className="mi-name">{item.name}</span>
-        <span className="mi-dots" aria-hidden="true" />
-        <span className="mi-price">{price}</span>
+        {price !== null && (
+          <>
+            <span className="mi-dots" aria-hidden="true" />
+            <span className="mi-price">{price}</span>
+          </>
+        )}
       </span>
     </>
   );

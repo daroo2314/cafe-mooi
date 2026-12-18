@@ -13,7 +13,7 @@ export default function MenuPage() {
   return (
     <div className={items.length ? "menu-page" : undefined}>
       <PageHead eyebrow="Menu" title="메뉴 안내">
-        <p className="lead">{items.length === 0 ? "메뉴와 가격은 확정되는 대로 이곳에 안내합니다." : "임시 제안 메뉴입니다. 실제 재료와 가격은 확정 후 반영됩니다."}</p>
+        <p className="lead">{items.length === 0 ? "메뉴는 이곳에서 안내합니다." : "드립 커피와 브런치, 샌드위치·단체 도시락까지 29가지 메뉴를 담았습니다."}</p>
       </PageHead>
 
       {items.length === 0 && menu.notes.some((n) => n.confirmed) && (
@@ -31,7 +31,7 @@ export default function MenuPage() {
           <section className="section band-white">
             <div className="wrap center">
               <p className="eyebrow">Drip Coffee &amp; Brunch</p>
-              <h2 className="display">메뉴 준비 중</h2>
+              <h2 className="display">메뉴 안내</h2>
               <div className="duo">
                 <div className="duo-item">
                   <Photo id="drip" frame="circle" shape="muffin" />
@@ -64,7 +64,6 @@ export default function MenuPage() {
               {menu.notes.filter((n) => n.confirmed).map((n) => (
                 <p className="menu-note muted" key={n.id}>{n.text}</p>
               ))}
-              {items.some((i) => i.thumbnail) && <p className="sample-note">현재 사진은 임시 샘플 이미지입니다</p>}
             </div>
           </section>
           <div className="wrap wide-cut">

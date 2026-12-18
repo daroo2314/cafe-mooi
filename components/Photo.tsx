@@ -39,7 +39,7 @@ export function Photo({
   if (img.placeholder || !img.file) {
     return (
       <div className={`${cls} is-empty`} style={{ aspectRatio: aspect }} role="img" aria-label={img.alt}>
-        <span>{label ?? "사진 준비 중"}</span>
+        <span>{label ?? "사진"}</span>
       </div>
     );
   }

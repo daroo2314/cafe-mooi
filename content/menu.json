@@ -358,11 +358,5 @@
       "confirmed": true
     }
   ],
-  "notes": [
-    {
-      "id": "draft-notice",
-      "text": "메뉴·가격은 확정 전 초안이며, 재료와 조리법이 확정되면 다시 안내드립니다.",
-      "confirmed": true
-    }
-  ]
+  "notes": []
 }
