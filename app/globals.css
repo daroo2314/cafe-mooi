@@ -839,7 +839,13 @@ html, body { overflow-x: clip; }
 .brew .bw-part { position: absolute; display: block; z-index: 4; pointer-events: none; }
 .brew .bw-ice { z-index: 3; }
 .brew .bw-front, .brew .bw-part[data-kind="handleR"] { opacity: 0; }
-@media (max-width: 760px) { .coffee-story .brew { margin: 0; } }
+/* 모바일: brew-base.webp(760×507)의 오른쪽 28%(약 214px)는 투명 여백이고 그림은 왼쪽 0~546px에만 있다.
+   그래서 프레임을 그리드 칸의 125%로 키워(오른쪽 음수 마진 25%) 투명 여백 쪽으로 설명글 영역에 살짝 걸치게 한다.
+   설명글 칸 폭·줄바꿈은 그대로 두고 머신 그림만 약 25% 커지며, 그림 오른끝과 설명글 사이 간격은 유지된다.
+   투명 여백이 설명글 첫 글자 위를 덮으므로 포인터 이벤트는 막는다. */
+@media (max-width: 760px) {
+  .coffee-story .brew { margin: 0 -25% 0 0; pointer-events: none; }
+}
 
 /* 메인 Drip Coffee & Brunch: 커피 2 : 브런치 1.5 : 샌드위치·도시락 0.5 */
 .db-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 72px); align-items: start; max-width: 1000px; margin: clamp(40px, 6vw, 72px) auto clamp(28px, 4vw, 48px); text-align: center; }
