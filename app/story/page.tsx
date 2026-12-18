@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
 import { ArchWindowMooi } from "@/components/story/ArchWindowMooi";
+import { CatHeadTurn } from "@/components/story/CatHeadTurn";
 import { asset } from "@/lib/asset";
 import { WindowCat } from "@/components/story/WindowCat";
 import { getStory } from "@/lib/content";
@@ -58,10 +59,7 @@ export default function StoryPage() {
         <div className="wrap center narrow">
           <p className="eyebrow">Mooi the Cat</p>
           <h2 className="display">{story.cat.title}</h2>
-          <figure className="cat-necklace">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/story/mooi-cat-story-necklace-clear.png")} alt={story.cat.alt} width={499} height={499} loading="lazy" decoding="async" />
-          </figure>
+          <CatHeadTurn alt={story.cat.alt} />
           {story.cat.paragraphs.map((p) => (
             <p key={p} className="lead">{p}</p>
           ))}

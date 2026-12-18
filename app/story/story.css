@@ -63,6 +63,26 @@
 /* 다크 모드: 검은 고양이가 묻히지 않도록 같은 웜 스톤 톤의 둥근 종이 판 위에 올린다 */
 :root[data-theme="dark"] .cat-necklace { background: #e8e3dc; border-radius: 24px; padding: 6%; box-sizing: border-box; }
 
+/* 무이 고개돌림 모션: 베이스 원화 위에 머리 컷(살짝 듦 → 3/4 → 정면 파란 눈 → 깜빡임)을 같은 좌표로 겹치고 opacity 로만 교차.
+   손·몸·목걸이·펜던트는 베이스에 고정(컷 이미지는 머리 영역만 불투명, 나머지는 투명). */
+.cat-necklace .cn-stage { position: relative; }
+.cat-necklace .cn-head { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity; }
+@media (prefers-reduced-motion: no-preference) {
+  .cat-necklace[data-motion="armed"] .cn-stage { opacity: 0; }
+  .cat-necklace[data-motion="on"] .cn-stage { animation: cn-in 1.4s ease-out 0s backwards; }
+  /* 루프 8.4s: 옆모습 1.6s 쉼 → 1컷(살짝 듦) → 2컷(3/4) → 3컷(정면, 파란 눈) → 깜빡임 → 정면 → 2컷 → 1컷 → 옆모습.
+     컷은 위에 쌓인 순서대로 페이드 인 되고, 돌아갈 때는 위 컷부터 페이드 아웃하며 아래 컷이 드러난다. */
+  .cat-necklace[data-motion="on"] .cn-head-1 { animation: cn-head-1 8.4s linear infinite; }
+  .cat-necklace[data-motion="on"] .cn-head-2 { animation: cn-head-2 8.4s linear infinite; }
+  .cat-necklace[data-motion="on"] .cn-head-3 { animation: cn-head-3 8.4s linear infinite; }
+  .cat-necklace[data-motion="on"] .cn-blink { animation: cn-blink 8.4s linear infinite; }
+}
+@keyframes cn-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cn-head-1 { 0%, 19.05% { opacity: 0; } 25%, 83.93% { opacity: 1; } 89.88%, 100% { opacity: 0; } }
+@keyframes cn-head-2 { 0%, 29.17% { opacity: 0; } 35.12%, 76.19% { opacity: 1; } 81.55%, 100% { opacity: 0; } }
+@keyframes cn-head-3 { 0%, 39.29% { opacity: 0; } 45.83%, 68.45% { opacity: 1; } 73.81%, 100% { opacity: 0; } }
+@keyframes cn-blink { 0%, 55.95% { opacity: 0; } 57.38%, 60.12% { opacity: 1; } 62.5%, 100% { opacity: 0; } }
+
 .brand-sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); max-width: 960px; margin: 0 auto; text-align: center; }
 .brand-sub-item .sub-no { margin: 0 0 6px; font-size: .875rem; letter-spacing: .2em; color: var(--mute-text); }
 .brand-sub-item .display { margin-bottom: 14px; }
