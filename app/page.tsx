@@ -12,6 +12,15 @@ import { OriginMap } from "@/components/OriginMap";
 import { AtAGlance } from "@/components/compose/AtAGlance";
 import { getSite, getNotices, getCoffee } from "@/lib/content";
 
+const SIGNATURES = [
+  { name: "에그 베네딕트", text: "구운 잉글리시 머핀 위 잠봉과 베이컨, 치미추리·홀란다이즈 소스를 곁들인 대표 브런치" },
+  { name: "브라타 샐러드", text: "크리미한 브라타 치즈와 루꼴라, 방울토마토에 발사믹과 꿀을 두른 신선한 샐러드" },
+  { name: "양파 수프", text: "양파를 오래 볶아 깊은 단맛을 내고 바게트와 치즈를 얹어 구운 프랑스식 수프" },
+  { name: "봉골레 파스타", text: "바지락을 마늘과 화이트 와인에 볶아 바다 향이 깔끔한 오일 파스타" },
+  { name: "골뱅이 크림 파스타", text: "화이트 와인으로 볶은 골뱅이에 청양고추로 느끼함을 잡은 크림 파스타" },
+  { name: "들기름 파스타", text: "향긋한 들기름·마늘·양송이에 간장으로 간을 맞춘 한국식 파스타" },
+];
+
 export default function HomePage() {
   const site = getSite();
   const coffee = getCoffee();
@@ -95,21 +104,27 @@ export default function HomePage() {
       <section className="section band-beige slant art-before drip-brunch">
         <div className="wrap center">
           <p className="eyebrow">Drip Coffee &amp; Brunch</p>
-          <h2 className="display">천천히 내린 커피와<br /> 정성껏 차린 한 접시</h2>
-          <div className="duo">
-            <div className="duo-item">
+          <h2 className="display">한 잔의 커피, 한 접시의 브런치</h2>
+          <div className="db-grid">
+            <div className="db-coffee">
               <Photo id="drip" frame="blob" shape="muffin" />
-              <h3>드립 커피</h3>
-              <p className="muted">한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
+              <h3>게이샤 드립 커피</h3>
+              <p className="muted">꽃과 열대과일 향, 홍차 같은 깔끔한 여운으로 세계 최고급 원두로 꼽히는 게이샤 품종. 최상급 원두가 가진 본연의 품격을 브루잉 머신으로 그대로 내립니다.</p>
             </div>
-            <div className="duo-item duo-offset">
-              <Photo id="lunchbox" frame="circle" shape="roll" />
-              <h3>브런치 · 도시락</h3>
-              <p className="muted">브런치와 도시락 메뉴를 준비하고 있습니다.</p>
+            <div className="db-brunch">
+              <Photo id="brunch" frame="circle" shape="roll" />
+              <h3>내 아이가 먹는다는 마음으로 차린 한 접시</h3>
+              <p className="muted">카페 mooi의 모든 요리는 유기농 식재료와 저칼로리·저당 레시피(설탕 대신 꿀과 대체당), 글루텐프리 쌀 파스타면을 기본으로 만듭니다.</p>
+              <p className="db-sig-title">시그니처 6선</p>
+              <ol className="db-sig">
+                {SIGNATURES.map((m) => (
+                  <li key={m.name}><strong>{m.name}</strong> — {m.text}</li>
+                ))}
+              </ol>
             </div>
           </div>
-          <p className="muted">메뉴와 가격은 확정되는 대로 안내합니다.</p>
-          <Link className="btn btn-ghost" href="/menu/">메뉴 안내</Link>
+          <p className="db-light muted">잠봉뵈르 바게트, 당근라페 바게트, 크로크 무슈 등 샌드위치와 도시락은 현재 준비 중이며 추후 판매 예정입니다.</p>
+          <Link className="btn btn-ghost" href="/menu/">29종 전체 메뉴 보기</Link>
         </div>
       </section>
 
