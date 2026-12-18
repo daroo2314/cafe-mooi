@@ -79,19 +79,20 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 커피 이야기: 펜화 핸드밀 그라인더(위) + MOOI THE BREW(아래 왼쪽) + 확정 문구 */}
+      {/* 커피 이야기: 펜화 핸드밀 그라인더(위) + MOOI THE BREW
+          PC: 왼쪽 머신 · 오른쪽 타이틀+확정 문구 / 모바일: 타이틀 전체 폭 아래 머신(작게)·문구 2열 (globals.css) */}
       <section className="section band-white art-after">
         <div className="wrap center">
           <p className="eyebrow">Coffee Story</p>
           <h2 className="display">커피 이야기</h2>
           <div className="coffee-story">
             <GrinderSketch />
-            <BrewCycle />
             <div className="coffee-copy">
               <h3>최고의 바리스타가 내린 한 잔을, 그대로</h3>
               <div className="rule" aria-hidden="true" />
               <p className="lead">세계 최고 수준의 브루잉 머신이 구현한 가장 이상적인 드립의 밸런스. 첫 향이 올라오는 순간부터 마지막 한 모금까지, mooi에서 만나실 수 있습니다.</p>
             </div>
+            <BrewCycle />
           </div>
           <OriginMap origins={coffee.origins} />
         </div>
