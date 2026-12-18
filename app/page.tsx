@@ -14,9 +14,9 @@ import { OriginMap } from "@/components/OriginMap";
 import { AtAGlance } from "@/components/compose/AtAGlance";
 import { getSite, getNotices, getCoffee, getMenu } from "@/lib/content";
 
-/** 시그니처 6선: 사진·메뉴명은 /menu 샘플 데이터(content/menu.json)에서 가져오고, 눌러서 /menu 해당 카테고리 탭으로 이동한다. */
+/** 시그니처 6선: 사진·메뉴명은 /menu 샘플 데이터(content/menu.json)에서 가져오고, 눌러서 /menu 해당 메뉴 항목(#main-06 등)으로 이동한다.
+ * 해시는 메뉴 항목 id — MenuBrowser 가 그 항목의 카테고리 탭을 켜고, 항목이 헤더·고정 탭 줄 바로 아래에 오도록 스크롤한다. */
 const SIGNATURE_IDS = ["main-06", "salad-06", "soup-01", "main-08", "main-02", "main-01"];
-const CAT_HASH: Record<string, string> = { "main-dish": "main-dish", salad: "salad", soup: "soup" };
 
 export default function HomePage() {
   const site = getSite();
@@ -122,7 +122,7 @@ export default function HomePage() {
           <ul className="sig-grid" aria-label="시그니처 6선">
             {signature.map((m) => (
               <li key={m.id}>
-                <Link href={`/menu/#${CAT_HASH[m.categoryId]}`} className="sig-card">
+                <Link href={`/menu/#${m.id}`} className="sig-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset(`/images/${m.thumbnail}`)} alt="" width={800} height={600} loading="lazy" decoding="async" />
                   <span>{m.name}</span>

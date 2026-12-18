@@ -708,6 +708,8 @@ html, body { overflow-x: clip; }
 /* /menu — 모바일 우선 목록(고정 탭 + 한 줄 행 + 부드러운 펼침 + 선택 썸네일). 데이터는 content/menu.json.
    [백업] 이전 48px 펜화 아이콘판은 components/menu/icons.generated.ts·scripts/sketch/gen_menu_icons.py 에 보존(사용 중단). */
 .menu-section { padding-top: 0; }
+/* 해시 앵커(#main-06 등)로 이동할 때 고정 헤더·탭 줄에 가리지 않도록 */
+.menu-browser { scroll-margin-top: calc(var(--hdr, 68px) + 8px); }
 .menu-tabs-wrap { position: sticky; top: var(--hdr, 56px); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * var(--pad, 20px)) 4px; padding: 8px var(--pad, 20px); }
 .menu-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; }
 .menu-tabs::-webkit-scrollbar { display: none; }
@@ -721,7 +723,7 @@ html, body { overflow-x: clip; }
 .menu-group-title { font-size: 1.125rem; margin: 0 0 2px; }
 .mi-list { display: grid; grid-template-columns: 1fr; column-gap: clamp(32px, 5vw, 72px); align-items: start; }
 @media (min-width: 901px) { .mi-list { grid-template-columns: 1fr 1fr; } }
-.mi { border-bottom: 1px solid var(--line); }
+.mi { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--hdr, 68px) + var(--tabs-h, 64px) + 8px); }
 .mi-h { margin: 0; font: inherit; }
 /* 행 전체가 버튼: 눌리면 살짝 작아지고 배경이 옅어진다 */
 .mi-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 6px; margin: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .14s ease, background-color .14s ease; }
