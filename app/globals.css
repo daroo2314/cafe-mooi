@@ -699,7 +699,7 @@ html, body { overflow-x: clip; }
 .mooi-cat { position: absolute; bottom: 0; left: 29%; width: var(--w); margin-left: calc(var(--w) / -2); }
 .mooi-perch img { display: block; max-width: none; height: auto; }
 .mooi-sit { width: 100%; }
-.mooi-move { position: absolute; top: 0; left: 0; visibility: hidden; }
+.mooi-move { position: absolute; top: 0; left: 0; width: 100%; height: auto; visibility: hidden; }
 .mooi-perch[data-frame]:not([data-frame="sit"]) .mooi-sit { visibility: hidden; }
 .mooi-perch[data-frame="w1"] .mooi-w1, .mooi-perch[data-frame="w2"] .mooi-w2, .mooi-perch[data-frame="w3"] .mooi-w3, .mooi-perch[data-frame="w4"] .mooi-w4, .mooi-perch[data-frame="s4"] .mooi-s4 { visibility: visible; }
 @media (max-width: 640px) { .mooi-perch { padding-top: 4.7%; } }
@@ -784,19 +784,25 @@ html, body { overflow-x: clip; }
 .compose.section { padding-bottom: calc(clamp(80px, 12vw, 168px) / 2); }
 .space-after-glance { padding-top: calc(clamp(80px, 12vw, 168px) / 2 + var(--sl)); }
 
-/* COFFEE ORIGIN: 포스터식 좌우 지그재그(PC·모바일 동일 2열). 무이매니저 지시(12/15 21:05·21:08): 중앙에 오밀조밀, 뒤에 수채 붓터치 */
-.origin { position: relative; isolation: isolate; overflow: clip; max-width: 670px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: left; }
+/* COFFEE ORIGIN: 포스터식 좌우 지그재그(PC·모바일 동일 2열).
+   12/19: 나라별 굵은 흑백 라인 일러스트(투명 WebP)로 교체, 정렬은 그림과 마주보게 좌·우·좌·우.
+   (1 에티오피아=그림 왼쪽·설명 왼쪽 / 2 케냐=설명 오른쪽·그림 오른쪽 / 3 콜롬비아=왼쪽 / 4 과테말라=오른쪽)
+   모바일 320~390px에서도 가로 넘침이 없도록 그리드 항목은 min-width:0 + 글자는 필요할 때만 단어 안에서 줄바꿈. */
+.origin { position: relative; isolation: isolate; overflow: clip; width: 100%; max-width: 670px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: left; }
 .origin-title, .origin-rule, .origin-list { position: relative; z-index: 1; }
-.origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.6rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; }
+.origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.6rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; word-break: keep-all; }
 .origin-rule { height: 0; margin: 10px auto 0; width: min(100%, 420px); border-top: 1px solid var(--ink); opacity: .75; border-radius: 2px; }
 .origin-list { list-style: none; margin: 0; padding: 0; }
-.origin-row { display: grid; grid-template-columns: minmax(0, 17%) minmax(0, 1fr); align-items: center; column-gap: clamp(10px, 1.2vw, 16px); row-gap: 0; margin-top: clamp(4px, .6vw, 8px); }
+.origin-row { display: grid; grid-template-columns: minmax(0, 17%) minmax(0, 1fr); align-items: center; column-gap: clamp(10px, 1.2vw, 16px); row-gap: 0; margin-top: clamp(4px, .6vw, 8px); min-width: 0; }
 .origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 17%); }
 .origin-row.flip .origin-art { order: 2; }
-.origin-art { display: block; width: 100%; max-width: 100%; max-height: 240px; object-fit: contain; margin-inline: auto; }
-.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.9375rem, 1.15vw, 1.0625rem); line-height: 1.5; margin: 0 0 8px; color: var(--ink); word-break: keep-all; }
+.origin-art { display: block; width: 100%; max-width: 100%; min-width: 0; max-height: 240px; object-fit: contain; margin-inline: auto; }
+.origin-copy { min-width: 0; text-align: left; }
+.origin-row.flip .origin-copy { text-align: right; }
+.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.9375rem, 1.15vw, 1.0625rem); line-height: 1.5; margin: 0 0 8px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .origin-copy h4 span { display: block; }
-.origin-copy p { font-size: clamp(.8125rem, 1.05vw, .9375rem); line-height: 1.75; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; }
+.origin-copy p { font-size: clamp(.8125rem, 1.05vw, .9375rem); line-height: 1.75; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; overflow-wrap: anywhere; }
+.origin-row.flip .origin-copy p { margin-left: auto; }
 
 .origin-row { position: relative; isolation: isolate; }
 .origin-art, .origin-copy { position: relative; z-index: 1; }
@@ -805,12 +811,12 @@ html, body { overflow-x: clip; }
   .origin-row, .origin-row.flip { column-gap: 8px; margin-top: 4px; }
   .origin-row { grid-template-columns: minmax(0, 20%) minmax(0, 1fr); }
   .origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 20%); }
-  .origin-art { max-width: none; max-height: none; }
+  .origin-art { max-width: 100%; max-height: none; }
   .origin-copy h4 { font-size: 13px; line-height: 1.45; margin: 0 0 6px; letter-spacing: 0; }
   .origin-copy p { font-size: 11.5px; line-height: 1.7; }
 }
 @media (max-width: 340px) { .origin-copy h4 { font-size: 12px; } .origin-copy p { font-size: 11px; } }
-/* 다크 모드: 흰 종이는 이미 투명이라, 어두운 선·글자만 밝게(색은 거의 그대로) */
+/* 다크 모드: 투명 바탕의 검은 선만 밝게 반전(라이트·다크 모두 배경색 위에 선만 보인다) */
 :root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
 
 /* ───────── Space 섹션: 오른쪽 아래에서 위 사진을 올려다보는 무이(4컷, 장식) ─────────
