@@ -16,6 +16,9 @@ export const getCompose = (): Compose => readJson<Compose>("compose");
 /** /story 페이지 문구(확정된 사실만 담는다) */
 export type Story = {
   illustration: { alt: string };
+  head: { title: string; intro: string };
+  name: { text: string };
   story: { title: string; paragraphs: string[] };
+  cat: { title: string; alt: string; paragraphs: string[] };
 };
 export const getStory = (): Story => readJson<Story>("story");

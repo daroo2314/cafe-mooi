@@ -4,25 +4,24 @@ import { Photo } from "@/components/Photo";
 import { ArchWindowMooi } from "@/components/story/ArchWindowMooi";
 import { asset } from "@/lib/asset";
 import { WindowCat } from "@/components/story/WindowCat";
-import { getSite, getStory } from "@/lib/content";
+import { getStory } from "@/lib/content";
 import "./story.css";
 
 export const metadata: Metadata = { title: "브랜드 스토리" };
 
 export default function StoryPage() {
-  const site = getSite();
   const story = getStory();
   return (
     <>
-      <PageHead eyebrow="Brand Story" title="하나밖에 없는, 무이">
-        <p className="lead">{site.brand.nameKo.value}({site.brand.nameReading.value})는 {site.brand.tagline.value}를 내는 공간으로 준비 중입니다.</p>
+      <PageHead eyebrow="Brand Story" title={story.head.title}>
+        <p className="lead">{story.head.intro}</p>
       </PageHead>
 
       <section className="section band-white">
         <div className="wrap center narrow">
           <p className="eyebrow">Name</p>
           <h2 className="display">이름의 뜻</h2>
-          <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>을 뜻합니다.</p>
+          <p className="lead">{story.name.text}</p>
         </div>
         <div className="wrap">
           <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
@@ -53,6 +52,20 @@ export default function StoryPage() {
           ))}
         </div>
         <ArchWindowMooi alt={story.illustration.alt} />
+      </section>
+
+      <section className="section band-beige cat-story">
+        <div className="wrap center narrow">
+          <p className="eyebrow">Mooi the Cat</p>
+          <h2 className="display">{story.cat.title}</h2>
+          <figure className="cat-necklace">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/images/story/mooi-cat-necklace.webp")} alt={story.cat.alt} width={499} height={499} loading="lazy" decoding="async" />
+          </figure>
+          {story.cat.paragraphs.map((p) => (
+            <p key={p} className="lead">{p}</p>
+          ))}
+        </div>
       </section>
     </>
   );
