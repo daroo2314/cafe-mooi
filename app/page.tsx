@@ -73,7 +73,7 @@ export default function HomePage() {
       {/* 와이드 감성 컷 */}
       <div className="wrap wide-cut">
         <div className="mooi-stage">
-          <Photo id="brunch-wide" frame="wide" shape="batard" />
+          <Photo id="brunch" frame="wide" shape="batard" />
           <MooiRun />
         </div>
       </div>
