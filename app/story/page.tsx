@@ -17,25 +17,25 @@ export default function StoryPage() {
         <p className="lead">{story.head.intro}</p>
       </PageHead>
 
-      <section className="section band-white">
-        <div className="wrap center narrow">
-          <p className="eyebrow">Name</p>
-          <h2 className="display">이름의 뜻</h2>
-          <p className="lead">{story.name.text}</p>
-        </div>
+      <section className="section band-white brand-sub">
         <div className="wrap">
-          <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
-        </div>
-      </section>
-
-      <section className="section band-beige slant">
-        <div className="wrap center narrow">
-          <h2 className="sr-only">로고</h2>
-          <p className="story-logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/story/story-logo.webp")} alt="Cafe 무이" width={503} height={252} decoding="async" />
-          </p>
-          <p className="lead logo-line">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
+          <div className="brand-sub-grid">
+            <article className="brand-sub-item">
+              <p className="sub-no">01</p>
+              <h2 className="display">이름의 뜻</h2>
+              <p className="lead">{story.name.text}</p>
+              <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
+            </article>
+            <article className="brand-sub-item">
+              <p className="sub-no">02</p>
+              <h2 className="display">로고</h2>
+              <p className="story-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/images/story/story-logo.webp")} alt="Cafe 무이" width={503} height={252} decoding="async" />
+              </p>
+              <p className="lead logo-line">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
+            </article>
+          </div>
         </div>
       </section>
 
