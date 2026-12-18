@@ -3,7 +3,7 @@
 실행: python scripts/story/gen_story_images.py   (Pillow, numpy, opencv-python 필요)
 - story-logo.webp      : 공식 로고 '로고' 섹션용(여백만 자르고 바깥 흰 배경만 투명). 글자 속 흰색은 그대로.
 - window-mooi*.webp    : 아치 창가 무이(바깥 흰 종이만 투명). 꼬리·김·나뭇잎 가지는 레이어로 분리(원화 = 레이어 + 메운 배경).
-- mooi-cat-logo.webp   : 무이 캐릭터 로고(여백만 자르고 바깥 흰 배경만 투명).
+- mooi-cat-logo.webp   : 무이 캐릭터 로고(여백만 자르고 바깥 흰 배경만 투명, 아래 'Drip Coffee & Brunch' 검은 바는 제외).
 늘리기·필터 없음. 비율은 원본 그대로.
 """
 import json, os
@@ -51,6 +51,16 @@ def save_rgba(img, a, name, width, q=90):
 for src, name, width in [("logo-korean-vertical.jpg", "story-logo", 752), ("mooi-cat-logo.jpg", "mooi-cat-logo", 1000)]:
     img = load(src); a = outer_alpha(img)
     img, a = trim(img, a, 6)
+    if name == "mooi-cat-logo":
+        # 아래 'Drip Coffee & Brunch' 검은 바(장이사님 2026-12-18 지시)는 캐릭터·mooi 글자와 완전히 투명한 빈 줄로 떨어져 있다.
+        # 빈 줄 위(그림 끝)에서 잘라 바를 제거하고, 다시 6px 여백을 붙인다.
+        rows = (a > 0.02).any(axis=1)
+        y = len(rows) - 1
+        while y > 0 and not rows[y]: y -= 1
+        while y > 0 and rows[y]: y -= 1
+        if y > 0:
+            while y > 0 and not rows[y]: y -= 1
+            img, a = trim(img[:y + 1], a[:y + 1], 6)
     save_rgba(img, a, name, min(width, img.shape[1]))
 
 # ---- ② 아치 창가 무이 ----

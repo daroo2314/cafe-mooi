@@ -10,7 +10,7 @@ export function WindowCat({ alt }: { alt: string }) {
     <figure className="window-cat">
       <div className="wc-stage">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="wc-base" src={asset("/images/story/mooi-cat-logo.webp")} alt={alt} width={994} height={538} decoding="async" />
+        <img className="wc-base" src={asset("/images/story/mooi-cat-logo.webp")} alt={alt} width={994} height={443} decoding="async" />
       </div>
     </figure>
   );

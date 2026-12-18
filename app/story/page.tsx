@@ -25,7 +25,7 @@ export default function StoryPage() {
           <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>을 뜻합니다.</p>
         </div>
         <div className="wrap">
-          <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자, Drip Coffee & Brunch" />
+          <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
         </div>
       </section>
 
