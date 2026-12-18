@@ -7,11 +7,12 @@ import { asset } from "@/lib/asset";
  * 무이 등장 모듈. 부모(position: relative)의 윗 테두리 뒤에서 무이가 가끔·무작위로 고개를 내밀었다 숨는다(장식).
  * 공지 보드 외에 다른 카드·보드에도 그대로 쓸 수 있고, 추후 '무이 찾기 이벤트'는 onPeek 으로 클릭·발견 처리를 이어 붙인다.
  * - 화면에 보이고 탭이 활성일 때만 등장, 간격(minGap~maxGap)과 좌/우 모서리는 매번 무작위.
+ * - 2026-12-18 장이사님 지시: 등장이 조금 더 잦도록 간격 9~24초 → 5~14초, 첫 대기 2.5~6초 → 1.2~3초로 줄임.
  * - prefers-reduced-motion 이면 움직이지 않고 한쪽 모서리에 가만히 걸터앉아 있다(data-static).
  */
 export function MooiPeek({
-  minGap = 9000,
-  maxGap = 24000,
+  minGap = 5000,
+  maxGap = 14000,
   hold = 3400,
   onPeek,
 }: {
@@ -48,7 +49,7 @@ export function MooiPeek({
           hideTimer = window.setTimeout(() => setShow(false), hold);
         }
         schedule();
-      }, first ? rand(2500, 6000) : rand(minGap, maxGap));
+      }, first ? rand(1200, 3000) : rand(minGap, maxGap));
     };
     schedule(true);
     return () => { io.disconnect(); clearTimeout(timer); clearTimeout(hideTimer); };
