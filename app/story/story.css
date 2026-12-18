@@ -84,7 +84,6 @@
 @keyframes cn-blink { 0%, 55.95% { opacity: 0; } 57.38%, 60.12% { opacity: 1; } 62.5%, 100% { opacity: 0; } }
 
 .brand-sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); max-width: 960px; margin: 0 auto; text-align: center; }
-.brand-sub-item .sub-no { margin: 0 0 6px; font-size: .875rem; letter-spacing: .2em; color: var(--mute-text); }
 .brand-sub-item .display { margin-bottom: 14px; }
 .brand-sub-item .story-logo { margin-top: clamp(16px, 3vw, 36px); }
 @media (max-width: 760px) { .brand-sub-grid { grid-template-columns: 1fr; gap: 56px; } }

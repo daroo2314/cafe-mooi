@@ -22,13 +22,11 @@ export default function StoryPage() {
         <div className="wrap">
           <div className="brand-sub-grid">
             <article className="brand-sub-item">
-              <p className="sub-no">01</p>
               <h2 className="display">이름의 뜻</h2>
               <p className="lead">{story.name.text}</p>
               <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
             </article>
             <article className="brand-sub-item">
-              <p className="sub-no">02</p>
               <h2 className="display">로고</h2>
               <p className="story-logo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
