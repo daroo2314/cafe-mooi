@@ -72,7 +72,7 @@ export default function HomePage() {
       {/* 와이드 감성 컷 */}
       <div className="wrap wide-cut">
         <div className="mooi-stage">
-          <Photo id="brunch" frame="wide" shape="batard" />
+          <Photo id="brunch-wide" frame="wide" shape="batard" />
           <MooiRun />
         </div>
       </div>
@@ -109,8 +109,7 @@ export default function HomePage() {
               <p className="muted">꽃과 열대과일 향, 홍차 같은 깔끔한 여운으로 세계 최고급 원두로 꼽히는 게이샤 품종. 최상급 원두가 가진 본연의 품격을 브루잉 머신으로 그대로 내립니다.</p>
             </div>
             <div className="db-brunch">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="db-photo" src={asset("/images/sample/brunch-pancake-berries.webp")} alt="딸기와 베리를 곁들인 브런치 분위기 샘플 사진" width={1400} height={1050} loading="lazy" decoding="async" />
+              <Photo id="brunch" frame="circle" shape="roll" />
               <h3>내 아이가 먹는다는 마음으로 차린 한 접시</h3>
               <p className="muted">카페 mooi의 모든 요리는 유기농 식재료와 저칼로리·저당 레시피(설탕 대신 꿀과 대체당), 글루텐프리 쌀 파스타면을 기본으로 만듭니다.</p>
               <p className="db-sig-title">시그니처 6선</p>
