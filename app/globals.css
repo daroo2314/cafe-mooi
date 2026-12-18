@@ -784,38 +784,40 @@ html, body { overflow-x: clip; }
 .compose.section { padding-bottom: calc(clamp(80px, 12vw, 168px) / 2); }
 .space-after-glance { padding-top: calc(clamp(80px, 12vw, 168px) / 2 + var(--sl)); }
 
-/* COFFEE ORIGIN: 포스터식 좌우 지그재그(PC·모바일 동일 2열).
-   12/19: 나라별 굵은 흑백 라인 일러스트(투명 WebP)로 교체, 정렬은 그림과 마주보게 좌·우·좌·우.
-   (1 에티오피아=그림 왼쪽·설명 왼쪽 / 2 케냐=설명 오른쪽·그림 오른쪽 / 3 콜롬비아=왼쪽 / 4 과테말라=오른쪽)
+/* COFFEE ORIGIN: 4개국 카드 그리드 — PC는 4열 1행, 모바일(≤760px)은 2×2.
+   12/19: 지그재그 배치를 없애고 단정한 그리드로 변경. 나라별 굵은 흑백 라인 일러스트(투명 WebP)는 그대로.
+   원본이 4장 모두 640px 높이라 고정 높이 일러스트 영역에 object-fit: contain(아래 기준선 정렬)으로 넣으면
+   4개국 그림의 배율·선 굵기·바닥선이 같아진다. 그 아래 영문명 / (한글명) / 한 줄 설명은 모두 가운데 정렬.
    모바일 320~390px에서도 가로 넘침이 없도록 그리드 항목은 min-width:0 + 글자는 필요할 때만 단어 안에서 줄바꿈. */
-.origin { position: relative; isolation: isolate; overflow: clip; width: 100%; max-width: 670px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: left; }
+.origin { position: relative; isolation: isolate; overflow: clip; width: 100%; max-width: 920px; margin: clamp(28px, 4vw, 52px) auto 0; text-align: center; }
 .origin-title, .origin-rule, .origin-list { position: relative; z-index: 1; }
 .origin-title { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 1.6rem); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin: 0; line-height: 1.2; word-break: keep-all; }
 .origin-rule { height: 0; margin: 10px auto 0; width: min(100%, 420px); border-top: 1px solid var(--ink); opacity: .75; border-radius: 2px; }
-.origin-list { list-style: none; margin: 0; padding: 0; }
-.origin-row { display: grid; grid-template-columns: minmax(0, 17%) minmax(0, 1fr); align-items: center; column-gap: clamp(10px, 1.2vw, 16px); row-gap: 0; margin-top: clamp(4px, .6vw, 8px); min-width: 0; }
-.origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 17%); }
-.origin-row.flip .origin-art { order: 2; }
-.origin-art { display: block; width: 100%; max-width: 100%; min-width: 0; max-height: 240px; object-fit: contain; margin-inline: auto; }
-.origin-copy { min-width: 0; text-align: left; }
-.origin-row.flip .origin-copy { text-align: right; }
-.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.9375rem, 1.15vw, 1.0625rem); line-height: 1.5; margin: 0 0 8px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.origin-list { list-style: none; margin: clamp(20px, 2.4vw, 30px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); row-gap: clamp(24px, 3vw, 36px); align-items: start; }
+.origin-row { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.origin-art { position: relative; z-index: 1; display: block; width: 100%; max-width: 100%; min-width: 0; height: clamp(128px, 13.5vw, 176px); object-fit: contain; object-position: center bottom; margin: 0 auto; }
+.origin-copy { position: relative; z-index: 1; min-width: 0; width: 100%; text-align: center; margin-top: clamp(12px, 1.3vw, 16px); }
+.origin-copy h4 { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; line-height: 1.4; margin: 0 0 8px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .origin-copy h4 span { display: block; }
-.origin-copy p { font-size: clamp(.8125rem, 1.05vw, .9375rem); line-height: 1.75; font-weight: 300; color: var(--ink); margin: 0; max-width: 30em; word-break: keep-all; overflow-wrap: anywhere; }
-.origin-row.flip .origin-copy p { margin-left: auto; }
-
-.origin-row { position: relative; isolation: isolate; }
-.origin-art, .origin-copy { position: relative; z-index: 1; }
+.origin-copy .origin-en { font-size: clamp(.9375rem, 1.3vw, 1.0625rem); letter-spacing: .015em; text-wrap: balance; }
+.origin-copy .origin-ko { font-size: clamp(.84375rem, 1.05vw, .875rem); letter-spacing: .01em; margin-top: 2px; color: color-mix(in srgb, var(--ink) 78%, var(--bg)); text-wrap: balance; }
+.origin-copy p { font-size: clamp(.8125rem, .95vw, .875rem); line-height: 1.75; font-weight: 300; color: color-mix(in srgb, var(--ink) 88%, var(--bg)); margin: 0 auto; max-width: 30em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 @media (max-width: 760px) {
   .origin { padding-inline: clamp(6px, 2vw, 10px); }
-  .origin-row, .origin-row.flip { column-gap: 8px; margin-top: 4px; }
-  .origin-row { grid-template-columns: minmax(0, 20%) minmax(0, 1fr); }
-  .origin-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 20%); }
-  .origin-art { max-width: 100%; max-height: none; }
-  .origin-copy h4 { font-size: 13px; line-height: 1.45; margin: 0 0 6px; letter-spacing: 0; }
+  .origin-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(12px, 4vw, 20px); row-gap: clamp(22px, 6vw, 30px); margin-top: 18px; }
+  .origin-art { height: clamp(104px, 30vw, 140px); }
+  .origin-copy { margin-top: 10px; }
+  .origin-copy h4 { margin-bottom: 6px; }
+  .origin-copy .origin-en { font-size: 13.5px; letter-spacing: .005em; }
+  .origin-copy .origin-ko { font-size: 11.5px; }
   .origin-copy p { font-size: 11.5px; line-height: 1.7; }
 }
-@media (max-width: 340px) { .origin-copy h4 { font-size: 12px; } .origin-copy p { font-size: 11px; } }
+@media (max-width: 340px) {
+  .origin-list { column-gap: 10px; }
+  .origin-copy .origin-en { font-size: 12px; }
+  .origin-copy .origin-ko { font-size: 10.5px; }
+  .origin-copy p { font-size: 10.5px; }
+}
 /* 다크 모드: 투명 바탕의 검은 선만 밝게 반전(라이트·다크 모두 배경색 위에 선만 보인다) */
 :root[data-theme="dark"] .origin-art { filter: invert(.92) hue-rotate(180deg) brightness(1.05); mix-blend-mode: lighten; }
 
