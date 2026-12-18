@@ -945,8 +945,9 @@ html, body { overflow-x: clip; }
 .mooi-peek { position: absolute; top: -60px; width: 88px; height: 60px; overflow: hidden; pointer-events: none; z-index: 0; }
 .mooi-peek[data-side="r"] { right: 9%; left: auto; }
 .mooi-peek[data-side="l"] { left: 9%; right: auto; }
-.mooi-peek img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform: translateY(104%); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+/* 올라올 때(등장, data-show="on")는 1.1s ease-out. 내려갈 때(퇴장, 기본 상태)는 같은 1.1s에 등장 곡선을 시간·값 대칭으로 뒤집은 ease-in(cubic-bezier(.64,0,.78,0))을 써서, 등장 동작을 그대로 되감은 것처럼 같은 속도로 내려간다(장이사님 지시 2026-12-18: 내려가는 게 너무 빠름). */
+.mooi-peek img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform: translateY(104%); transition: transform 1.1s cubic-bezier(.64, 0, .78, 0); }
 .mooi-peek[data-side="l"] img { transform: translateY(104%) scaleX(-1); }
-.mooi-peek[data-show="on"] img { transform: translateY(6%); }
+.mooi-peek[data-show="on"] img { transform: translateY(6%); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
 .mooi-peek[data-side="l"][data-show="on"] img { transform: translateY(6%) scaleX(-1); }
 .mooi-peek[data-static] img { transition: none; }
