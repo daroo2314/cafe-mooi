@@ -127,7 +127,7 @@ export default function HomePage() {
             ))}
           </ul>
           <p className="sample-note">현재 사진은 임시 샘플 이미지입니다</p>
-          <p className="db-light muted">잠봉뵈르 바게트, 당근라페 바게트, 크로크 무슈 등 샌드위치와 도시락은 현재 준비 중이며 추후 판매 예정입니다.</p>
+          <p className="db-light muted">잠봉뵈르 바게트 등 샌드위치와 단체 도시락은 추후 순차 판매 예정</p>
           <Link className="btn btn-ghost" href="/menu/">29종 전체 메뉴 보기</Link>
         </div>
       </section>
