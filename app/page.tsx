@@ -5,7 +5,7 @@ import { Photo } from "@/components/Photo";
 import { MooiRun } from "@/components/MooiRun";
 import { SpaceMooi } from "@/components/SpaceMooi";
 import { IconStrip } from "@/components/sketch/IconStrip";
-import { GrinderSketch } from "@/components/sketch/GrinderSketch";
+import { BrewCycle } from "@/components/BrewCycle";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
 import { TableSketch } from "@/components/sketch/TableSketch";
 import { OriginMap } from "@/components/OriginMap";
@@ -77,11 +77,11 @@ export default function HomePage() {
           <p className="eyebrow">Coffee Story</p>
           <h2 className="display">커피 이야기</h2>
           <div className="coffee-story">
-            <GrinderSketch />
+            <BrewCycle />
             <div className="coffee-copy">
-              <h3>한 잔을 위한 시간</h3>
+              <h3>최고의 바리스타가 내린 한 잔을, 그대로</h3>
               <div className="rule" aria-hidden="true" />
-              <p className="lead">원두를 갈고, 물을 천천히 부어<br className="br-wide" /> 한 잔씩 내리는 드립 커피를 준비하고 있습니다.</p>
+              <p className="lead">세계 최고 수준의 브루잉 머신이 구현한 가장 이상적인 드립의 밸런스. 첫 향이 올라오는 순간부터 마지막 한 모금까지, mooi에서 만나실 수 있습니다.</p>
             </div>
           </div>
           <OriginMap origins={coffee.origins} />

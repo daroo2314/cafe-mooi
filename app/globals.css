@@ -819,3 +819,19 @@ html, body { overflow-x: clip; }
 @keyframes sm-b-2 { 0.0% { opacity: 0; } 41.667% { opacity: 0; } 44.167% { opacity: 1; } 45.417% { opacity: 1; } 46.667% { opacity: 0; } 93.889% { opacity: 0; } 96.944% { opacity: 1; } 98.472% { opacity: 1; } 100.0% { opacity: 0; } }
 @keyframes sm-b-3 { 0.0% { opacity: 0; } 44.167% { opacity: 0; } 46.667% { opacity: 1; } 47.917% { opacity: 1; } 49.167% { opacity: 0; } 90.833% { opacity: 0; } 93.889% { opacity: 1; } 95.417% { opacity: 1; } 96.944% { opacity: 0; } 100.0% { opacity: 0; } }
 @keyframes sm-b-4 { 0.0% { opacity: 0; } 46.667% { opacity: 0; } 49.167% { opacity: 1; } 92.361% { opacity: 1; } 93.889% { opacity: 0; } 100.0% { opacity: 0; } }
+
+/* Coffee Story: MOOI THE BREW 4컷 (6.4초 한 바퀴 크로스 디졸브, 1→2→3→4→1) */
+.brew { position: relative; margin: 0 0 0 clamp(-60px, -4vw, 0px); aspect-ratio: 760 / 507; }
+.brew img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.brew .bw-1 { opacity: 1; }
+@media (max-width: 760px) { .coffee-story .brew { margin: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .brew[data-motion="on"] .bw-1 { animation: brew-1 6.4s linear infinite; }
+  .brew[data-motion="on"] .bw-2 { animation: brew-2 6.4s linear infinite; }
+  .brew[data-motion="on"] .bw-3 { animation: brew-3 6.4s linear infinite; }
+  .brew[data-motion="on"] .bw-4 { animation: brew-4 6.4s linear infinite; }
+}
+@keyframes brew-1 { 0% { opacity: 1; } 23% { opacity: 1; } 27% { opacity: 0; } 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes brew-2 { 0% { opacity: 0; } 23% { opacity: 0; } 27% { opacity: 1; } 48% { opacity: 1; } 52% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes brew-3 { 0% { opacity: 0; } 48% { opacity: 0; } 52% { opacity: 1; } 73% { opacity: 1; } 77% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes brew-4 { 0% { opacity: 0; } 73% { opacity: 0; } 77% { opacity: 1; } 98% { opacity: 1; } 100% { opacity: 0; } }
