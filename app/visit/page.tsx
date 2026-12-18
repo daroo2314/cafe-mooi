@@ -72,7 +72,7 @@ export default function VisitPage() {
         <div className="wrap center">
           <p className="eyebrow">Space</p>
           <h2 className="display">햇살이 머무는 자리</h2>
-          <p className="lead narrow">오랜 나무결과 식물이 자리한 친환경 매장. 건강한 식사 곁에 둔 화분도 함께 판매합니다.</p>
+          <p className="lead narrow">오랜 나무결과 식물이 자리한 친환경 매장. 건강한 식사 곁에 둔 화분은 구매가 가능합니다.</p>
           <div className="space-single">
             <Photo id="interior" frame="arch" shape="toast" />
           </div>
