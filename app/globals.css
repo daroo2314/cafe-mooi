@@ -406,12 +406,13 @@ img, svg { max-width: 100%; }
 @media (max-width: 420px) { .icon-label { font-size: .8125rem; white-space: normal; word-break: keep-all; text-align: center; line-height: 1.5; } }
 
 /* ② 커피 이야기: 큰 펜화 + 짧은 설명(왼쪽 그림이 살짝 넘쳐 나오게) */
-.coffee-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 5vw, 72px); align-items: center; max-width: 1000px; margin: clamp(24px, 4vw, 48px) auto 0; }
-.coffee-story .grinder { margin: 0 0 0 clamp(-60px, -4vw, 0px); }
+.coffee-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); column-gap: clamp(24px, 5vw, 72px); row-gap: clamp(20px, 3vw, 44px); align-items: center; max-width: 1000px; margin: clamp(24px, 4vw, 48px) auto 0; }
+/* 복원된 손 그라인더: MOOI THE BREW 위에 가운데 정렬로 한 줄을 차지한다 */
+.coffee-story .grinder { grid-column: 1 / -1; justify-self: center; width: min(100%, 520px); margin: 0 auto; }
 .coffee-copy { text-align: center; }
 .coffee-copy h3 { margin-bottom: 14px; }
 .coffee-copy .rule { width: 200px; height: 1px; background: var(--ink); margin: 0 auto 20px; opacity: .7; }
-@media (max-width: 760px) { .coffee-story { grid-template-columns: 1fr; max-width: 460px; } .coffee-story .grinder { margin: 0; } }
+@media (max-width: 760px) { .coffee-story { grid-template-columns: 1fr; max-width: 460px; row-gap: clamp(18px, 5vw, 28px); } .coffee-story .grinder { width: 100%; margin: 0; } }
 .g-crank { transform-box: view-box; transform-origin: 210px 104px; }
 .g-steam path, .g-stream path { stroke-dasharray: none; }
 /* 진입 즉시 손 페이드인(.7s)과 손잡이·손 회전이 함께 시작(대기 없음, 같은 주기·위상). 선 그리기는 그대로 */

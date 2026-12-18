@@ -5,6 +5,7 @@ import { Photo } from "@/components/Photo";
 import { MooiRun } from "@/components/MooiRun";
 import { SpaceMooi } from "@/components/SpaceMooi";
 import { IconStrip } from "@/components/sketch/IconStrip";
+import { GrinderSketch } from "@/components/sketch/GrinderSketch";
 import { BrewCycle } from "@/components/BrewCycle";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
 import { TableSketch } from "@/components/sketch/TableSketch";
@@ -78,12 +79,13 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 커피 이야기: 펜화 핸드밀 그라인더 + 짧은 설명 */}
+      {/* 커피 이야기: 펜화 핸드밀 그라인더(위) + MOOI THE BREW(아래 왼쪽) + 확정 문구 */}
       <section className="section band-white art-after">
         <div className="wrap center">
           <p className="eyebrow">Coffee Story</p>
           <h2 className="display">커피 이야기</h2>
           <div className="coffee-story">
+            <GrinderSketch />
             <BrewCycle />
             <div className="coffee-copy">
               <h3>최고의 바리스타가 내린 한 잔을, 그대로</h3>
