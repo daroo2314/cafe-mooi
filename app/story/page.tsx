@@ -54,13 +54,13 @@ export default function StoryPage() {
         <ArchWindowMooi alt={story.illustration.alt} />
       </section>
 
-      <section className="section band-beige cat-story">
+      <section className="section cat-story">
         <div className="wrap center narrow">
           <p className="eyebrow">Mooi the Cat</p>
           <h2 className="display">{story.cat.title}</h2>
           <figure className="cat-necklace">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/story/mooi-cat-necklace.webp")} alt={story.cat.alt} width={499} height={499} loading="lazy" decoding="async" />
+            <img src={asset("/images/story/mooi-cat-story-necklace-clear.png")} alt={story.cat.alt} width={499} height={499} loading="lazy" decoding="async" />
           </figure>
           {story.cat.paragraphs.map((p) => (
             <p key={p} className="lead">{p}</p>

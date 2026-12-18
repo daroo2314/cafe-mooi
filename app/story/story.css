@@ -54,11 +54,18 @@
 /* 로고 설명 문장 하나에만 마루 부리 Light(300, globals.css 의 @font-face 재사용, font-display: swap). 다른 본문은 Pretendard 그대로 */
 .lead.logo-line { font-family: "MaruBuri", "Noto Serif KR", "Nanum Myeongjo", serif; font-weight: 300; letter-spacing: .01em; }
 
-.cat-necklace { width: min(70%, 300px); margin: 8px auto 24px; padding: 0; border: 0; background: #fff; border-radius: 20px; overflow: hidden; }
+/* 무이 섹션: 어반 톤(웜 스톤) 종이 위에 펜화를 바로 그린 느낌. 흰 배경을 없앤 투명 PNG(경계선·그림자 없음) */
+.cat-story { background: #e8e3dc; color: #2b2926; }
+.cat-story .eyebrow { color: #6b6256; }
+:root[data-theme="dark"] .cat-story { background: transparent; color: inherit; }
+.cat-necklace { width: min(62%, 280px); margin: 8px auto 24px; padding: 0; border: 0; background: transparent; }
 .cat-necklace img { display: block; width: 100%; height: auto; }
+/* 다크 모드: 검은 고양이가 묻히지 않도록 같은 웜 스톤 톤의 둥근 종이 판 위에 올린다 */
+:root[data-theme="dark"] .cat-necklace { background: #e8e3dc; border-radius: 24px; padding: 6%; box-sizing: border-box; }
 
 .brand-sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); max-width: 960px; margin: 0 auto; text-align: center; }
 .brand-sub-item .sub-no { margin: 0 0 6px; font-size: .875rem; letter-spacing: .2em; color: var(--mute-text); }
 .brand-sub-item .display { margin-bottom: 14px; }
 .brand-sub-item .story-logo { margin-top: clamp(16px, 3vw, 36px); }
 @media (max-width: 760px) { .brand-sub-grid { grid-template-columns: 1fr; gap: 56px; } }
+:root[data-theme="dark"] .cat-story .eyebrow { color: inherit; }
