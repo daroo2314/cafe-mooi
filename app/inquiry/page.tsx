@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
-import { Fact } from "@/components/Fact";
 import { getSite } from "@/lib/content";
 
 export const metadata: Metadata = { title: "단체·브런치 문의" };
@@ -30,15 +29,6 @@ export default function InquiryPage() {
             {telOk && phone.value && <a className="btn" href={telHref(phone.value)}>전화 문의</a>}
             {mailOk && email.value && <a className="btn btn-ghost" href={`mailto:${email.value}`}>이메일 문의</a>}
           </div>
-          <ul className="info-list">
-            {telOk && phone.value && (
-              <li>
-                <span>전화</span>
-                <Fact field={phone}>{(text) => <a className="info-tel" href={telHref(text)}>{text}</a>}</Fact>
-              </li>
-            )}
-            <li><span>이메일</span><span><Fact field={email} /></span></li>
-          </ul>
         </div>
       </section>
 
