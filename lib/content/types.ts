@@ -48,8 +48,11 @@ export type Menu = {
   notes: { id: string; text: string; confirmed: boolean }[];
 };
 
+export type NoticeTag = "오픈" | "안내" | "이벤트";
 export type Notice = {
   id: string;
+  /** 말머리 배지 */
+  tag?: NoticeTag;
   title: string;
   body: string;
   date: string | null;

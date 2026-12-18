@@ -8,6 +8,7 @@ import { IconStrip } from "@/components/sketch/IconStrip";
 import { BrewCycle } from "@/components/BrewCycle";
 import { SketchDivider } from "@/components/sketch/SketchDivider";
 import { TableSketch } from "@/components/sketch/TableSketch";
+import { NoticeBoard } from "@/components/NoticeBoard";
 import { OriginMap } from "@/components/OriginMap";
 import { AtAGlance } from "@/components/compose/AtAGlance";
 import { getSite, getNotices, getCoffee, getMenu } from "@/lib/content";
@@ -174,15 +175,7 @@ export default function HomePage() {
         <div className="wrap center narrow">
           <p className="eyebrow">Notice</p>
           <h2 className="display">공지</h2>
-          <div className="notice-list">
-            {notices.map((n) => (
-              <article className="notice" key={n.id}>
-                {n.date && <time dateTime={n.date}>{n.date}</time>}
-                <h3>{n.title}</h3>
-                <p>{n.body}</p>
-              </article>
-            ))}
-          </div>
+          <NoticeBoard items={notices.map((n) => ({ id: n.id, tag: n.tag ?? "안내", date: n.date, title: n.title, body: n.body }))} />
         </div>
       </section>
     </>

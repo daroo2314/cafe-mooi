@@ -1,6 +1,6 @@
 "use client";
 
-import type { Notice, Notices } from "@/lib/content/types";
+import type { Notice, NoticeTag, Notices } from "@/lib/content/types";
 import { nextSimpleId } from "./admin-lib";
 
 type Props = {
@@ -16,8 +16,17 @@ export function NoticesTab({ notices, onChange }: Props) {
 
   function add() {
     const id = nextSimpleId(items.map((n) => n.id), "notice-");
-    const n: Notice = { id, title: "", body: "", date: null, pinned: false, published: false };
+    const n: Notice = { id, tag: "안내", title: "", body: "", date: null, pinned: false, published: false };
     onChange({ ...notices, items: [...items, n] });
+  }
+
+  function move(id: string, dir: -1 | 1) {
+    const i = items.findIndex((x) => x.id === id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange({ ...notices, items: next });
   }
 
   function remove(n: Notice) {
@@ -31,7 +40,7 @@ export function NoticesTab({ notices, onChange }: Props) {
         <div>
           <h2 className="adm-section-title">공지사항</h2>
           <p className="adm-hint">
-            &lsquo;게시&rsquo;를 켠 공지만 홈페이지 공지 영역에 보입니다. &lsquo;상단 고정&rsquo;은 게시된 공지 사이에서 맨 위에 둡니다.
+            &lsquo;게시&rsquo;를 켠 공지만 홈페이지 공지 영역에 보입니다. &lsquo;상단 고정&rsquo;은 게시된 공지 사이에서 맨 위에 두고, ▲▼로 노출 순서를 바꿀 수 있습니다(위쪽 공지가 먼저 보입니다).
           </p>
         </div>
         <button type="button" className="adm-primary" onClick={add}>＋ 공지 추가</button>
@@ -54,6 +63,8 @@ export function NoticesTab({ notices, onChange }: Props) {
                 {n.pinned && <span className="adm-pill" data-kind="info">상단 고정</span>}
               </div>
               <div className="adm-row">
+                <button type="button" className="adm-ghost" onClick={() => move(n.id, -1)} disabled={items[0]?.id === n.id} aria-label="위로">▲ 위로</button>
+                <button type="button" className="adm-ghost" onClick={() => move(n.id, 1)} disabled={items[items.length - 1]?.id === n.id} aria-label="아래로">▼ 아래로</button>
                 <button type="button" className="adm-ghost adm-danger" onClick={() => remove(n)}>삭제</button>
               </div>
             </div>
@@ -67,6 +78,14 @@ export function NoticesTab({ notices, onChange }: Props) {
                   placeholder="공지 제목"
                   onChange={(e) => update(n.id, { title: e.target.value })}
                 />
+              </label>
+              <label className="adm-field">
+                <span className="adm-label">말머리</span>
+                <select className="adm-input" value={n.tag ?? "안내"} onChange={(e) => update(n.id, { tag: e.target.value as NoticeTag })}>
+                  <option value="오픈">오픈</option>
+                  <option value="안내">안내</option>
+                  <option value="이벤트">이벤트</option>
+                </select>
               </label>
               <label className="adm-field">
                 <span className="adm-label">날짜 (선택)</span>
