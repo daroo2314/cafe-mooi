@@ -187,6 +187,10 @@ img, svg { max-width: 100%; }
 .footer-nav a { text-decoration: none; padding: 6px 2px; }
 .footer-nav a:hover { color: var(--olive); }
 .footer-info { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+/* 푸터 전화 문의: 번호는 화면에 쓰지 않고 버튼으로만 tel: 연결 */
+.footer-tel-row { justify-self: center; margin: 6px 0; }
+.footer-tel { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 26px; border: 1.5px solid var(--ink); border-radius: 999px; font-family: "Pretendard", sans-serif; font-weight: 600; font-size: .9375rem; letter-spacing: .02em; color: var(--ink); text-decoration: none; background: transparent; transition: background .2s ease; }
+.footer-tel:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute-text); font-size: .875rem; }
 .footer-bottom p { margin: 0 0 4px; }
 
@@ -333,6 +337,8 @@ img, svg { max-width: 100%; }
 .info-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 4px; border-bottom: 1px solid var(--line); text-align: right; }
 .info-list li:first-child { border-top: 1px solid var(--line); }
 .info-list li > span:first-child { font-weight: 600; color: var(--ink); text-align: left; flex: none; }
+.info-list a { color: var(--clay-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.info-list a:hover { color: var(--olive); }
 .info-list.hours { margin-bottom: 64px; }
 .sub-title { margin-top: 8px; }
 

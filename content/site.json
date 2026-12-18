@@ -16,7 +16,7 @@
   },
   "contact": {
     "email": { "value": "cafemooi.pt@gmail.com", "confirmed": true },
-    "phone": { "value": null, "confirmed": false }
+    "phone": { "value": "010-9861-2102", "confirmed": true }
   },
   "social": [
     { "id": "instagram", "label": "SNS", "url": null, "confirmed": false, "note": "곧 오픈 예정" }
