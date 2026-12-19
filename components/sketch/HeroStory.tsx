@@ -38,18 +38,18 @@ export function HeroStory() {
               />
             ))}
           </div>
-          {/* 12/19 장이사님 피드백·스케치(v2): '카페 mooi'는 건물 위 하늘 공간에 크고 굵게(마스트헤드처럼),
-              그 아래 작은 'mooi · 唯一無二'는 왼쪽 하늘에 작게 둔다. 그림과 겹치지 않게 .hs-art 기준 절대 배치(globals.css .hs-typo). */}
+          {/* 12/19 장이사님 피드백(v3): '카페 mooi'는 건물 위 하늘 여백에 절반 크기·불투명도 50%로 은은하게(전선과 덜 겹치게).
+              작은 'mooi · 唯一無二'는 하늘에서 내려 설명글(.hs-meaning) 바로 위에 둔다. 그림과 겹치지 않게 .hs-art 기준 절대 배치(globals.css .hs-typo). */}
           <div className="hs-typo">
             <span className="hs-title">카페 mooi</span>
-            <span className="hs-word" aria-hidden="true">mooi <span className="hs-sep">·</span> 唯一無二</span>
           </div>
         </div>
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: ".hero-story .hv-s4{opacity:1}" }} />
         </noscript>
       </div>
-      {/* 12/19 장이사님 피드백(v2): '유일무이' 설명글은 건물 바로 아래(무이 안내 위)로 내리고, 왼쪽에서 오른쪽으로 스르륵 나타난다 */}
+      {/* 12/19 장이사님 피드백(v3): 'mooi · 唯一無二'(클레이 포인트)를 설명글 바로 위로 내리고, 두 줄 모두 경계가 부드러운 마스크 그라디언트로 왼쪽→오른쪽 은은하게 나타난다 */}
+      <span className="hs-word" aria-hidden="true">mooi <span className="hs-sep">·</span> 唯一無二</span>
       <p className="hs-meaning">
         <span className="hsm-brand">
           <span aria-hidden="true">유·일·무·이</span>
