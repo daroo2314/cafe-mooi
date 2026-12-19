@@ -560,49 +560,70 @@ html, body { overflow-x: clip; }
 .hero-sketch[data-sketch="drawn"] .hero-meaning { transition: opacity .8s ease 3.2s, transform .8s ease 3.2s; }
 @media (prefers-reduced-motion: reduce) { .hero-sketch .hero-meaning { opacity: 1 !important; transform: none !important; } }
 
-/* ───────── 12/19 히어로 구도 재조정 ─────────
-   장이사님 지시: 고양이 카페로 오해받지 않도록
-   · '카페 mooi · 유일무이' 타이포그래피는 건물 스케치 왼쪽 위 빈 하늘로 올리고(겹침 없이 절대 배치)
-   · 그림 아래 캡션 자리에는 무이 캐릭터 안내를 둔다. */
-.hs-art { position: relative; }
+/* ───────── 12/19 히어로 구도 재조정 v2 ─────────
+   장이사님 지시·스케치:
+   · '카페 mooi'는 건물 위 하늘에 크고 굵게(마스트헤드처럼) — 그림과 겹치지 않게 .hs-art 기준 절대 배치
+   · 'mooi · 唯一無二'는 왼쪽 하늘에 작게 포인트로
+   · '유·일·무·이 세상에 하나밖에 없는, 우리만의 자리'는 건물 바로 아래·무이 안내 위로 내리고 왼쪽→오른쪽 스르륵(sweep) 등장
+   · 그림 아래 캡션 자리에는 무이 캐릭터 안내를 그대로 둔다. */
+.hs-art { position: relative; container-type: inline-size; width: calc(var(--hv-h) * 1000 / 1095); max-width: 100%; }
 /* 카드(.hs-card)는 라이트=투명(히어로 피치), 다크=크림 #f7f1e8 이라 두 모드 모두 짙은 잉크를 쓴다(글자 대비 확보) */
 .hs-typo {
   --hs-ink: var(--card-ink);
-  --hs-mute: color-mix(in srgb, var(--card-ink) 76%, transparent);
   --hs-accent: #9c5430;
   position: absolute;
-  left: 2.6%;
-  top: 15%;
-  width: 18%;
+  inset: 0;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
   color: var(--hs-ink);
   pointer-events: none;
-  /* 옅은 구름 펜선 위에서도 글자가 또렷하게 */
-  text-shadow: 0 0 5px #fbf5ee, 0 0 2px #fbf5ee;
+  /* 옅은 전선·구름 펜선 위에서도 글자가 또렷하게(종이색 테두리) */
+  text-shadow: 0 0 .04em var(--card-paper), 0 0 .12em var(--card-paper);
 }
-.hs-kicker { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.72rem, 1.15vw, .98rem); line-height: 1.25; letter-spacing: .16em; white-space: nowrap; }
-.hs-word { margin-top: .5em; font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(.5rem, .8vw, .7rem); line-height: 1.3; letter-spacing: .1em; color: var(--hs-accent); white-space: nowrap; }
-.hs-sep { opacity: .55; margin: 0 .08em; }
-.hs-rule { width: clamp(18px, 2.5vw, 30px); height: 1px; margin: .62em 0 .55em; background: currentColor; opacity: .34; }
-.hs-line { font-size: clamp(.5rem, .78vw, .66rem); font-weight: 300; line-height: 1.62; letter-spacing: .015em; color: var(--hs-mute); word-break: keep-all; }
-.hs-line .hs-brand { font-weight: 500; color: var(--hs-ink); letter-spacing: .04em; white-space: nowrap; }
-.hs-line .hs-tail { white-space: nowrap; }
-@media (max-width: 340px) { .hs-line .hs-tail { white-space: normal; } }
-/* 등장: 순차 디졸브 + 미세 상승 + 자간이 넓었다가 제자리로. 동작 줄이기면 정지 */
+/* 하늘(종이 위) 큰 타이틀: 글자 크기는 그림 폭 .hs-art 에 비례한다 */
+.hs-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.9%;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "MaruBuri", "Noto Serif KR", serif;
+  font-weight: 400;
+  font-size: 16cqw;
+  line-height: 1;
+  letter-spacing: .03em;
+  text-indent: .03em;
+  color: var(--hs-ink);
+  /* MaruBuri 는 Light·Regular 두 자리뿐이라, 획을 살짝 덧대 굵게 */
+  -webkit-text-stroke: .03em var(--hs-ink);
+  transform-origin: 50% 55%;
+}
+.hs-word { position: absolute; left: 4%; top: 14.7%; font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: 3.3cqw; line-height: 1; letter-spacing: .08em; color: var(--hs-accent); white-space: nowrap; }
+.hs-sep { opacity: .6; margin: 0 .1em; }
+/* 건물 아래 '유일무이' 설명글: 왼쪽에서 오른쪽으로 스르륵(clip-path sweep) 나타난다. 동작 줄이기면 즉시 표시 */
+.hs-meaning { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .5em; row-gap: .02em; margin: clamp(14px, 2vw, 22px) auto 0; padding: 0 4px; text-align: center; font-family: "MaruBuri", "Noto Serif KR", serif; color: var(--ink); line-height: 1.45; }
+.hsm-brand { font-weight: 400; font-size: clamp(1.02rem, 1.35vw, 1.24rem); letter-spacing: .12em; white-space: nowrap; }
+.hsm-text { font-weight: 300; font-size: clamp(.9rem, 1.1vw, 1.02rem); letter-spacing: .035em; color: color-mix(in srgb, var(--ink) 86%, var(--bg)); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .hs-typo > * { opacity: 0; animation: hs-in 1s cubic-bezier(.22, .75, .22, 1) both; }
-  .hs-kicker { animation-delay: .2s; }
-  .hs-word { animation: hs-in 1s cubic-bezier(.22, .75, .22, 1) .55s both, hs-breath 6s ease-in-out 1.8s infinite alternate; }
-  .hs-rule { animation-delay: .9s; animation-name: hs-rule-in; }
-  .hs-line { animation-delay: 1.05s; animation-duration: 1.15s; }
+  .hs-title { opacity: 0; animation: hs-title-in 1.2s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  .hs-word { opacity: 0; animation: hs-word-in .9s cubic-bezier(.2, .7, .2, 1) .75s both; }
+  .hs-meaning { opacity: 0; animation: hs-sweep 1.6s cubic-bezier(.25, .6, .2, 1) .95s both; }
+  /* 화면 밖(data-loop="reset")으로 나가면 처음 상태로 되돌리고, 다시 들어오면 처음부터 재생. 탭 숨김은 멈춤 */
+  .hero-story[data-loop="reset"] .hs-title,
+  .hero-story[data-loop="reset"] .hs-word { animation: none; opacity: 0; }
+  .hero-story[data-loop="off"] .hs-title,
+  .hero-story[data-loop="off"] .hs-word { animation-play-state: paused; }
+  /* 설명글은 화면에 들어올 때(data-meaning="on") 재생: 모바일 첫 화면에서는 아래에 있어 스크롤로 만났을 때 스르륵 등장한다 */
+  .hero-story[data-meaning="reset"] .hs-meaning { animation: none; opacity: 0; }
 }
-@keyframes hs-in { 0% { opacity: 0; transform: translateY(7px); letter-spacing: .34em; } 100% { opacity: 1; transform: none; } }
-@keyframes hs-rule-in { 0% { opacity: 0; transform: scaleX(.2); transform-origin: left center; } 100% { opacity: .34; transform: none; transform-origin: left center; } }
-@keyframes hs-breath { 0% { letter-spacing: .1em; } 100% { letter-spacing: .135em; } }
+@keyframes hs-title-in { 0% { opacity: 0; transform: translateY(.07em) scale(.985); } 100% { opacity: 1; transform: none; } }
+@keyframes hs-word-in { 0% { opacity: 0; transform: translateY(.35em); } 100% { opacity: 1; transform: none; } }
+@keyframes hs-sweep {
+  0% { opacity: 0; clip-path: inset(-30% 100% -30% 0); transform: translateX(-.3em); }
+  20% { opacity: .55; }
+  100% { opacity: 1; clip-path: inset(-30% 0 -30% 0); transform: none; }
+}
 
 /* 무이 캐릭터 안내 캡션(구 '유일무이' 캡션 자리) */
 .hero-meaning.mooi-note { display: block; margin-top: clamp(14px, 2.2vw, 24px); }
@@ -674,7 +695,7 @@ html, body { overflow-x: clip; }
   .hero-text .status-chip { align-self: center; }
 }
 @media (max-width: 880px) { .hs-card { border-radius: 20px; } }
-@media (max-width: 760px) { .hs-card { width: auto; } .hv { width: 100%; } }
+@media (max-width: 760px) { .hs-card { width: auto; } .hs-art, .hv { width: 100%; } }
 
 /* ───────── 한눈에 보는 구성(content/compose.json) ───────── */
 .compose-notice { font-size: .875rem; color: var(--mute-text); margin: 0; }

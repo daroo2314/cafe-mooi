@@ -38,21 +38,25 @@ export function HeroStory() {
               />
             ))}
           </div>
-          {/* 12/19 장이사님 지시: mooi 의 뜻('유일무이')를 건물 스케치 왼쪽 위 빈 하늘로 올리고, 아래 캡션 자리에는 무이 캐릭터 안내를 둔다.
-              타이포는 그림과 겹치지 않게 .hs-art 기준 절대 배치(globals.css .hs-typo). */}
+          {/* 12/19 장이사님 피드백·스케치(v2): '카페 mooi'는 건물 위 하늘 공간에 크고 굵게(마스트헤드처럼),
+              그 아래 작은 'mooi · 唯一無二'는 왼쪽 하늘에 작게 둔다. 그림과 겹치지 않게 .hs-art 기준 절대 배치(globals.css .hs-typo). */}
           <div className="hs-typo">
-            <span className="hs-kicker">카페 mooi</span>
-            <span className="hs-word" aria-label="mooi, 유일무이">
-              <span aria-hidden="true">mooi <span className="hs-sep">·</span> 唯一無二</span>
-            </span>
-            <span className="hs-rule" aria-hidden="true" />
-            <span className="hs-line"><span className="hs-brand">유·일·무·이</span> 세상에 하나밖에 없는, <span className="hs-tail">우리만의 자리</span></span>
+            <span className="hs-title">카페 mooi</span>
+            <span className="hs-word" aria-hidden="true">mooi <span className="hs-sep">·</span> 唯一無二</span>
           </div>
         </div>
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: ".hero-story .hv-s4{opacity:1}" }} />
         </noscript>
       </div>
+      {/* 12/19 장이사님 피드백(v2): '유일무이' 설명글은 건물 바로 아래(무이 안내 위)로 내리고, 왼쪽에서 오른쪽으로 스르륵 나타난다 */}
+      <p className="hs-meaning">
+        <span className="hsm-brand">
+          <span aria-hidden="true">유·일·무·이</span>
+          <span className="sr-only">유일무이</span>
+        </span>
+        <span className="hsm-text">세상에 하나밖에 없는, 우리만의 자리</span>
+      </p>
       {/* 무이 캐릭터 안내: 고양이 카페로 오해하지 않도록 첫 화면 캡션 자리에 둔다 */}
       <figcaption className="hero-meaning mooi-note">
         <p className="mn-text">
