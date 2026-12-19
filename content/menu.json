@@ -24,6 +24,11 @@
       "id": "soup",
       "name": "수프",
       "order": 5
+    },
+    {
+      "id": "dessert",
+      "name": "디저트",
+      "order": 6
     }
   ],
   "items": [
@@ -355,6 +360,36 @@
       "price": null,
       "imageId": null,
       "thumbnail": "menu/soup/clam-chowder.jpg",
+      "confirmed": true
+    },
+    {
+      "id": "dessert-01",
+      "categoryId": "dessert",
+      "name": "치즈케이크",
+      "description": "크림치즈를 듬뿍 넣어 부드럽게 구운 치즈케이크입니다. 고소하고 꾸덕한 맛이 드립 커피 한 잔과 잘 어울립니다.",
+      "price": null,
+      "imageId": null,
+      "thumbnail": "menu/dessert/cheesecake.jpg",
+      "confirmed": true
+    },
+    {
+      "id": "dessert-02",
+      "categoryId": "dessert",
+      "name": "에그타르트",
+      "description": "바삭한 페이스트리 위에 달걀과 크림으로 만든 커스터드 필링을 채워 구운 타르트입니다. 겉은 바삭하고 속은 부드럽습니다.",
+      "price": null,
+      "imageId": null,
+      "thumbnail": "menu/dessert/egg-tart.jpg",
+      "confirmed": true
+    },
+    {
+      "id": "dessert-03",
+      "categoryId": "dessert",
+      "name": "시즌 타르트",
+      "description": "제철 과일을 바삭한 타르트지 위에 올린 타르트입니다. 계절마다 다른 과일의 맛과 향을 그대로 즐길 수 있습니다.",
+      "price": null,
+      "imageId": null,
+      "thumbnail": "menu/dessert/season-tart.jpg",
       "confirmed": true
     }
   ],

@@ -22,6 +22,7 @@ export default function HomePage() {
   const site = getSite();
   const coffee = getCoffee();
   const menuItems = getMenu().items;
+  const menuCount = menuItems.filter((i) => i.confirmed && i.name).length;
   const signature = SIGNATURE_IDS.map((id) => menuItems.find((i) => i.id === id)!).filter(Boolean);
   const notices = getNotices().items.filter((n) => n.published).sort((a, b) => Number(b.pinned) - Number(a.pinned));
   return (
@@ -126,7 +127,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Link className="btn btn-ghost" href="/menu/">29종 전체 메뉴 보기</Link>
+          <Link className="btn btn-ghost" href="/menu/">{menuCount}종 전체 메뉴 보기</Link>
         </div>
       </section>
 

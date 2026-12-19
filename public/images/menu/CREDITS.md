@@ -59,3 +59,13 @@
 | `soup/mushroom-soup.jpg` | 수프 03 머쉬룸 수프 | Pexels | jahratreza | https://www.pexels.com/photo/39927557/ | 정확 |
 | `soup/tomato-soup.jpg` | 수프 04 토마토 수프 | Pexels | sacha-moreau-334685363 | https://www.pexels.com/photo/17302314/ | 정확 |
 | `soup/clam-chowder.jpg` | 수프 05 클램 차우더 | Pexels | nadin-sh-78971847 | https://www.pexels.com/photo/16357830/ | 유사 대체(새우·홍합 크림 차우더) |
+
+## 2026-12-19 디저트 카테고리 임시 샘플
+
+`/menu` 디저트 탭용 임시 샘플입니다. 실제 매장 디저트 사진이 오면 같은 파일명으로 덮어쓰면 됩니다. 모두 Pexels 무료 라이선스(https://www.pexels.com/license/)이며 가로 800px JPG로 변환했습니다.
+
+| 파일 | 메뉴명 | 출처 | 작가 | 원 페이지 URL | 매칭 |
+|---|---|---|---|---|---|
+| `dessert/cheesecake.jpg` | 디저트 01 치즈케이크 | Pexels | Markus Winkler | https://www.pexels.com/photo/gourmet-cheesecake-slice-on-wooden-table-31623306/ | 정확 |
+| `dessert/egg-tart.jpg` | 디저트 02 에그타르트 | Pexels | Regina Ferraz | https://www.pexels.com/photo/egg-tarts-on-a-ceramic-plate-6133403/ | 정확 |
+| `dessert/season-tart.jpg` | 디저트 03 시즌 타르트 | Pexels | Regina Ferraz | https://www.pexels.com/photo/whole-fruit-tart-on-wooden-board-4748359/ | 유사 대체(제철 과일 타르트) |
