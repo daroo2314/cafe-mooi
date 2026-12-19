@@ -18,6 +18,11 @@
     "email": { "value": "cafemooi.pt@gmail.com", "confirmed": true },
     "phone": { "value": "010-9861-2102", "confirmed": true }
   },
+  "channels": {
+    "naverBooking": { "url": null, "confirmed": false },
+    "kakaoChannel": { "url": null, "confirmed": false },
+    "formspreeId": { "value": null, "confirmed": false }
+  },
   "social": [
     { "id": "instagram", "label": "SNS", "url": null, "confirmed": false, "note": "곧 오픈 예정" }
   ],

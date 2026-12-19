@@ -8,11 +8,19 @@ export type Field<T = string> = {
   tentative?: boolean;
 };
 
+/** /inquiry 3트랙의 외부 채널. 주소·ID 가 비어 있으면 전화·메일로 동작한다. */
+export type SiteChannels = {
+  naverBooking: { url: string | null; confirmed: boolean };
+  kakaoChannel: { url: string | null; confirmed: boolean };
+  formspreeId: { value: string | null; confirmed: boolean };
+};
+
 export type Site = {
   brand: { nameKo: Field; nameReading: Field; tagline: Field; meaning: Field };
   status: { state: Field; banner: Field; openDate: Field };
   location: { address: Field; areaNote: Field };
   contact: { email: Field; phone: Field };
+  channels: SiteChannels;
   social: { id: string; label: string; url: string | null; confirmed: boolean; note?: string }[];
   inquiryPolicy: { id: string; label: string; value: string | null; confirmed: boolean }[];
 };
