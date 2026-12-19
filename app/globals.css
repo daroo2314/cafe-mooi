@@ -560,6 +560,56 @@ html, body { overflow-x: clip; }
 .hero-sketch[data-sketch="drawn"] .hero-meaning { transition: opacity .8s ease 3.2s, transform .8s ease 3.2s; }
 @media (prefers-reduced-motion: reduce) { .hero-sketch .hero-meaning { opacity: 1 !important; transform: none !important; } }
 
+/* ───────── 12/19 히어로 구도 재조정 ─────────
+   장이사님 지시: 고양이 카페로 오해받지 않도록
+   · '카페 mooi · 유일무이' 타이포그래피는 건물 스케치 왼쪽 위 빈 하늘로 올리고(겹침 없이 절대 배치)
+   · 그림 아래 캡션 자리에는 무이 캐릭터 안내를 둔다. */
+.hs-art { position: relative; }
+/* 카드(.hs-card)는 라이트=투명(히어로 피치), 다크=크림 #f7f1e8 이라 두 모드 모두 짙은 잉크를 쓴다(글자 대비 확보) */
+.hs-typo {
+  --hs-ink: var(--card-ink);
+  --hs-mute: color-mix(in srgb, var(--card-ink) 76%, transparent);
+  --hs-accent: #9c5430;
+  position: absolute;
+  left: 2.6%;
+  top: 15%;
+  width: 18%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--hs-ink);
+  pointer-events: none;
+  /* 옅은 구름 펜선 위에서도 글자가 또렷하게 */
+  text-shadow: 0 0 5px #fbf5ee, 0 0 2px #fbf5ee;
+}
+.hs-kicker { font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 400; font-size: clamp(.72rem, 1.15vw, .98rem); line-height: 1.25; letter-spacing: .16em; white-space: nowrap; }
+.hs-word { margin-top: .5em; font-family: "MaruBuri", "Noto Serif KR", serif; font-size: clamp(.5rem, .8vw, .7rem); line-height: 1.3; letter-spacing: .1em; color: var(--hs-accent); white-space: nowrap; }
+.hs-sep { opacity: .55; margin: 0 .08em; }
+.hs-rule { width: clamp(18px, 2.5vw, 30px); height: 1px; margin: .62em 0 .55em; background: currentColor; opacity: .34; }
+.hs-line { font-size: clamp(.5rem, .78vw, .66rem); font-weight: 300; line-height: 1.62; letter-spacing: .015em; color: var(--hs-mute); word-break: keep-all; }
+.hs-line .hs-brand { font-weight: 500; color: var(--hs-ink); letter-spacing: .04em; white-space: nowrap; }
+.hs-line .hs-tail { white-space: nowrap; }
+@media (max-width: 340px) { .hs-line .hs-tail { white-space: normal; } }
+/* 등장: 순차 디졸브 + 미세 상승 + 자간이 넓었다가 제자리로. 동작 줄이기면 정지 */
+@media (prefers-reduced-motion: no-preference) {
+  .hs-typo > * { opacity: 0; animation: hs-in 1s cubic-bezier(.22, .75, .22, 1) both; }
+  .hs-kicker { animation-delay: .2s; }
+  .hs-word { animation: hs-in 1s cubic-bezier(.22, .75, .22, 1) .55s both, hs-breath 6s ease-in-out 1.8s infinite alternate; }
+  .hs-rule { animation-delay: .9s; animation-name: hs-rule-in; }
+  .hs-line { animation-delay: 1.05s; animation-duration: 1.15s; }
+}
+@keyframes hs-in { 0% { opacity: 0; transform: translateY(7px); letter-spacing: .34em; } 100% { opacity: 1; transform: none; } }
+@keyframes hs-rule-in { 0% { opacity: 0; transform: scaleX(.2); transform-origin: left center; } 100% { opacity: .34; transform: none; transform-origin: left center; } }
+@keyframes hs-breath { 0% { letter-spacing: .1em; } 100% { letter-spacing: .135em; } }
+
+/* 무이 캐릭터 안내 캡션(구 '유일무이' 캡션 자리) */
+.hero-meaning.mooi-note { display: block; margin-top: clamp(14px, 2.2vw, 24px); }
+.hero-meaning.mooi-note::before { display: block; margin: 0 auto 15px; width: 40px; opacity: .42; }
+.mn-text { margin: 0 auto; max-width: 36em; font-size: clamp(.875rem, 1.05vw, .96875rem); font-weight: 300; line-height: 1.9; letter-spacing: .02em; color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+.mn-name { font-weight: 500; color: var(--ink); letter-spacing: .04em; }
+
 /* 감성 본문(.lead) 다듬기(12/13 장이사님 요청: 더 작고 얇고 세련되게)
    서체 역할 규칙은 유지(본문 = Pretendard). 굵기를 ExtraLight~Light 사이로 낮추고, 크기를 줄이고, 자간·행간을 넓혀 펜화 톤에 맞춘다. */
 .lead, .hero-lead, .page-head .lead {

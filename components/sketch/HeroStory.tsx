@@ -16,37 +16,49 @@ export function HeroStory() {
   return (
     <HeroLoop className="hero-story">
       <div className="hs-card">
-        <div
-          className="hv"
-          role="img"
-          aria-label="카페 mooi 외관 앞에서 대표가 고양이를 쓰다듬고 안아 올려 함께 들어가는 펜 스케치"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hv-bg" src={asset("/hero/bg.webp")} width={1000} height={1095} alt="" fetchPriority="high" />
-          {SCENES.map((name) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={name}
-              className={`hv-scene hv-${name.replace("scene", "s")}`}
-              src={asset(`/hero/${name}.webp`)}
-              width={1000}
-              height={1095}
-              alt=""
-              decoding="async"
-              {...(name === "scene1" ? { fetchPriority: "high" as const } : {})}
-            />
-          ))}
+        <div className="hs-art">
+          <div
+            className="hv"
+            role="img"
+            aria-label="카페 mooi 외관 앞에서 대표가 고양이를 쓰다듬고 안아 올려 함께 들어가는 펜 스케치"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hv-bg" src={asset("/hero/bg.webp")} width={1000} height={1095} alt="" fetchPriority="high" />
+            {SCENES.map((name) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={name}
+                className={`hv-scene hv-${name.replace("scene", "s")}`}
+                src={asset(`/hero/${name}.webp`)}
+                width={1000}
+                height={1095}
+                alt=""
+                decoding="async"
+                {...(name === "scene1" ? { fetchPriority: "high" as const } : {})}
+              />
+            ))}
+          </div>
+          {/* 12/19 장이사님 지시: mooi 의 뜻('유일무이')를 건물 스케치 왼쪽 위 빈 하늘로 올리고, 아래 캡션 자리에는 무이 캐릭터 안내를 둔다.
+              타이포는 그림과 겹치지 않게 .hs-art 기준 절대 배치(globals.css .hs-typo). */}
+          <div className="hs-typo">
+            <span className="hs-kicker">카페 mooi</span>
+            <span className="hs-word" aria-label="mooi, 유일무이">
+              <span aria-hidden="true">mooi <span className="hs-sep">·</span> 唯一無二</span>
+            </span>
+            <span className="hs-rule" aria-hidden="true" />
+            <span className="hs-line"><span className="hs-brand">유·일·무·이</span> 세상에 하나밖에 없는, <span className="hs-tail">우리만의 자리</span></span>
+          </div>
         </div>
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: ".hero-story .hv-s4{opacity:1}" }} />
         </noscript>
       </div>
-      {/* mooi 의 뜻: '유일무이'는 확정 정보(site.json), 아래 한 줄 카피는 샘플 문구(확정 전) */}
-      <figcaption className="hero-meaning">
-        <span className="hm-name">카페 mooi</span>
-        <span className="hm-word">mooi <span className="hm-sep" aria-hidden="true">·</span> 唯一無二</span>
-        <span className="hm-line"><span className="hm-brand">유·일·무·이</span> 세상에 하나밖에 없는, 우리만의 자리</span>
-        <span className="sr-only">무이는 {site.brand.meaning.value}을 뜻합니다.</span>
+      {/* 무이 캐릭터 안내: 고양이 카페로 오해하지 않도록 첫 화면 캡션 자리에 둔다 */}
+      <figcaption className="hero-meaning mooi-note">
+        <p className="mn-text">
+          홈페이지에 등장하는 고양이 <strong className="mn-name">무이</strong>는 카페 mooi의 캐릭터로,<br className="br-wide" /> 실제로 카페에서 만날 수는 없습니다.
+        </p>
+        <span className="sr-only">{site.brand.nameKo.value}의 이름은 {site.brand.meaning.value}에서 왔습니다.</span>
       </figcaption>
     </HeroLoop>
   );
