@@ -60,7 +60,7 @@ export function HeroStory() {
       {/* 무이 캐릭터 안내: 고양이 카페로 오해하지 않도록 첫 화면 캡션 자리에 둔다 */}
       <figcaption className="hero-meaning mooi-note">
         <p className="mn-text">
-          홈페이지에 등장하는 고양이 <strong className="mn-name">무이</strong>는 카페 mooi의 캐릭터로,<br className="br-wide" /> 실제로 카페에서 만날 수는 없습니다.
+          홈페이지에 등장하는 고양이 <strong className="mn-name">무이</strong>는 카페 mooi의 캐릭터로,<br className="br-wide" /> 실제로 카페에서는 만날 수 없답니다.
         </p>
         <span className="sr-only">{site.brand.nameKo.value}의 이름은 {site.brand.meaning.value}에서 왔습니다.</span>
       </figcaption>
