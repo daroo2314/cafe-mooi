@@ -11,7 +11,7 @@ type Props = {
 
 type Status = { kind: "idle" | "sending" | "ok" | "error"; text: string };
 
-const CATEGORIES = ["대관 문의", "가맹·제휴", "일반 문의"] as const;
+const CATEGORIES = ["일반 문의", "대관 문의", "가맹·제휴"] as const;
 
 export function InquiryForm({ formspreeId, email }: Props) {
   const [status, setStatus] = useState<Status>({ kind: "idle", text: "" });
@@ -20,7 +20,7 @@ export function InquiryForm({ formspreeId, email }: Props) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const category = String(data.get("category") ?? CATEGORIES[2]);
+    const category = String(data.get("category") ?? CATEGORIES[0]);
     const name = String(data.get("name") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
@@ -60,19 +60,16 @@ export function InquiryForm({ formspreeId, email }: Props) {
 
   return (
     <form className="inq-form" onSubmit={handleSubmit} noValidate={false}>
-      <div className="inq-field">
-        <span className="inq-label" id="inq-category-label">
-          문의 구분<span className="req">*</span>
+      <label className="inq-field">
+        <span className="inq-label">문의 구분<span className="req">*</span></span>
+        <span className="inq-select-wrap">
+          <select className="inq-input inq-select" name="category" defaultValue={CATEGORIES[0]} required>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
         </span>
-        <div className="inq-chips" role="radiogroup" aria-labelledby="inq-category-label">
-          {CATEGORIES.map((c) => (
-            <label className="inq-chip" key={c}>
-              <input type="radio" name="category" value={c} defaultChecked={c === "일반 문의"} required />
-              <span>{c}</span>
-            </label>
-          ))}
-        </div>
-      </div>
+      </label>
 
       <div className="inq-row">
         <label className="inq-field">
