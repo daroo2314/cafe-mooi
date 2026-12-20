@@ -88,3 +88,21 @@
 .brand-sub-item .story-logo { margin-top: clamp(16px, 3vw, 36px); }
 @media (max-width: 760px) { .brand-sub-grid { grid-template-columns: 1fr; gap: 56px; } }
 :root[data-theme="dark"] .cat-story .eyebrow { color: inherit; }
+
+/* 대표·셰프 소개: 푸터 바로 위, 종이(#F6F1E7) 바탕 위 어반스케치 초상화와 소개글.
+   라이트: 섹션 바탕을 스케치 종이색(#F6F1E7)과 같게 두어 그림 가장자리가 경계 없이 어우러진다.
+   다크: 섹션 바탕은 페이지의 어두운 톤 그대로, 초상화만 라운드 크림 종이 카드 위에 원본 색 그대로 올린다. */
+.people-story { background: #f6f1e7; color: #2b2926; }
+.people-story .eyebrow { color: #6b6256; }
+:root[data-theme="dark"] .people-story { background: transparent; color: inherit; }
+:root[data-theme="dark"] .people-story .eyebrow { color: inherit; }
+.people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); max-width: 920px; margin: 0 auto; align-items: start; }
+.person { min-width: 0; text-align: center; }
+.person-photo { width: min(100%, 360px); margin: 0 auto; padding: 0; border: 0; background: transparent; }
+.person-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+:root[data-theme="dark"] .person-photo { background: #f6f1e7; border-radius: 24px; overflow: hidden; }
+.person-name { margin: clamp(14px, 2vw, 22px) 0 0; font-size: clamp(1.35rem, 2.2vw, 1.65rem); letter-spacing: .04em; }
+.person-role { margin: 4px 0 16px; font-family: "Pretendard", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .22em; color: #6b6256; }
+:root[data-theme="dark"] .person-role { color: inherit; }
+.person-bio { max-width: 30em; margin: 0 auto; font-size: clamp(1rem, 1.4vw, 1.0625rem); font-weight: 300; line-height: 1.9; color: inherit; }
+@media (max-width: 760px) { .people-grid { grid-template-columns: 1fr; gap: 56px; } }

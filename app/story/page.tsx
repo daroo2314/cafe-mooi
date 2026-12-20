@@ -63,6 +63,28 @@ export default function StoryPage() {
           ))}
         </div>
       </section>
+
+      <section className="section people-story">
+        <div className="wrap">
+          <div className="center">
+            <p className="eyebrow">{story.people.eyebrow}</p>
+            <h2 className="display">{story.people.title}</h2>
+          </div>
+          <div className="people-grid">
+            {story.people.members.map((m) => (
+              <article key={m.name} className="person">
+                <figure className="person-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(m.image)} alt={m.alt} width={864} height={1152} loading="lazy" decoding="async" />
+                </figure>
+                <h3 className="person-name">{m.name}</h3>
+                <p className="person-role">{m.role}</p>
+                <p className="person-bio">{m.bio}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

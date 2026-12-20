@@ -20,5 +20,10 @@ export type Story = {
   name: { text: string };
   story: { title: string; paragraphs: string[] };
   cat: { title: string; alt: string; paragraphs: string[] };
+  people: {
+    eyebrow: string;
+    title: string;
+    members: { name: string; role: string; image: string; alt: string; bio: string }[];
+  };
 };
 export const getStory = (): Story => readJson<Story>("story");
