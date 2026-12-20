@@ -20,7 +20,7 @@
   },
   "channels": {
     "naverBooking": { "url": null, "confirmed": false },
-    "kakaoChannel": { "url": null, "confirmed": false },
+    "kakaoChannel": { "url": "https://pf.kakao.com/_xbHWDX/chat", "confirmed": true },
     "formspreeId": { "value": null, "confirmed": false }
   },
   "social": [
