@@ -48,8 +48,8 @@
 | `main/golbaengi-cream-pasta.jpg` | 메인 02 골뱅이 크림 파스타 | Pexels | shameel-mukkath-3421394 | https://www.pexels.com/photo/9499518/ | 유사 대체(크림 해산물 파스타) |
 | `main/seafood-tomato-pasta.jpg` | 메인 03 토마토 해물 파스타 | Pexels | nadin-sh | https://www.pexels.com/photo/10895785/ | 정확(오븐 모차렐라 없음) |
 | `main/eggplant-lasagna.jpg` | 메인 04 가지 라자냐 | Pexels | aleyna-yetkin-2161263848 | https://www.pexels.com/photo/37679128/ | 정확 |
-| `main/honey-black-cod.jpg` | 메인 05 꿀 은대구 | Pexels | stephen-leonardi | https://www.pexels.com/photo/18354018/ | 유사 대체(구운 생선 필레) |
-| `main/eggs-benedict.jpg` | 메인 06 에그 베네딕트 | Pexels | alena-evseenko | https://www.pexels.com/photo/38279729/ | 정확 |
+| `main/honey-black-cod.jpg` | 메인 05 꿀 은대구 | Pexels | stephen-leonardi | https://www.pexels.com/photo/18354018/ | 유사 대체(구운 생선 필레) → **2026-12-20 매장 실사로 교체** |
+| `main/eggs-benedict.jpg` | 메인 06 에그 베네딕트 | Pexels | alena-evseenko | https://www.pexels.com/photo/38279729/ | 정확 → **2026-12-20 매장 실사로 교체** |
 | `main/omelette.jpg` | 메인 07 오믈렛 | Pexels | serdargoksu | https://www.pexels.com/photo/26161037/ | 정확 |
 | `main/vongole-pasta.jpg` | 메인 08 봉골레 파스타 | Pexels | nadin-sh | https://www.pexels.com/photo/17243892/ | 정확 |
 | `main/salmon-noodle-gratin.jpg` | 메인 09 연어 누들 그라탕 | Pexels | shameel-mukkath-3421394 | https://www.pexels.com/photo/5175574/ | 유사 대체(연어 크림 파스타, 그라탕 아님) |
@@ -69,3 +69,12 @@
 | `dessert/cheesecake.jpg` | 디저트 01 치즈케이크 | Pexels | Markus Winkler | https://www.pexels.com/photo/gourmet-cheesecake-slice-on-wooden-table-31623306/ | 정확 |
 | `dessert/egg-tart.jpg` | 디저트 02 에그타르트 | Pexels | Regina Ferraz | https://www.pexels.com/photo/egg-tarts-on-a-ceramic-plate-6133403/ | 정확 |
 | `dessert/season-tart.jpg` | 디저트 03 시즌 타르트 | Pexels | Regina Ferraz | https://www.pexels.com/photo/whole-fruit-tart-on-wooden-board-4748359/ | 유사 대체(제철 과일 타르트) |
+
+## 2026-12-20 메뉴 실사 사진 교체 (꿀 은대구·에그 베네딕트)
+
+아래 두 파일은 임시 샘플(Pexels)을 실제 매장 메뉴 사진으로 덮어쓴 것입니다. 출처는 매장 직접 촬영(카페 mooi 측 제공, 2026-12-20 수신)이며 외부 라이선스 사진이 아닙니다. 위 표의 Pexels 행은 기록용으로 남겨 둡니다.
+
+| 파일 | 메뉴명 | 출처 | 변환 |
+|---|---|---|---|
+| `main/honey-black-cod.jpg` | 메인 05 꿀 은대구 | 매장 실사(직접 촬영) | Display P3 → sRGB, 긴 변 1200px(1200×900) JPEG |
+| `main/eggs-benedict.jpg` | 메인 06 에그 베네딕트 | 매장 실사(직접 촬영) | Display P3 → sRGB, 긴 변 1200px(900×1200) JPEG |
