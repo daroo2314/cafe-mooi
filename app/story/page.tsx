@@ -72,13 +72,12 @@ export default function StoryPage() {
           </div>
           <div className="people-grid">
             {story.people.members.map((m) => (
-              <article key={m.name} className="person">
+              <article key={m.id} className="person">
                 <figure className="person-photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset(m.image)} alt={m.alt} width={864} height={1152} loading="lazy" decoding="async" />
                 </figure>
-                <h3 className="person-name">{m.name}</h3>
-                <p className="person-role">{m.role}</p>
+                <h3 className="person-role">{m.role}</h3>
                 <p className="person-bio">{m.bio}</p>
               </article>
             ))}

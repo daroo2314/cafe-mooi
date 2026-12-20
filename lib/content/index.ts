@@ -23,7 +23,7 @@ export type Story = {
   people: {
     eyebrow: string;
     title: string;
-    members: { name: string; role: string; image: string; alt: string; bio: string }[];
+    members: { id: string; role: string; image: string; alt: string; bio: string }[];
   };
 };
 export const getStory = (): Story => readJson<Story>("story");

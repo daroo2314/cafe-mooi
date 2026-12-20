@@ -101,8 +101,8 @@
 .person-photo { width: min(100%, 360px); margin: 0 auto; padding: 0; border: 0; background: transparent; }
 .person-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
 :root[data-theme="dark"] .person-photo { background: #f6f1e7; border-radius: 24px; overflow: hidden; }
-.person-name { margin: clamp(14px, 2vw, 22px) 0 0; font-size: clamp(1.35rem, 2.2vw, 1.65rem); letter-spacing: .04em; }
-.person-role { margin: 4px 0 16px; font-family: "Pretendard", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .22em; color: #6b6256; }
-:root[data-theme="dark"] .person-role { color: inherit; }
+/* 초상화 아래 메인 라벨(CEO · CHEF): 기존 작은 직함(12.48px)에서 20px(모바일)~24px(PC)로 키워 이름 자리를 대신한다.
+   마루 부리 Regular, 자간 .18em(가운데 정렬 시 끝자락 여백은 text-indent로 상쇄), 색은 섹션 글자색(라이트 #2b2926 / 다크 밝은 잉크) 그대로 */
+.person-role { margin: clamp(16px, 2.2vw, 24px) 0 clamp(14px, 1.6vw, 18px); font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 400; line-height: 1.25; letter-spacing: .18em; text-indent: .18em; color: inherit; }
 .person-bio { max-width: 30em; margin: 0 auto; font-size: clamp(1rem, 1.4vw, 1.0625rem); font-weight: 300; line-height: 1.9; color: inherit; }
 @media (max-width: 760px) { .people-grid { grid-template-columns: 1fr; gap: 56px; } }
