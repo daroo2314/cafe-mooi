@@ -75,7 +75,7 @@ export default function StoryPage() {
               <article key={m.id} className="person">
                 <figure className="person-photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(m.image)} alt={m.alt} width={864} height={1152} loading="lazy" decoding="async" />
+                  <img src={asset(m.image)} alt={m.alt} width={864} height={910} loading="lazy" decoding="async" />
                 </figure>
                 <h3 className="person-role">{m.role}</h3>
                 <p className="person-bio">{m.bio}</p>
