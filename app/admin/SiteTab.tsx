@@ -81,7 +81,7 @@ export function SiteTab({ site, onChange }: Props) {
         <h2 className="adm-section-title">연락처</h2>
         <p className="adm-hint">전화번호는 매장 대표 번호만 넣어 주세요. 비워 두면 &lsquo;개통 후 추가&rsquo;로 표시됩니다.</p>
         <div className="adm-grid2">
-          <FieldEditor label="이메일 (email)" field={site.contact.email} onChange={(f) => setContact({ email: f })} placeholder="예: cafemooi.pt@gmail.com" type="email" />
+          <FieldEditor label="이메일 (email)" field={site.contact.email} onChange={(f) => setContact({ email: f })} placeholder="예: cafemooi02@gmail.com" type="email" />
           <FieldEditor label="전화 (phone)" field={site.contact.phone} onChange={(f) => setContact({ phone: f })} placeholder="예: 031-000-0000" type="tel" />
         </div>
       </section>

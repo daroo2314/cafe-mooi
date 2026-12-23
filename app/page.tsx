@@ -61,8 +61,8 @@ export default function HomePage() {
       <section className="section band-white">
         <div className="wrap center narrow">
           <p className="eyebrow">Meaning of mooi</p>
-          <h2 className="display">하나밖에 없는, 무이</h2>
-          <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>에서 온 이름입니다.<br className="br-wide" /> 커피 한 잔, 음식 한 접시도 특별하게 만듭니다.</p>
+          <h2 className="display">하나밖에 없는, mooi</h2>
+          <p className="lead">카페 mooi는 커피 한 잔, 음식 한 접시도 특별하게 만듭니다.</p>
           <Link className="text-link" href="/story/">브랜드 스토리 읽기</Link>
           <IconStrip />
         </div>

@@ -22,17 +22,17 @@ export default function StoryPage() {
         <div className="wrap">
           <div className="brand-sub-grid">
             <article className="brand-sub-item">
-              <h2 className="display">이름의 뜻</h2>
-              <p className="lead">{story.name.text}</p>
-              <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
-            </article>
-            <article className="brand-sub-item">
               <h2 className="display">로고</h2>
               <p className="story-logo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={asset("/images/story/story-logo.webp")} alt="카페 mooi" width={503} height={252} decoding="async" />
               </p>
               <p className="lead logo-line">지붕을 닮은 선 위로 올리브 가지가 뻗어 나가는 모양이 카페 mooi의 로고입니다.</p>
+            </article>
+            <article className="brand-sub-item">
+              <h2 className="display">이름의 뜻</h2>
+              <p className="lead">{story.name.text}</p>
+              <WindowCat alt="무이 캐릭터 로고. 진주 목걸이를 한 검은 고양이와 mooi 글자" />
             </article>
           </div>
         </div>
