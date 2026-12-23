@@ -10,7 +10,7 @@ export function generateMetadata(): Metadata {
   const site = getSite();
   return {
     title: { default: `${site.brand.nameKo.value} (${site.brand.nameReading.value}) · ${site.brand.tagline.value}`, template: `%s · ${site.brand.nameKo.value}` },
-    description: "평택 고덕동 카페 mooi. 브루잉 드립 커피와 유기농·저당 브런치를 준비합니다. 2027년 1월 초 오픈 예정.",
+    description: "평택 고덕동 카페 mooi. 브루잉 드립 커피와 설탕을 줄인 유럽·지중해식 브런치를 준비합니다. 2027년 1월 초 오픈 예정.",
   };
 }
 
