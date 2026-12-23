@@ -33,21 +33,21 @@ export default function HomePage() {
           <div className="hero-text">
             <h1 className="hero-title">
               <span className="sr-only">{site.brand.nameKo.value}({site.brand.nameReading.value}) {site.brand.tagline.value}</span>
-              {/* 공식 로고 cafe-mooi_cat3_en 원본 색·형태 그대로(여백만 자른 WebP). 다크 모드는 크림 카드 위 */}
+              {/* 공식 로고 mooi_logo.png 원본 색·형태 그대로(투명 여백만 자른 WebP). 다크 모드는 크림 카드 위 */}
               <span className="hero-logo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={asset("/brand/hero-logo-840.webp")}
-                  srcSet={`${asset("/brand/hero-logo-600.webp")} 600w, ${asset("/brand/hero-logo-840.webp")} 840w`}
+                  src={asset("/brand/hero-logo-official-840.webp")}
+                  srcSet={`${asset("/brand/hero-logo-official-600.webp")} 600w, ${asset("/brand/hero-logo-official-840.webp")} 840w`}
                   sizes="(max-width: 880px) 300px, 420px"
-                  width={1295}
-                  height={792}
+                  width={1322}
+                  height={883}
                   alt=""
                   decoding="async"
                 />
               </span>
             </h1>
-            <p className="hero-lead">카페 mooi는 평택 고덕동에 문을 여는<br className="br-wide" /> 브런치 &amp; 다이닝 카페입니다.</p>
+            <p className="hero-lead">카페 mooi는 평택 고덕동에 위치한<br className="br-wide" /> 고품격 드립커피 &amp; 브런치 카페입니다</p>
             <div className="btn-row">
               <Link className="btn" href="/story/">브랜드 스토리</Link>
               <Link className="btn btn-ghost" href="/visit/">매장 안내</Link>
@@ -62,7 +62,7 @@ export default function HomePage() {
         <div className="wrap center narrow">
           <p className="eyebrow">Meaning of mooi</p>
           <h2 className="display">하나밖에 없는, 무이</h2>
-          <p className="lead">‘<strong>유일무이</strong>’에서 이름을 따왔습니다.<br className="br-wide" /> 평택 고덕에서 맛볼 수 있는 한 잔과 한 끼를 제대로 준비합니다.</p>
+          <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>에서 온 이름입니다.<br className="br-wide" /> 커피 한 잔, 음식 한 접시도 특별하게 만듭니다.</p>
           <Link className="text-link" href="/story/">브랜드 스토리 읽기</Link>
           <IconStrip />
         </div>
@@ -87,7 +87,7 @@ export default function HomePage() {
             <div className="coffee-copy">
               <h3>바리스타의 손길을 그대로 내린 드립</h3>
               <div className="rule" aria-hidden="true" />
-              <p className="lead">브루잉 머신으로 온도·물줄기·추출 시간을 일정하게 맞춥니다. 누가 내려도 흔들리지 않는, 깔끔한 드립 커피를 냅니다.</p>
+              <p className="lead">mooi의 브루잉 머신은 온도·물줄기·추출시간을 일정하게 맞추어 누가 내려도 흔들리지 않는 깔끔한 드립커피를 냅니다.</p>
             </div>
             <BrewCycle />
           </div>

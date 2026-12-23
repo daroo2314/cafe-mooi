@@ -224,7 +224,7 @@ img, svg { max-width: 100%; }
 @media (forced-colors: active) { .wordmark-en { background: CanvasText; } }
 /* 공식 로고 이미지(원본 색·형태 그대로, 늘이기·필터 없음). 다크 모드는 크림 카드 위(라이트에서는 카드가 투명) */
 .hero-logo { --lp: clamp(16px, 3vw, 28px); display: block; box-sizing: content-box; width: min(294px, 61.6%); max-width: calc(100% - 2 * var(--lp)); margin-inline: auto; padding: var(--lp); background: var(--card-bg); border-radius: 28px; }
-.hero-logo img { display: block; width: 100%; height: auto; aspect-ratio: 1295 / 792; }
+.hero-logo img { display: block; width: 100%; height: auto; aspect-ratio: 1322 / 883; }
 @media (max-width: 880px) {
   .hero-text .status-chip { margin-bottom: 20px; }
   .hero-title { margin-bottom: 24px; }
