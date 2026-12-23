@@ -7,7 +7,7 @@ export function LogoHorizontal({ title, ...props }: SVGProps<SVGSVGElement> & { 
     <svg
       viewBox="99.689 579.425 700.622 215.257"
       role="img"
-      aria-label={title ?? "카페 무이 Cafe 무이 Drip Coffee & Brunch"}
+      aria-label={title ?? "카페 mooi Drip Coffee & Brunch"}
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >

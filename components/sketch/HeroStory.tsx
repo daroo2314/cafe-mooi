@@ -55,12 +55,11 @@ export function HeroStory() {
           <span aria-hidden="true">유·일·무·이</span>
           <span className="sr-only">유일무이</span>
         </span>
-        <span className="hsm-text">세상에 하나밖에 없는, 우리만의 자리</span>
       </p>
       {/* 무이 캐릭터 안내: 고양이 카페로 오해하지 않도록 첫 화면 캡션 자리에 둔다 */}
       <figcaption className="hero-meaning mooi-note">
         <p className="mn-text">
-          홈페이지에 등장하는 고양이 <strong className="mn-name">무이</strong>는 카페 mooi의 캐릭터로,<br className="br-wide" /> 실제로 카페에서는 만날 수 없답니다.
+          그림 속 검은 고양이 <strong className="mn-name">무이</strong>는 카페 mooi의 캐릭터예요.<br className="br-wide" /> 매장에는 실제로 없습니다.
         </p>
         <span className="sr-only">{site.brand.nameKo.value}의 이름은 {site.brand.meaning.value}에서 왔습니다.</span>
       </figcaption>

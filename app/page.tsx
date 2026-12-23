@@ -47,7 +47,7 @@ export default function HomePage() {
                 />
               </span>
             </h1>
-            <p className="hero-lead">cafe mooi는 평택 고덕동에 위치한<br className="br-wide" /> 고품격 브런치 &amp; 다이닝 카페입니다.</p>
+            <p className="hero-lead">카페 mooi는 평택 고덕동에 문을 여는<br className="br-wide" /> 브런치 &amp; 다이닝 카페입니다.</p>
             <div className="btn-row">
               <Link className="btn" href="/story/">브랜드 스토리</Link>
               <Link className="btn btn-ghost" href="/visit/">매장 안내</Link>
@@ -62,7 +62,7 @@ export default function HomePage() {
         <div className="wrap center narrow">
           <p className="eyebrow">Meaning of mooi</p>
           <h2 className="display">하나밖에 없는, 무이</h2>
-          <p className="lead">무이는 <strong>{site.brand.meaning.value}</strong>에서 온 이름입니다.<br className="br-wide" /> 커피 한 잔, 음식 한 접시도 특별하게 만듭니다.</p>
+          <p className="lead">‘<strong>유일무이</strong>’에서 이름을 따왔습니다.<br className="br-wide" /> 평택 고덕에서 맛볼 수 있는 한 잔과 한 끼를 제대로 준비합니다.</p>
           <Link className="text-link" href="/story/">브랜드 스토리 읽기</Link>
           <IconStrip />
         </div>
@@ -85,9 +85,9 @@ export default function HomePage() {
           <div className="coffee-story">
             <GrinderSketch />
             <div className="coffee-copy">
-              <h3>최고의 바리스타가 내린 한 잔을, 그대로</h3>
+              <h3>바리스타의 손길을 그대로 내린 드립</h3>
               <div className="rule" aria-hidden="true" />
-              <p className="lead">세계 최고 수준의 브루잉 머신이 구현한 가장 이상적인 드립의 밸런스. 첫 향이 올라오는 순간부터 마지막 한 모금까지, mooi에서 만나실 수 있습니다.</p>
+              <p className="lead">브루잉 머신으로 온도·물줄기·추출 시간을 일정하게 맞춥니다. 누가 내려도 흔들리지 않는, 깔끔한 드립 커피를 냅니다.</p>
             </div>
             <BrewCycle />
           </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
             <div className="db-brunch">
               <Photo id="brunch" frame="circle" shape="roll" />
               <h3>내 아이가 먹는다는 마음으로 차린 한 접시</h3>
-              <p className="muted">카페 mooi의 모든 요리는 유기농 식재료와 저칼로리·저당 레시피(설탕 대신 꿀과 대체당), 글루텐프리 쌀 파스타면을 기본으로 만듭니다.</p>
+              <p className="muted">카페 mooi의 모든 요리는 유기농 식재료와 저칼로리·저당 레시피(설탕 대신 꿀과 대체당), 글루텐프리 쌀 파스타면을 기본으로 씁니다.</p>
               <p className="db-sig-title">시그니처 6선</p>
             </div>
           </div>
@@ -138,8 +138,8 @@ export default function HomePage() {
       <section className="section band-peach slant space-after-glance">
         <div className="wrap center">
           <p className="eyebrow">Space</p>
-          <h2 className="display">햇살이 머무는 자리</h2>
-          <p className="lead narrow">오랜 나무결과 식물이 자리한 친환경 매장. 건강한 식사 곁에 둔 화분은 구매가 가능합니다.</p>
+          <h2 className="display">나무와 식물이 있는 매장</h2>
+          <p className="lead narrow">매장 안 화분은 따로 구매하실 수 있습니다.</p>
           <div className="space-single">
             <Photo id="interior" frame="arch" shape="toast" />
           </div>
@@ -157,7 +157,7 @@ export default function HomePage() {
             <div className="visit-copy">
               <p className="address">{site.location.address.value}</p>
               <p className="muted">{site.location.areaNote.value}</p>
-              <p className="muted">{site.status.state.value}입니다.</p>
+              <p className="muted">Coming soon · 2027년 1월 초 오픈 예정입니다.</p>
               <Link className="btn" href="/visit/">매장 안내 보기</Link>
             </div>
           </div>

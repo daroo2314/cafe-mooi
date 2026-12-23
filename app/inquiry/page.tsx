@@ -26,7 +26,7 @@ export default function InquiryPage() {
   return (
     <>
       <PageHead eyebrow="Inquiry" title="예약 · 주문 · 문의">
-        <p className="lead">매장 예약과 단체 주문은 바로 연결하고, 대관·가맹·일반 문의는 아래 양식으로 받습니다.</p>
+        <p className="lead">예약·단체 주문은 위 버튼으로, 일반·대관·가맹·제휴 문의는 아래 양식으로 남겨 주세요.</p>
       </PageHead>
 
       <section className="section band-white inquiry-section">
@@ -52,7 +52,7 @@ export default function InquiryPage() {
             <div className="center">
               <p className="eyebrow">Form</p>
               <h2 className="display inquiry-form-title">문의 남기기</h2>
-              <p className="muted inquiry-form-lead">대관·가맹·제휴·일반 문의를 아래 양식으로 보내실 수 있습니다.</p>
+              <p className="muted inquiry-form-lead">답변받으실 연락처와 내용을 남겨 주시면 확인 후 회신드립니다.</p>
             </div>
             <div className="inquiry-form-card">
               <InquiryForm

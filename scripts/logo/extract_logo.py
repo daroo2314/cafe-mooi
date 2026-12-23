@@ -72,5 +72,5 @@ export function {name}({{ title, ...props }}: SVGProps<SVGSVGElement> & {{ title
     print(name, round(w), "x", round(h), len(idx), "paths")
 
 # 0~26: 어닝형(가로) / 27~54: 후광패널형(검정 띠). 55~64는 시안 번호 라벨이라 제외.
-build("LogoHorizontal", list(range(0, 27)), "카페 무이 Cafe 무이 Drip Coffee & Brunch")
-build("LogoPanel", list(range(27, 55)), "카페 무이 Cafe 무이 Drip Coffee & Brunch")
+build("LogoHorizontal", list(range(0, 27)), "카페 mooi Drip Coffee & Brunch")
+build("LogoPanel", list(range(27, 55)), "카페 mooi Drip Coffee & Brunch")

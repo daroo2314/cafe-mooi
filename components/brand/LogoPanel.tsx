@@ -7,7 +7,7 @@ export function LogoPanel({ title, ...props }: SVGProps<SVGSVGElement> & { title
     <svg
       viewBox="200.078 127.105 500.202 250.105"
       role="img"
-      aria-label={title ?? "카페 무이 Cafe 무이 Drip Coffee & Brunch"}
+      aria-label={title ?? "카페 mooi Drip Coffee & Brunch"}
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >

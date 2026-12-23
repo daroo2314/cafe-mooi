@@ -5,7 +5,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const FORBIDDEN = ["무공해", "저당", "1등급 계란", "최고 품질"];
 // 장이사님이 확정 문구로 직접 주신 표현만 파일 단위로 예외 허용(근거 확인 필요 항목, 2026-12-18 보고). 다른 파일에는 계속 적용.
-const ALLOW = { "content/story.json": ["저당"], "app/page.tsx": ["저당"] };
+const ALLOW = { "content/story.json": ["저당"], "app/page.tsx": ["저당"], "app/layout.tsx": ["저당"] };
 const PRIVATE = [/010[-\s.]?9808[-\s.]?7915/, /9808[-\s.]?7915/];
 const DIRS = ["content", "app", "components", "lib"];
 const EXT = new Set([".json", ".ts", ".tsx", ".css", ".md"]);

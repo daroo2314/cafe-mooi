@@ -6,9 +6,9 @@
     "meaning": { "value": "유일무이(하나밖에 없는 특별함)", "confirmed": true }
   },
   "status": {
-    "state": { "value": "영업 중", "confirmed": true },
-    "banner": { "value": "평택 고덕동에 위치한 고품격 브런치 & 다이닝 카페", "confirmed": true },
-    "openDate": { "value": "12월 24일", "confirmed": true }
+    "state": { "value": "오픈 준비 중", "confirmed": true },
+    "banner": { "value": "평택 고덕동 브런치 · 드립 커피", "confirmed": true },
+    "openDate": { "value": "2027년 1월 초 예정", "confirmed": true }
   },
   "location": {
     "address": { "value": "경기도 평택시 함박산3길 14, 1층", "confirmed": true },

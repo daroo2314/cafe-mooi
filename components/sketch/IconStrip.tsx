@@ -11,7 +11,7 @@ import { Drip, Sandwich, Store, Lunchbox } from "./art.generated";
 const ITEMS = [
   { href: "/story/", label: "드립 커피", art: Drip },
   { href: "/menu/", label: "브런치", art: Sandwich },
-  { href: "/visit/", label: "고덕동 매장", art: Store },
+  { href: "/visit/", label: "매장 안내", art: Store },
   { href: "/inquiry/", label: "단체 도시락", art: Lunchbox },
 ];
 

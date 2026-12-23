@@ -15,8 +15,8 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-in">
-        <Link href="/" className="logo-link" aria-label="카페 무이 홈으로" onClick={() => setOpen(false)}>
-          <LogoHorizontal title="카페 무이 Cafe 무이 Drip Coffee & Brunch" />
+        <Link href="/" className="logo-link" aria-label="카페 mooi 홈으로" onClick={() => setOpen(false)}>
+          <LogoHorizontal title="카페 mooi Drip Coffee & Brunch" />
         </Link>
         <nav id="site-nav" className="nav" aria-label="주요 메뉴" data-open={open}>
           {NAV.map((n) => (

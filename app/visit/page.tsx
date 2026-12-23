@@ -15,7 +15,7 @@ export default function VisitPage() {
   return (
     <>
       <PageHead eyebrow="Visit" title="매장 안내">
-        <p className="lead">{site.location.address.value}에 자리하고 있습니다.</p>
+        <p className="lead">오시는 길과 오픈 일정, 매장 공간을 안내합니다.</p>
       </PageHead>
 
       <section className="section band-white">
@@ -71,8 +71,8 @@ export default function VisitPage() {
       <section className="section band-peach">
         <div className="wrap center">
           <p className="eyebrow">Space</p>
-          <h2 className="display">햇살이 머무는 자리</h2>
-          <p className="lead narrow">오랜 나무결과 식물이 자리한 친환경 매장. 건강한 식사 곁에 둔 화분은 구매가 가능합니다.</p>
+          <h2 className="display">나무와 식물이 있는 매장</h2>
+          <p className="lead narrow">나무결과 초록 식물로 채운 매장입니다. 테이블 곁에 둔 화분은 그대로 구매하실 수 있습니다.</p>
           <div className="space-single">
             <Photo id="interior" frame="arch" shape="toast" />
           </div>

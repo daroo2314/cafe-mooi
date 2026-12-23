@@ -13,7 +13,7 @@ export default function MenuPage() {
   return (
     <div className={items.length ? "menu-page" : undefined}>
       <PageHead eyebrow="Menu" title="메뉴 안내">
-        <p className="lead">{items.length === 0 ? "메뉴는 이곳에서 안내합니다." : `드립 커피와 브런치, 샌드위치·단체 도시락, 디저트까지 ${items.length}가지 메뉴를 담았습니다.`}</p>
+        <p className="lead">{items.length === 0 ? "메뉴는 이곳에서 안내합니다." : `드립 커피, 샌드위치, 샐러드, 메인 요리, 수프, 디저트까지 ${items.length}가지 메뉴입니다.`}</p>
       </PageHead>
 
       {items.length === 0 && menu.notes.some((n) => n.confirmed) && (

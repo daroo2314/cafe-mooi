@@ -62,7 +62,7 @@ export function SiteTab({ site, onChange }: Props) {
             label="오픈일 (openDate)"
             field={site.status.openDate}
             onChange={(f) => setStatus({ openDate: f })}
-            placeholder="예: 12월 24일"
+            placeholder="예: 2027년 1월 초 예정"
             tentative
             hint="날짜가 아직 예정이면 ‘(예정)’ 표시를 켜 두세요."
           />
